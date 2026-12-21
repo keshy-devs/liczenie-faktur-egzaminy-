@@ -3,29 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Egzamin LSC • Discord OAuth2 | Oslo RP</title>
+  <title>LSC GARAGE • Egzamin &amp; Weryfikacja Ról | Oslo RP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-0: #070510;
-      --bg-1: #0e091f;
-      --surface: rgba(19, 13, 38, 0.76);
-      --surface-2: rgba(29, 19, 56, 0.85);
-      --surface-3: rgba(11, 8, 22, 0.82);
-      --border: rgba(192, 132, 252, 0.22);
-      --border-strong: rgba(236, 72, 153, 0.42);
-      --pink: #ec4899;
-      --pink-glow: rgba(236, 72, 153, 0.35);
-      --purple: #a855f7;
-      --purple-glow: rgba(168, 85, 247, 0.32);
-      --cyan: #22d3ee;
-      --gold: #fbbf24;
-      --text: #f5efff;
-      --muted: #b3a3d1;
-      --ok: #34d399;
-      --bad: #fb7185;
+      --bg-garage: #090b0f;
+      --bg-pit: #0e1218;
+      --bay: #131820;
+      --bay-elev: #19202b;
+      --bay-deep: #0b0e13;
+      --line: #262f3d;
+      --line-bright: #3b475c;
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --orange: #ea580c;
+      --steel: #94a3b8;
+      --cyan: #38bdf8;
+      --ink: #f1f5f9;
+      --muted: #8b98ad;
+      --ok: #22c55e;
+      --bad: #ef4444;
       --discord: #5865F2;
     }
 
@@ -37,148 +36,179 @@
 
     body {
       min-height: 100vh;
-      color: var(--text);
+      color: var(--ink);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-0);
+      background-color: var(--bg-garage);
       background-image:
-        radial-gradient(ellipse 75% 45% at 50% -8%, rgba(236, 72, 153, 0.22), transparent 65%),
-        radial-gradient(circle at 12% 22%, rgba(168, 85, 247, 0.20), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, 0.12), transparent 40%),
-        linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 100%);
-      padding: 24px 16px 64px;
+        radial-gradient(ellipse 80% 42% at 50% -6%, rgba(245, 158, 11, 0.14), transparent 65%),
+        radial-gradient(circle at 8% 35%, rgba(234, 88, 12, 0.08), transparent 45%),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.012) 0px,
+          rgba(255, 255, 255, 0.012) 1px,
+          transparent 1px,
+          transparent 10px
+        ),
+        linear-gradient(180deg, var(--bg-garage) 0%, var(--bg-pit) 100%);
+      padding: 22px 16px 64px;
       overflow-x: hidden;
     }
 
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(168, 85, 247, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(circle at 50% 25%, #000 25%, transparent 85%);
-      z-index: 0;
-    }
-
     .container {
-      position: relative;
-      z-index: 1;
       max-width: 1140px;
       margin: 0 auto;
     }
 
-    .top-bar {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-radius: 22px;
-      padding: 20px 24px;
+    .hazard-stripe {
+      height: 6px;
+      background: repeating-linear-gradient(
+        -55deg,
+        var(--amber) 0px,
+        var(--amber) 12px,
+        #11151c 12px,
+        #11151c 24px
+      );
+      opacity: 0.9;
+    }
+
+    .garage-header {
+      background: var(--bay);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 22px 48px -24px rgba(0, 0, 0, 0.95);
+    }
+
+    .header-inner {
+      padding: 18px 22px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 22px;
-      box-shadow:
-        0 20px 50px -20px rgba(0, 0, 0, 0.85),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      overflow: hidden;
+      gap: 14px;
     }
 
-    .top-bar::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--purple), var(--pink), var(--cyan));
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wrench-plate {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #1d2430, #0e1218);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
     }
 
     .brand-title {
       font-family: 'Chakra Petch', sans-serif;
       font-style: italic;
       font-weight: 700;
-      font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+      font-size: clamp(1.18rem, 2.4vw, 1.52rem);
       text-transform: uppercase;
-      letter-spacing: 0.03em;
-      background: linear-gradient(90deg, #ffffff 0%, #f9a8d4 48%, #c084fc 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+
+    .brand-title span {
+      color: var(--amber);
     }
 
     .brand-sub {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 4px;
       font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
     }
 
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-radius: 20px;
-      padding: 22px;
+    .bay-card {
+      position: relative;
+      background: var(--bay);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 22px;
       margin-bottom: 18px;
-      box-shadow:
-        0 18px 42px -22px rgba(0, 0, 0, 0.8),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      transition: border-color 0.2s ease;
+      box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.9);
     }
 
-    .panel:hover {
-      border-color: rgba(236, 72, 153, 0.34);
+    .bay-card::before {
+      content: '•';
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      font-size: 0.7rem;
+      color: #3d495e;
+      line-height: 1;
     }
 
-    .panel h2 {
+    .bay-card::after {
+      content: '•';
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 0.7rem;
+      color: #3d495e;
+      line-height: 1;
+    }
+
+    .bay-card h2 {
       font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
-      font-size: 1.08rem;
+      letter-spacing: 0.04em;
+      font-size: 1.06rem;
       margin-bottom: 14px;
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      color: #fff;
+      color: #f8fafc;
     }
 
-    .badge {
+    .spec-badge {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(236, 72, 153, 0.22), rgba(168, 85, 247, 0.22));
-      border: 1px solid rgba(236, 72, 153, 0.45);
-      color: #fbcfe8;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--amber-dim);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--amber);
       text-transform: none;
+    }
+
+    .spec-badge.strict {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
     }
 
     button {
       cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
+      border: 1px solid var(--line-bright);
+      background: var(--bay-elev);
+      color: var(--ink);
       padding: 10px 16px;
-      border-radius: 12px;
+      border-radius: 10px;
       font-family: 'Inter', sans-serif;
       font-weight: 600;
       font-size: 0.88rem;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
     }
 
     button:hover {
       transform: translateY(-1px);
-      border-color: var(--border-strong);
-      box-shadow: 0 8px 22px -8px var(--purple-glow);
+      border-color: var(--amber);
+      background: #202938;
     }
 
     button:active {
@@ -186,38 +216,37 @@
     }
 
     .btn-discord {
-      background: linear-gradient(135deg, #5865F2, #7289da);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--discord);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       color: #fff;
-      box-shadow: 0 10px 26px -10px rgba(88, 101, 242, 0.7);
     }
 
     .btn-discord:hover {
-      filter: brightness(1.08);
-      border-color: rgba(255, 255, 255, 0.35);
+      background: #4752C4;
+      border-color: rgba(255, 255, 255, 0.3);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--pink), var(--purple));
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #fff;
-      box-shadow: 0 10px 26px -10px var(--pink-glow);
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      border: 1px solid #fbbf24;
+      color: #090b0f;
+      font-weight: 700;
     }
 
     .btn-primary:hover {
-      filter: brightness(1.08);
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      border-color: #fde68a;
     }
 
     .btn-check {
-      background: linear-gradient(135deg, #10b981, #06b6d4);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #04131a;
+      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+      border: 1px solid #4ade80;
+      color: #06120a;
       font-weight: 700;
-      box-shadow: 0 10px 26px -10px rgba(16, 185, 129, 0.55);
     }
 
     .btn-check:hover {
-      filter: brightness(1.07);
+      background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
     }
 
     .grid {
@@ -231,12 +260,13 @@
     }
 
     .q-item {
-      background: var(--surface-3);
-      border: 1px solid rgba(192, 132, 252, 0.16);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      background: var(--bay-deep);
+      border: 1px solid var(--line);
+      border-left: 3px solid #334155;
+      border-radius: 11px;
+      padding: 13px 15px;
+      margin-bottom: 11px;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .q-item:last-child {
@@ -244,84 +274,86 @@
     }
 
     .q-item:focus-within {
-      border-color: rgba(236, 72, 153, 0.55);
-      background: rgba(18, 12, 34, 0.92);
+      border-color: var(--line-bright);
+      border-left-color: var(--amber);
+      background: #0e1219;
     }
 
     .q-item.passed {
-      border-color: rgba(52, 211, 153, 0.75);
-      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(34, 197, 94, 0.55);
+      border-left-color: var(--ok);
+      background: rgba(34, 197, 94, 0.06);
     }
 
     .q-item.failed {
-      border-color: rgba(251, 113, 133, 0.75);
-      background: rgba(251, 113, 133, 0.08);
+      border-color: rgba(239, 68, 68, 0.55);
+      border-left-color: var(--bad);
+      background: rgba(239, 68, 68, 0.06);
     }
 
     .q-text {
       font-weight: 600;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       line-height: 1.45;
-      margin-bottom: 10px;
-      color: #faf5ff;
+      margin-bottom: 9px;
+      color: #f8fafc;
     }
 
     input[type="text"] {
       width: 100%;
-      background: rgba(7, 5, 16, 0.85);
-      border: 1px solid rgba(192, 132, 252, 0.24);
-      color: var(--text);
-      border-radius: 11px;
-      padding: 10px 13px;
+      background: #07090d;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 10px 12px;
       font-family: 'Inter', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       outline: none;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: border-color 0.15s ease;
     }
 
     input[type="text"]::placeholder {
-      color: #7c6d9c;
+      color: #5c687c;
     }
 
     input[type="text"]:focus {
-      border-color: var(--pink);
-      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.16);
+      border-color: var(--amber);
     }
 
     .feedback {
-      margin-top: 9px;
-      font-size: 0.84rem;
+      margin-top: 8px;
+      font-size: 0.83rem;
       line-height: 1.45;
-      padding: 9px 12px;
-      border-radius: 10px;
+      padding: 8px 11px;
+      border-radius: 8px;
       display: none;
     }
 
     .feedback.show { display: block; }
     .feedback.ok {
-      background: rgba(52, 211, 153, 0.14);
-      color: #a7f3d0;
+      background: rgba(34, 197, 94, 0.12);
+      color: #bbf7d0;
       border-left: 3px solid var(--ok);
     }
     .feedback.bad {
-      background: rgba(251, 113, 133, 0.14);
-      color: #fecdd3;
+      background: rgba(239, 68, 68, 0.12);
+      color: #fecaca;
       border-left: 3px solid var(--bad);
     }
 
     .invoice-box {
-      background: linear-gradient(145deg, rgba(9, 14, 30, 0.92), rgba(16, 11, 34, 0.92));
-      border: 1px solid rgba(34, 211, 238, 0.34);
-      border-radius: 16px;
+      background: #080b10;
+      border: 1px solid var(--line-bright);
+      border-left: 4px solid var(--cyan);
+      border-radius: 12px;
       padding: 18px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
     .invoice-title {
       font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
-      font-size: 1.08rem;
-      color: var(--cyan);
+      font-size: 1.06rem;
+      color: var(--amber);
       margin-bottom: 10px;
     }
 
@@ -330,67 +362,66 @@
       flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 14px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-family: 'JetBrains Mono', monospace;
     }
 
     .invoice-meta span {
-      background: rgba(168, 85, 247, 0.14);
-      border: 1px solid rgba(192, 132, 252, 0.25);
-      padding: 5px 11px;
-      border-radius: 9px;
-      color: #f3e8ff;
+      background: var(--bay-elev);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      border-radius: 7px;
+      color: #e2e8f0;
     }
 
     .invoice-list {
       margin-left: 20px;
       margin-bottom: 16px;
       line-height: 1.7;
-      font-size: 0.94rem;
-      color: #e9d5ff;
+      font-size: 0.93rem;
+      color: #cbd5e1;
     }
 
     .alert {
-      background: rgba(251, 113, 133, 0.14);
-      border: 1px solid rgba(251, 113, 133, 0.45);
-      backdrop-filter: blur(12px);
-      color: #fecdd3;
-      padding: 13px 16px;
-      border-radius: 14px;
-      margin-bottom: 18px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
       font-size: 0.88rem;
     }
 
     .tag {
       font-family: 'JetBrains Mono', monospace;
       padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(168, 85, 247, 0.16);
-      border: 1px solid rgba(192, 132, 252, 0.32);
+      border-radius: 8px;
+      background: var(--bay-deep);
+      border: 1px solid var(--line);
       font-size: 0.8rem;
       font-weight: 600;
-      color: #f5efff;
+      color: #e2e8f0;
     }
 
     .meta-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin-top: 12px;
       padding-top: 12px;
-      border-top: 1px solid rgba(192, 132, 252, 0.14);
+      border-top: 1px solid var(--line);
       font-size: 0.82rem;
       color: var(--muted);
     }
 
     .meta-pill {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: rgba(11, 8, 22, 0.75);
-      border: 1px solid rgba(192, 132, 252, 0.2);
-      color: #e9d5ff;
+      font-size: 0.74rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--bay-deep);
+      border: 1px solid var(--line);
+      color: #cbd5e1;
     }
 
     table {
@@ -400,29 +431,29 @@
     }
 
     th, td {
-      padding: 11px 10px;
-      border-bottom: 1px solid rgba(192, 132, 252, 0.14);
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
       text-align: left;
     }
 
     th {
       font-family: 'JetBrains Mono', monospace;
-      color: #d8b4fe;
+      color: var(--amber);
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      background: rgba(11, 8, 22, 0.55);
+      background: var(--bay-deep);
     }
 
     tbody tr:hover {
-      background: rgba(168, 85, 247, 0.07);
+      background: rgba(245, 158, 11, 0.05);
     }
 
     .grant-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .grant-row input { flex: 1; min-width: 190px; }
@@ -432,38 +463,44 @@
 </head>
 <body>
   <div class="container">
-    <header class="top-bar">
-      <div>
-        <h1 class="brand-title">🔧 Los Santos Customs — Egzamin &amp; Weryfikacja Ról</h1>
-        <p class="brand-sub">6 REGULAMIN + 6 WIEDZA + 1 FAKTURA • MAX 3 BŁĘDY • TOLERANCJA 37% / FAKTURA 0%</p>
-      </div>
-      <div id="auth-controls" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-        <button type="button" class="btn-discord" onclick="startDiscordAuth()">Autoryzuj przez Discord</button>
+    <header class="garage-header">
+      <div class="hazard-stripe"></div>
+      <div class="header-inner">
+        <div class="brand-row">
+          <div class="wrench-plate">🔧</div>
+          <div>
+            <h1 class="brand-title">Los Santos <span>Customs</span> • Warsztat &amp; Egzamin</h1>
+            <p class="brand-sub">6 REGULAMIN + 6 WIEDZA + 1 FAKTURA • MAX 3 BŁĘDY • TOLERANCJA 37% / FAKTURA 0%</p>
+          </div>
+        </div>
+        <div id="auth-controls" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+          <button type="button" class="btn-discord" onclick="startDiscordAuth()">Autoryzuj przez Discord</button>
+        </div>
       </div>
     </header>
 
     <div id="auth-error" class="alert hidden"></div>
 
     <!-- EKRAN LOGOWANIA -->
-    <section id="login-screen" class="panel" style="max-width:580px;margin:32px auto;text-align:center;">
-      <h2 style="justify-content:center;">Weryfikacja uprawnień LSC</h2>
+    <section id="login-screen" class="bay-card" style="max-width:580px;margin:28px auto;text-align:center;">
+      <h2 style="justify-content:center;">Stanowisko Weryfikacji • LSC</h2>
       <p style="color:var(--muted);font-size:0.92rem;line-height:1.6;margin-bottom:18px;">
         Zaloguj się kontem Discord, aby sprawdzić Twoje role na serwerze LSC.
         Wymagana rola: <strong style="color:#fff;">Praktykant</strong>, <strong style="color:#fff;">Majster</strong>, <strong style="color:#fff;">Inżynier</strong> lub <strong style="color:#fff;">Zarząd</strong>.
       </p>
-      <p id="auth-status" style="color:var(--gold);font-size:0.86rem;margin-bottom:14px;font-family:'JetBrains Mono',monospace;"></p>
-      <button type="button" id="btn-login-main" class="btn-discord" style="width:100%;padding:14px;font-size:0.95rem;" onclick="startDiscordAuth()">
+      <p id="auth-status" style="color:var(--amber);font-size:0.84rem;margin-bottom:14px;font-family:'JetBrains Mono',monospace;"></p>
+      <button type="button" id="btn-login-main" class="btn-discord" style="width:100%;padding:13px;font-size:0.95rem;" onclick="startDiscordAuth()">
         Zaloguj przez Discord
       </button>
     </section>
 
     <!-- PANEL PO ZALOGOWANIU -->
     <div id="app-screen" class="hidden">
-      <div class="panel">
+      <div class="bay-card">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
             <span class="tag">👤 <span id="user-display"></span></span>
-            <span class="tag" style="border-color:rgba(251,191,36,0.45);color:var(--gold);">⚡ <span id="role-display"></span></span>
+            <span class="tag" style="border-color:rgba(245,158,11,0.45);color:var(--amber);">🛠️ <span id="role-display"></span></span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
             <button type="button" class="btn-primary" id="btn-start" onclick="startExam()">🎲 Wyświetl / losuj test</button>
@@ -474,13 +511,13 @@
         <div class="meta-strip">
           <span class="meta-pill">Max błędów: 3 / 12</span>
           <span class="meta-pill">Tolerancja pytań: 37%</span>
-          <span class="meta-pill" style="border-color:rgba(251,113,133,0.45);color:#fecdd3;">Faktura: 0% błędu</span>
+          <span class="meta-pill" style="border-color:rgba(239,68,68,0.45);color:#fca5a5;">Faktura: 0% błędu</span>
           <span id="exam-notice" style="align-self:center;"></span>
         </div>
       </div>
 
       <!-- PANEL ZARZĄDU (Majster, Inżynier, Zarząd) -->
-      <section id="staff-panel" class="panel hidden">
+      <section id="staff-panel" class="bay-card hidden">
         <h2>🛡️ Panel Zarządu — Logi i Ponowne Zezwolenia dla Praktykantów</h2>
 
         <div class="grant-row">
@@ -489,7 +526,7 @@
           <button type="button" class="btn-primary" onclick="grantInternAccess()">🔓 Nadaj zezwolenie</button>
         </div>
 
-        <div style="overflow-x:auto;border-radius:14px;border:1px solid rgba(192,132,252,0.16);">
+        <div style="overflow-x:auto;border-radius:10px;border:1px solid var(--line);">
           <table>
             <thead>
               <tr>
@@ -509,19 +546,19 @@
       <!-- EGZAMIN -->
       <div id="exam-area" class="hidden">
         <div class="grid">
-          <section class="panel">
-            <h2>📜 Regulamin <span class="badge">6 pytań</span></h2>
+          <section class="bay-card">
+            <h2>📜 Regulamin <span class="spec-badge">6 pytań</span></h2>
             <div id="reg-container"></div>
           </section>
 
-          <section class="panel">
-            <h2>🛠️ Wiedza ogólna mechanika <span class="badge">6 pytań</span></h2>
+          <section class="bay-card">
+            <h2>🛠️ Wiedza ogólna mechanika <span class="spec-badge">6 pytań</span></h2>
             <div id="gen-container"></div>
           </section>
         </div>
 
-        <section class="panel">
-          <h2>🧾 Faktura do policzenia <span class="badge">0% błędu</span></h2>
+        <section class="bay-card">
+          <h2>🧾 Faktura do policzenia <span class="spec-badge strict">0% błędu</span></h2>
           <div class="invoice-box" id="invoice-box">
             <div class="invoice-title" id="inv-title"></div>
             <div class="invoice-meta" id="inv-meta"></div>
@@ -531,7 +568,7 @@
           </div>
         </section>
 
-        <div id="result-banner" class="panel hidden" style="text-align:center;">
+        <div id="result-banner" class="bay-card hidden" style="text-align:center;">
           <h2 id="result-title" style="justify-content:center;"></h2>
           <p id="result-desc" style="color:var(--muted);line-height:1.5;"></p>
         </div>
