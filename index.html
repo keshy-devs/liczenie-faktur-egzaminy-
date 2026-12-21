@@ -50,7 +50,7 @@
     }
 
     .container {
-      max-width: 1220px;
+      max-width: 1380px;
       margin: 0 auto;
     }
 
@@ -140,6 +140,12 @@
       background: rgba(220, 38, 38, 0.16);
       border-color: rgba(239, 68, 68, 0.45);
       color: #fca5a5;
+    }
+
+    .pill.ok {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.42);
+      color: #86efac;
     }
 
     button {
@@ -263,9 +269,9 @@
       border: 1px solid var(--line);
       color: var(--ink);
       border-radius: 8px;
-      padding: 9px 12px;
+      padding: 10px 12px;
       font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       outline: none;
       transition: border-color 0.15s ease;
     }
@@ -374,27 +380,27 @@
 
     .meta-pill {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      padding: 4px 9px;
+      font-size: 0.75rem;
+      padding: 4px 10px;
       border-radius: 6px;
       background: var(--panel-3);
       border: 1px solid var(--line);
       color: #cbd5e1;
     }
 
-    /* LOGI — 3-KOLUMNOWY WIDOK KANAŁOWY JAK NA SCREENIE */
+    /* DUŻY MODUŁ LOGÓW */
     .logs-shell {
       display: grid;
-      grid-template-columns: 220px 1fr 270px;
-      gap: 14px;
+      grid-template-columns: 245px 1fr 320px;
+      gap: 18px;
       background: #060911;
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 12px;
-      min-height: 460px;
+      padding: 16px;
+      min-height: 620px;
     }
 
-    @media (max-width: 980px) {
+    @media (max-width: 1080px) {
       .logs-shell { grid-template-columns: 1fr; }
     }
 
@@ -402,19 +408,19 @@
       background: var(--panel-3);
       border: 1px solid var(--line-soft);
       border-radius: 10px;
-      padding: 10px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
     }
 
     .logs-group-label {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: #64748b;
-      padding: 8px 8px 4px;
+      padding: 8px 10px 4px;
     }
 
     .ch-btn {
@@ -423,10 +429,10 @@
       background: transparent;
       border: 1px solid transparent;
       color: var(--muted);
-      padding: 7px 10px;
-      border-radius: 7px;
+      padding: 10px 12px;
+      border-radius: 8px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.84rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -434,42 +440,42 @@
     }
 
     .ch-btn:hover {
-      background: rgba(59, 130, 246, 0.09);
-      border-color: rgba(59, 130, 246, 0.25);
+      background: rgba(59, 130, 246, 0.10);
+      border-color: rgba(59, 130, 246, 0.28);
       color: #e2e8f0;
     }
 
     .ch-btn.active {
-      background: rgba(220, 38, 38, 0.15);
-      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(220, 38, 38, 0.16);
+      border-color: rgba(239, 68, 68, 0.48);
       color: #fca5a5;
       font-weight: 700;
     }
 
     .ch-hash {
       color: var(--blood-bright);
-      margin-right: 4px;
+      margin-right: 5px;
       font-weight: 700;
     }
 
     .logs-feed {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      max-height: 540px;
+      gap: 10px;
+      max-height: 720px;
       overflow-y: auto;
-      padding-right: 4px;
+      padding-right: 6px;
     }
 
     .log-entry {
       background: var(--panel-3);
       border: 1px solid var(--line-soft);
-      border-left: 3px solid var(--blue);
-      border-radius: 9px;
-      padding: 10px 13px;
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 8px;
     }
 
     .log-entry.cat-LOGIN {
@@ -482,7 +488,7 @@
 
     .log-entry.cat-ACCESS {
       border-left-color: var(--blood-bright);
-      background: linear-gradient(90deg, rgba(220, 38, 38, 0.08), var(--panel-3) 35%);
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.09), var(--panel-3) 35%);
     }
 
     .log-head {
@@ -490,55 +496,56 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 0.78rem;
+      gap: 10px;
+      font-size: 0.84rem;
     }
 
     .log-user-wrap {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
 
     .log-ch-tag {
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
-      font-size: 0.73rem;
-      padding: 2px 7px;
-      border-radius: 5px;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 6px;
       background: rgba(220, 38, 38, 0.16);
       color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.32);
+      border: 1px solid rgba(239, 68, 68, 0.34);
     }
 
     .log-ch-tag.blue {
       background: rgba(59, 130, 246, 0.15);
       color: var(--sky);
-      border-color: rgba(59, 130, 246, 0.35);
+      border-color: rgba(59, 130, 246, 0.36);
     }
 
     .log-author {
       font-weight: 700;
+      font-size: 0.94rem;
       color: #f8fafc;
     }
 
     .log-meta-id {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
     .log-time {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: #64748b;
+      font-size: 0.78rem;
+      color: #7c8ca8;
     }
 
     .log-msg {
-      font-size: 0.85rem;
-      color: #dbe4f3;
-      line-height: 1.45;
+      font-size: 0.91rem;
+      color: #e2e8f0;
+      line-height: 1.5;
       font-family: 'JetBrains Mono', monospace;
     }
 
@@ -555,15 +562,15 @@
       background: var(--panel-3);
       border: 1px solid var(--line-soft);
       border-radius: 10px;
-      padding: 12px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .logs-right h3 {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--sky);
@@ -573,7 +580,76 @@
     .right-box {
       display: flex;
       flex-direction: column;
+      gap: 9px;
+    }
+
+    /* LISTA PRAKTYKANTÓW W LOGACH */
+    .interns-section {
+      margin-top: 18px;
+      background: #060911;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .interns-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .interns-grid { grid-template-columns: 1fr; }
+    }
+
+    .intern-col {
+      background: var(--panel-3);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .intern-col h4 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.94rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
+    }
+
+    .intern-item {
+      background: var(--panel);
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .intern-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .intern-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #f8fafc;
+    }
+
+    .intern-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     .hidden { display: none !important; }
@@ -664,12 +740,36 @@
             </div>
 
             <div class="right-box" style="border-top:1px solid var(--line-soft);padding-top:12px;">
-              <h3>Zezwolenie dla praktykanta</h3>
+              <h3>Dodaj ID / Zezwolenie praktykanta</h3>
               <input type="text" id="grant-user-id" placeholder="Discord User ID" />
               <input type="text" id="grant-user-name" placeholder="Nazwa na LSC (opcjonalnie)" />
               <button type="button" class="btn-blood" style="width:100%;" onclick="grantInternAccess()">🔓 Nadaj zezwolenie</button>
             </div>
           </aside>
+        </div>
+
+        <!-- LISTA PRAKTYKANTÓW: MAJĄ DOSTĘP / MIELI DOSTĘP -->
+        <div class="interns-section">
+          <h3 style="font-family:'Chakra Petch',sans-serif;font-size:0.98rem;text-transform:uppercase;letter-spacing:0.04em;color:#f8fafc;">
+            👥 Praktykanci — dostęp do testu
+          </h3>
+          <div class="interns-grid">
+            <div class="intern-col">
+              <h4>
+                <span style="color:#86efac;">Mają dostęp (jednorazowy)</span>
+                <span class="pill ok" id="cnt-has-access">0</span>
+              </h4>
+              <div id="has-access-list"></div>
+            </div>
+
+            <div class="intern-col">
+              <h4>
+                <span style="color:#fca5a5;">Mieli dostęp / wykorzystali</span>
+                <span class="pill blood" id="cnt-used-access">0</span>
+              </h4>
+              <div id="used-access-list"></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -863,7 +963,6 @@
       }
     ];
 
-    // Dokładnie 6 faktur wskazanych przez użytkownika
     const invoicePool = [
       {
         title: "Auto: BRIOSOAV — Wizytówka DOJ (zarząd) i UWU (pracownik)",
@@ -954,7 +1053,7 @@
     function getLogCategory(actionText = '') {
       const txt = String(actionText).toLowerCase();
       if (txt.includes('zalogowa')) return 'LOGIN';
-      if (txt.includes('zezwolen')) return 'ACCESS';
+      if (txt.includes('zezwolen') || txt.includes('id') || txt.includes('dostep')) return 'ACCESS';
       if (txt.includes('test') || txt.includes('sprawdzi') || txt.includes('pyta')) return 'EXAM';
       return 'EXAM';
     }
@@ -1066,9 +1165,15 @@
           if (accRes.ok) {
             const rows = await accRes.json();
             const rec = rows[0];
-            if (rec && rec.used && !rec.allowed_again) {
+            if (!rec) {
               document.getElementById('exam-notice').textContent =
-                'Jako Praktykant wykorzystałeś już swój jednorazowy test. Ponowne wejście wymaga zezwolenia.';
+                'Twój Discord ID nie został jeszcze dodany do listy uprawnionych praktykantów.';
+            } else if (rec.used && !rec.allowed_again) {
+              document.getElementById('exam-notice').textContent =
+                'Wykorzystałeś już swój jednorazowy test.';
+            } else if (rec.allowed_again || !rec.used) {
+              document.getElementById('exam-notice').textContent =
+                'Masz aktywny jednorazowy dostęp do testu.';
             }
           }
         }
@@ -1090,10 +1195,17 @@
         const rows = res.ok ? await res.json() : [];
         const rec = rows[0];
 
-        if (rec && rec.used && !rec.allowed_again) {
-          await writeLog('Zablokowano ponowne wyświetlenie pytań (brak zezwolenia)');
+        if (!rec) {
+          await writeLog('Próba otwarcia testu — brak dodanego Discord ID');
           document.getElementById('exam-notice').textContent =
-            'Wykorzystałeś już swój jednorazowy test. Poproś o ponowne zezwolenie.';
+            'Nie możesz jeszcze otworzyć testu — najpierw musisz mieć dodane swoje Discord ID.';
+          return;
+        }
+
+        if (rec.used && !rec.allowed_again) {
+          await writeLog('Zablokowano ponowne wyświetlenie pytań (limit jednorazowego otwarcia)');
+          document.getElementById('exam-notice').textContent =
+            'Test można otworzyć tylko jednorazowo. Wykorzystałeś już swój dostęp.';
           return;
         }
 
@@ -1107,19 +1219,11 @@
           granted_at: rec?.granted_at || null
         };
 
-        if (rec) {
-          await sbFetch(`${CONFIG.tables.access}?discord_id=eq.${encodeURIComponent(sessionUser.id)}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-            body: JSON.stringify(payload)
-          });
-        } else {
-          await sbFetch(CONFIG.tables.access, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-            body: JSON.stringify(payload)
-          });
-        }
+        await sbFetch(`${CONFIG.tables.access}?discord_id=eq.${encodeURIComponent(sessionUser.id)}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify(payload)
+        });
       }
 
       await writeLog('Wyświetlił test (6 regulamin + 6 wiedza ogólna + 1 faktura)');
@@ -1251,8 +1355,55 @@
       document.getElementById('cnt-ACCESS').textContent = counts.ACCESS;
     }
 
+    function renderInternsLists() {
+      const hasAccess = [];
+      const usedAccess = [];
+
+      cachedInterns.forEach(rec => {
+        if (rec.allowed_again || !rec.used) {
+          hasAccess.push(rec);
+        } else {
+          usedAccess.push(rec);
+        }
+      });
+
+      document.getElementById('cnt-has-access').textContent = hasAccess.length;
+      document.getElementById('cnt-used-access').textContent = usedAccess.length;
+
+      const hasBox = document.getElementById('has-access-list');
+      if (!hasAccess.length) {
+        hasBox.innerHTML = `<div class="intern-item"><span class="intern-id">Brak praktykantów z aktywnym dostępem.</span></div>`;
+      } else {
+        hasBox.innerHTML = hasAccess.map(rec => `
+          <div class="intern-item">
+            <div>
+              <div class="intern-name">${escapeHtml(rec.discord_name || rec.discord_id)}</div>
+              <div class="intern-id">ID: ${escapeHtml(rec.discord_id)}${rec.granted_at ? ` • Nadano: ${escapeHtml(rec.granted_at)}` : ''}</div>
+            </div>
+            <span class="pill ok">Gotowy (1 otwarcie)</span>
+          </div>
+        `).join('');
+      }
+
+      const usedBox = document.getElementById('used-access-list');
+      if (!usedAccess.length) {
+        usedBox.innerHTML = `<div class="intern-item"><span class="intern-id">Nikt jeszcze nie wykorzystał dostępu.</span></div>`;
+      } else {
+        usedBox.innerHTML = usedAccess.map(rec => `
+          <div class="intern-item">
+            <div>
+              <div class="intern-name">${escapeHtml(rec.discord_name || rec.discord_id)}</div>
+              <div class="intern-id">ID: ${escapeHtml(rec.discord_id)}${rec.used_at ? ` • Użyto: ${escapeHtml(rec.used_at)}` : ''}</div>
+            </div>
+            <button type="button" class="btn-blood" onclick="quickGrant('${escapeHtml(rec.discord_id)}', '${escapeHtml(rec.discord_name || '')}')">🔓 Nadaj ponownie</button>
+          </div>
+        `).join('');
+      }
+    }
+
     function renderLogsFeed() {
       updateCategoryCounters();
+      renderInternsLists();
 
       const accMap = {};
       cachedInterns.forEach(i => { accMap[i.discord_id] = i; });
@@ -1280,8 +1431,15 @@
         const cat = getLogCategory(row.action);
         const isIntern = row.role_id === CONFIG.roles.PRAKTYKANT;
         const rec = accMap[row.discord_id];
-        const canGrant = isIntern && (!rec || !rec.allowed_again);
+        const canGrant = isIntern && (!rec || (!rec.allowed_again && rec.used));
         const tagClass = cat === 'ACCESS' ? 'log-ch-tag' : 'log-ch-tag blue';
+
+        let accessStatus = '-';
+        if (isIntern) {
+          if (!rec) accessStatus = 'Brak ID na liście';
+          else if (rec.allowed_again || !rec.used) accessStatus = 'Ma dostęp (1 otwarcie)';
+          else accessStatus = 'Wykorzystano (1/1)';
+        }
 
         return `
           <div class="log-entry cat-${cat}">
@@ -1295,13 +1453,12 @@
             </div>
             <div class="log-msg">${escapeHtml(row.action || '-')}</div>
             ${
-              canGrant
+              isIntern
                 ? `<div class="log-actions-row">
-                     <button type="button" class="btn-blood" onclick="quickGrant('${escapeHtml(row.discord_id)}', '${escapeHtml(row.discord_name || '')}')">🔓 Nadaj zezwolenie</button>
+                     <span class="meta-pill">${escapeHtml(accessStatus)}</span>
+                     ${canGrant ? `<button type="button" class="btn-blood" onclick="quickGrant('${escapeHtml(row.discord_id)}', '${escapeHtml(row.discord_name || '')}')">🔓 Nadaj zezwolenie</button>` : ''}
                    </div>`
-                : isIntern && rec?.allowed_again
-                  ? `<div class="log-actions-row"><span class="meta-pill">Zezwolenie aktywne</span></div>`
-                  : ''
+                : ''
             }
           </div>
         `;
@@ -1331,19 +1488,20 @@
       const targetName = document.getElementById('grant-user-name').value.trim() || targetId;
       if (!targetId) return alert('Podaj Discord User ID praktykanta.');
 
+      const check = await sbFetch(`${CONFIG.tables.access}?discord_id=eq.${encodeURIComponent(targetId)}`);
+      const existing = check.ok ? await check.json() : [];
+      const current = existing[0];
+
       const payload = {
         discord_id: targetId,
         discord_name: targetName,
-        used: true,
+        used: current?.used || false,
         allowed_again: true,
         granted_by: `${sessionUser.displayName} (${sessionUser.roleName})`,
         granted_at: nowPL()
       };
 
-      const check = await sbFetch(`${CONFIG.tables.access}?discord_id=eq.${encodeURIComponent(targetId)}`);
-      const existing = check.ok ? await check.json() : [];
-
-      if (existing.length) {
+      if (current) {
         await sbFetch(`${CONFIG.tables.access}?discord_id=eq.${encodeURIComponent(targetId)}`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
@@ -1357,8 +1515,8 @@
         });
       }
 
-      await writeLog(`Nadał ponowne zezwolenie praktykantowi: ${targetName} (${targetId})`);
-      alert(`Nadano zezwolenie na ponowne wejście dla: ${targetName} (${targetId})`);
+      await writeLog(`Dodał / nadał jednorazowe zezwolenie dla praktykanta: ${targetName} (${targetId})`);
+      alert(`Dodano jednorazowy dostęp do testu dla: ${targetName} (${targetId})`);
       await loadLogsTab();
     }
 
