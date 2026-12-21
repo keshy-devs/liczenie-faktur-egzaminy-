@@ -132,6 +132,23 @@
       color: #86efac;
     }
 
+    .timer-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #bfdbfe;
+    }
+
+    .timer-badge.urgent {
+      background: rgba(220, 38, 38, 0.22);
+      border-color: var(--blood-bright);
+      color: #fca5a5;
+    }
+
     button {
       cursor: pointer;
       border: 1px solid var(--line);
@@ -186,6 +203,31 @@
 
     .btn-check:hover:not(:disabled) { background: #166534; }
 
+    .locked-gate {
+      text-align: center;
+      padding: 28px 18px;
+      background: #060911;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--sky);
+      border-radius: 10px;
+    }
+
+    .locked-gate h3 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .locked-gate p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      max-width: 560px;
+      margin: 0 auto 18px;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -194,6 +236,25 @@
 
     @media (max-width: 860px) {
       .grid { grid-template-columns: 1fr; }
+    }
+
+    .meta-form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .meta-form-grid { grid-template-columns: 1fr; }
+    }
+
+    .field-label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 5px;
     }
 
     .q-item {
@@ -217,7 +278,8 @@
       color: #f8fafc;
     }
 
-    input[type="text"] {
+    input[type="text"],
+    select {
       width: 100%;
       background: #060910;
       border: 1px solid var(--line);
@@ -229,7 +291,11 @@
       outline: none;
     }
 
-    input[type="text"]:focus { border-color: var(--sky); }
+    input[type="text"]:focus,
+    select:focus { border-color: var(--sky); }
+
+    input[type="text"]:disabled,
+    select:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .feedback {
       margin-top: 8px;
@@ -309,6 +375,7 @@
     .meta-strip {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
       margin-top: 12px;
       padding-top: 12px;
@@ -327,7 +394,6 @@
       color: #cbd5e1;
     }
 
-    /* ZAKŁADKI WEWNĄTRZ PANELU LOGÓW */
     .subtabs-bar {
       display: flex;
       flex-wrap: wrap;
@@ -354,7 +420,6 @@
       color: #fca5a5;
     }
 
-    /* KANAŁOWY WIDOK LOGÓW */
     .logs-shell {
       display: grid;
       grid-template-columns: 230px 1fr 300px;
@@ -505,7 +570,6 @@
 
     .right-box { display: flex; flex-direction: column; gap: 8px; }
 
-    /* PODZAKŁADKA DOSTĘP */
     .access-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -551,7 +615,6 @@
     .person-name { font-weight: 700; font-size: 0.92rem; color: #f8fafc; }
     .person-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
 
-    /* PODZAKŁADKA ZDANE / NIEZDANE */
     .verdict-filters {
       display: flex;
       flex-wrap: wrap;
@@ -575,6 +638,35 @@
 
     .verdict-card.passed { border-left-color: var(--ok); }
     .verdict-card.failed { border-left-color: var(--blood-bright); }
+
+    .pending-card {
+      background: #060911;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--sky);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .pending-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pending-controls {
+      display: grid;
+      grid-template-columns: 180px 1fr auto auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .pending-controls { grid-template-columns: 1fr; }
+    }
 
     .pager {
       display: flex;
@@ -600,7 +692,7 @@
       <div class="header-body">
         <div>
           <h1 class="brand-title">Los Santos <span class="blue-accent">Customs</span> <span class="blood-accent">//</span> Egzamin</h1>
-          <p class="brand-sub">6 REGULAMIN + 6 WIEDZA + 1 FAKTURA • OSLO RP</p>
+          <p class="brand-sub">6 REGULAMIN + 6 WIEDZA + 1 FAKTURA • CZAS: 5 MIN • OSLO RP</p>
         </div>
         <div id="auth-controls" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
           <button type="button" class="btn-discord" onclick="startDiscordAuth()">Autoryzuj przez Discord</button>
@@ -610,7 +702,6 @@
 
     <div id="auth-error" class="alert hidden"></div>
 
-    <!-- EKRAN LOGOWANIA -->
     <section id="login-screen" class="card" style="max-width:560px;margin:28px auto;text-align:center;">
       <h2 style="justify-content:center;">Weryfikacja Ról • LSC</h2>
       <p style="color:var(--muted);font-size:0.92rem;line-height:1.6;margin-bottom:18px;">
@@ -623,39 +714,48 @@
       </button>
     </section>
 
-    <!-- PANEL PO ZALOGOWANIU -->
     <div id="app-screen" class="hidden">
       <div class="card">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
             <span class="tag">👤 <span id="user-display"></span></span>
             <span class="tag" style="border-color:rgba(239,68,68,0.45);color:#fca5a5;">⚡ <span id="role-display"></span></span>
+            <span class="timer-badge hidden" id="exam-timer">⏱️ 05:00</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
             <button type="button" class="btn-primary" id="btn-start" onclick="startExam()">🎲 Wyświetl / losuj test</button>
-            <button type="button" class="btn-check hidden" id="btn-submit" onclick="gradeExam()">✅ Sprawdź egzamin</button>
-            <button type="button" class="btn-blood hidden" id="btn-logs" onclick="toggleLogsTab()">📋 Logi</button>
+            <button type="button" class="btn-check hidden" id="btn-submit" onclick="gradeExam(false)">✅ Zakończ i wyślij do zatwierdzenia</button>
+            <button type="button" class="btn-blood hidden" id="btn-logs" onclick="toggleLogsTab()">📋 Logi &amp; Zatwierdzanie</button>
           </div>
         </div>
         <div class="meta-strip">
+          <span class="meta-pill">Czas: 5 minut</span>
           <span class="meta-pill">Max błędów: 3 / 12</span>
           <span class="meta-pill">Faktura: 1% błędu</span>
           <span id="exam-notice" style="align-self:center;"></span>
         </div>
       </div>
 
-      <!-- PANEL LOGÓW Z OSOBNYMI ZAKŁADKAMI -->
       <section id="logs-tab" class="card hidden">
-        <h2>📋 Panel Logów &amp; Dostępów <span class="pill blood" id="logs-count-badge">0 wpisów</span></h2>
+        <h2>📋 Panel Logów &amp; Zatwierdzania <span class="pill blood" id="logs-count-badge">0 wpisów</span></h2>
 
         <div class="subtabs-bar">
-          <button type="button" class="subtab-btn active" id="tab-btn-feed" onclick="switchLogsSubtab('feed')">📜 Logi</button>
+          <button type="button" class="subtab-btn active" id="tab-btn-pending" onclick="switchLogsSubtab('pending')">
+            📨 Do zatwierdzenia <span class="pill blood" id="cnt-pending-badge">0</span>
+          </button>
+          <button type="button" class="subtab-btn" id="tab-btn-feed" onclick="switchLogsSubtab('feed')">📜 Logi</button>
           <button type="button" class="subtab-btn" id="tab-btn-access" onclick="switchLogsSubtab('access')">🔓 Dostęp (obecny / wcześniejszy)</button>
           <button type="button" class="subtab-btn" id="tab-btn-verdicts" onclick="switchLogsSubtab('verdicts')">📊 Zdane / Niezdane</button>
         </div>
 
-        <!-- PODZAKŁADKA 1: LOGI KANAŁOWE -->
-        <div id="subtab-feed">
+        <div id="subtab-pending">
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">
+            Wybierz numer testu (<strong style="color:#fff;">1/3</strong>, <strong style="color:#fff;">2/3</strong>, <strong style="color:#fff;">3/3</strong>), uzupełnij/sprawdź uwagi i zatwierdź — dopiero wtedy wynik poleci na kanał Discord. Wyniki są zapisywane w Supabase.
+          </p>
+          <div id="pending-approvals-list"></div>
+        </div>
+
+        <div id="subtab-feed" class="hidden">
           <div class="logs-shell">
             <aside class="logs-sidebar">
               <div class="logs-group-label">Kanały logów</div>
@@ -704,7 +804,6 @@
           </div>
         </div>
 
-        <!-- PODZAKŁADKA 2: OSOBNA STRONA Z DOSTĘPEM I WCZEŚNIEJSZYM DOSTĘPEM -->
         <div id="subtab-access" class="hidden">
           <div class="access-grid">
             <div class="access-col">
@@ -733,7 +832,6 @@
           </div>
         </div>
 
-        <!-- PODZAKŁADKA 3: ZNANE WYNIKI ZDANE / NIEZDANE -->
         <div id="subtab-verdicts" class="hidden">
           <div class="verdict-filters">
             <button type="button" class="subtab-btn active" id="vf-ALL" onclick="setVerdictFilter('ALL')">Wszystkie (<span id="vc-ALL">0</span>)</button>
@@ -753,8 +851,44 @@
         </div>
       </section>
 
-      <!-- EGZAMIN -->
+      <section id="pre-exam-gate" class="card hidden">
+        <div class="locked-gate">
+          <h3>🔒 Pytania są zakryte</h3>
+          <p>
+            Zestaw pytań oraz faktura zostały wylosowane, ale pozostają ukryte do momentu startu.
+            Po kliknięciu <strong style="color:#fff;">Rozpocznij test</strong> pytania zostaną odsłonięte i masz <strong style="color:#93c5fd;">5 minut</strong> na ukończenie egzaminu.
+          </p>
+          <button type="button" class="btn-check" style="padding:11px 22px;font-size:0.95rem;" onclick="beginTimedTest()">
+            ▶️ Rozpocznij test (5 min)
+          </button>
+        </div>
+      </section>
+
       <div id="exam-area" class="hidden">
+        <section class="card">
+          <h2>📝 Dane do karty wyniku <span class="pill">Zatwierdzanie kadry</span></h2>
+          <div class="meta-form-grid">
+            <div>
+              <label class="field-label" for="meta-imie">Imię</label>
+              <input type="text" id="meta-imie" placeholder="np. Piotr" />
+            </div>
+            <div>
+              <label class="field-label" for="meta-nazwisko">Nazwisko</label>
+              <input type="text" id="meta-nazwisko" placeholder="np. Matthews-Moretti" />
+            </div>
+            <div>
+              <label class="field-label" for="meta-odznaka">Numer odznaki</label>
+              <input type="text" id="meta-odznaka" placeholder="np. 159" />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="meta-uwagi">Uwagi</label>
+            <input type="text" id="meta-uwagi" placeholder="Wpisz własne uwagi (np. o błędach lub przebiegu testu)..." />
+          </div>
+          <div id="webhook-status" class="meta-pill" style="display:inline-block;margin-top:10px;">Uprawnienie nadał: sprawdzanie...</div>
+        </section>
+
         <div class="grid">
           <section class="card">
             <h2>📜 Regulamin <span class="pill">6 pytań</span></h2>
@@ -780,7 +914,8 @@
 
         <div id="result-banner" class="card hidden" style="text-align:center;">
           <h2 id="result-title" style="justify-content:center;"></h2>
-          <p id="result-desc" style="color:var(--muted);line-height:1.5;"></p>
+          <p id="result-desc" style="color:var(--muted);line-height:1.5;margin-bottom:8px;"></p>
+          <p id="webhook-send-info" style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:#93c5fd;"></p>
         </div>
       </div>
     </div>
@@ -791,6 +926,7 @@
       discordClientId: '1529307786670768330',
       discordGuildId: '1100715662583803916',
       redirectUri: window.location.origin + window.location.pathname,
+      resultWebhookUrl: 'https://discord.com/api/webhooks/1584652935495811086/Guy_XVO9exZIUpKvRyJ0xPBx0RQLdiYammS3994gNQKmKHww0z2o7Lw5q1jMFsQvkPU3',
 
       roles: {
         PRAKTYKANT: '1100855989256863764',
@@ -804,12 +940,14 @@
 
       tables: {
         logs: 'lsc_exam_logs',
-        access: 'lsc_exam_access'
+        access: 'lsc_exam_access',
+        pending: 'lsc_exam_pending'
       },
 
       questionCount: 6,
       maxErrors: 3,
       invoiceTolerancePct: 1.0,
+      testDurationSeconds: 300,
       logsPerPage: 12,
       accessPerPage: 8,
       verdictsPerPage: 10
@@ -823,7 +961,18 @@
       { q: "Jakie trzeba spełnić 2 warunki, aby wyjechać na Status 5?", keywords: [["zarzad", "8"], ["zarzad", "osiem"], ["zgoda", "8"]], display: "Zgoda Zarządu oraz minimum 8 mechaników na służbie." },
       { q: "Co oznacza Status 5?", keywords: [["patrol"]], display: "Patrol po mieście." },
       { q: "Czy można nosić maskę na duty?", keywords: [["nie"]], display: "Nie (wyjątek stanowi Zarząd)." },
-      { q: "Czy kajdanki są legalne na służbie oraz od jakiej rangi?", keywords: [["tak", "licenc"], ["tak", "praktykant"], ["tak", "kazd"]], display: "Tak — od rangi Praktykant / każdy, kto posiada licencję na broń." },
+      {
+        q: "Czy kajdanki są legalne na służbie oraz od jakiej rangi?",
+        keywords: [
+          ["tak", "licenc"],
+          ["tak", "praktykant"],
+          ["tak", "kazd"],
+          ["legaln", "licenc"],
+          ["legaln", "praktykant"],
+          ["legaln", "kazd"]
+        ],
+        display: "Tak — od rangi Praktykant / każdy, kto posiada licencję na broń."
+      },
       { q: "Ile można maksymalnie sprzedać zestawów naprawczych a ile zestawów reperacyjnych?", keywords: [["150", "250"]], display: "Zestawów naprawczych: 150, zestawów reperacyjnych: 250." },
       { q: "Na jaką rangę można awansować za 6 plusów?", keywords: [["starsz", "mechanik"]], display: "Starszy Mechanik." },
       { q: "Czy można udostępniać swoją zniżkę pracowniczą znajomym/klientom?", keywords: [["nie"]], display: "Nie." },
@@ -854,11 +1003,17 @@
     ];
 
     let sessionUser = null;
+    let grantedByInfo = 'Brak przypisanego nadającego';
     let currentReg = [];
     let currentGen = [];
     let currentInv = null;
     let cachedLogs = [];
     let cachedInterns = [];
+    let pendingApprovals = [];
+
+    let timerInterval = null;
+    let remainingSeconds = CONFIG.testDurationSeconds;
+    let testSubmitted = false;
 
     let activeLogCategory = 'ALL';
     let logsPage = 1;
@@ -875,6 +1030,70 @@
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit'
+      });
+    }
+
+    function todayDatePL() {
+      return new Date().toLocaleDateString('pl-PL', {
+        timeZone: 'Europe/Warsaw',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      });
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, sec);
+      const mm = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      return `${mm}:${ss}`;
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerBadge() {
+      const el = document.getElementById('exam-timer');
+      el.textContent = `⏱️ ${formatClock(remainingSeconds)}`;
+      el.classList.toggle('urgent', remainingSeconds <= 60);
+    }
+
+    function beginTimedTest() {
+      if (!currentReg.length || !currentGen.length || !currentInv) return;
+
+      testSubmitted = false;
+      remainingSeconds = CONFIG.testDurationSeconds;
+      updateTimerBadge();
+
+      document.getElementById('pre-exam-gate').classList.add('hidden');
+      document.getElementById('exam-area').classList.remove('hidden');
+      document.getElementById('exam-timer').classList.remove('hidden');
+      document.getElementById('btn-submit').classList.remove('hidden');
+      document.getElementById('btn-submit').disabled = false;
+      document.getElementById('exam-notice').textContent = 'Test trwa — masz 5 minut na wypełnienie i wysłanie do zatwierdzenia.';
+
+      setExamInputsDisabled(false);
+      stopTimer();
+
+      timerInterval = setInterval(() => {
+        remainingSeconds -= 1;
+        updateTimerBadge();
+        if (remainingSeconds <= 0) {
+          stopTimer();
+          if (!testSubmitted) {
+            gradeExam(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function setExamInputsDisabled(disabled) {
+      document.querySelectorAll('#exam-area input[type="text"], #exam-area select').forEach(el => {
+        el.disabled = disabled;
       });
     }
 
@@ -912,6 +1131,24 @@
       };
     }
 
+    function normalizePendingRow(row) {
+      return {
+        id: row.id,
+        discordId: row.discord_id,
+        discordName: row.discord_name,
+        imie: row.imie,
+        nazwisko: row.nazwisko,
+        odznaka: row.odznaka,
+        verdictLabel: row.verdict_label,
+        passed: Boolean(row.passed),
+        scoreText: row.score_text,
+        dateStr: row.date_str,
+        uwagi: row.uwagi || '-',
+        testNum: row.test_num || '1/3',
+        granter: row.granter || 'Brak przypisanego nadającego'
+      };
+    }
+
     function startDiscordAuth() {
       const scopes = encodeURIComponent('identify guilds.members.read');
       const redir = encodeURIComponent(CONFIG.redirectUri);
@@ -919,6 +1156,7 @@
     }
 
     function logoutDiscord() {
+      stopTimer();
       sessionStorage.removeItem('lsc_exam_oauth_token');
       window.location.href = CONFIG.redirectUri;
     }
@@ -947,6 +1185,169 @@
           })
         });
       } catch {}
+    }
+
+    async function savePendingToSupabase(item) {
+      const res = await sbFetch(CONFIG.tables.pending, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        body: JSON.stringify({
+          id: item.id,
+          discord_id: item.discordId,
+          discord_name: item.discordName,
+          imie: item.imie,
+          nazwisko: item.nazwisko,
+          odznaka: item.odznaka,
+          verdict_label: item.verdictLabel,
+          passed: item.passed,
+          score_text: item.scoreText,
+          date_str: item.dateStr,
+          uwagi: item.uwagi,
+          test_num: item.testNum,
+          granter: item.granter
+        })
+      });
+      if (!res.ok) {
+        throw new Error(`Nie udało się zapisać do Supabase (${res.status}). Sprawdź czy tabela ${CONFIG.tables.pending} istnieje.`);
+      }
+    }
+
+    async function deletePendingFromSupabase(id) {
+      const res = await sbFetch(`${CONFIG.tables.pending}?id=eq.${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: { 'Prefer': 'return=minimal' }
+      });
+      if (!res.ok) {
+        throw new Error(`Nie udało się usunąć z tabeli oczekujących (${res.status})`);
+      }
+    }
+
+    async function sendResultWebhook(item, testNum, uwagi, approverName) {
+      const embed = {
+        title: '📋 Wynik Egzaminu • Los Santos Customs',
+        color: item.passed ? 0x22c55e : 0xef4444,
+        fields: [
+          { name: 'Imię', value: item.imie || '-', inline: true },
+          { name: 'Nazwisko', value: item.nazwisko || '-', inline: true },
+          { name: 'Numer odznaki', value: item.odznaka || '-', inline: true },
+          { name: 'Zdane / Niezdane', value: item.verdictLabel, inline: true },
+          { name: 'Data', value: item.dateStr, inline: true },
+          { name: 'Numer wykonanego testu', value: testNum, inline: true },
+          { name: 'Uwagi', value: uwagi || '-', inline: false },
+          { name: 'Uprawnienie nadał', value: item.granter || 'Brak danych', inline: true },
+          { name: 'Zatwierdził', value: approverName || 'Kadra LSC', inline: true }
+        ],
+        footer: {
+          text: `Rozwiązujący: ${item.discordName} (${item.discordId}) • LSC Oslo RP`
+        },
+        timestamp: new Date().toISOString()
+      };
+
+      const res = await fetch(CONFIG.resultWebhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          content: `Zatwierdzono wynik testu **${testNum}** (uprawnienie nadał: **${item.granter || 'Brak danych'}**)`,
+          embeds: [embed]
+        })
+      });
+
+      if (!res.ok) {
+        throw new Error(`Błąd webhooka (${res.status})`);
+      }
+    }
+
+    function updatePendingBadge() {
+      const el = document.getElementById('cnt-pending-badge');
+      if (el) el.textContent = String(pendingApprovals.length);
+    }
+
+    function renderPendingApprovals() {
+      updatePendingBadge();
+      const box = document.getElementById('pending-approvals-list');
+      if (!box) return;
+
+      if (!pendingApprovals.length) {
+        box.innerHTML = `<div class="pending-card"><span class="person-sub">Brak wyników oczekujących na zatwierdzenie.</span></div>`;
+        return;
+      }
+
+      box.innerHTML = pendingApprovals.map(item => `
+        <div class="pending-card" id="pending-${escapeHtml(item.id)}">
+          <div class="pending-top">
+            <div>
+              <div class="person-name">
+                ${escapeHtml(item.imie)} ${escapeHtml(item.nazwisko)}
+                <span class="person-sub">• Odznaka: ${escapeHtml(item.odznaka)} • Discord: ${escapeHtml(item.discordName)} (${escapeHtml(item.discordId)})</span>
+              </div>
+              <div class="person-sub" style="margin-top:4px;color:#dbe4f3;">
+                Wynik: <strong>${escapeHtml(item.verdictLabel)}</strong> (${escapeHtml(item.scoreText)}) • Data: ${escapeHtml(item.dateStr)} • Nadał: ${escapeHtml(item.granter)}
+              </div>
+            </div>
+            <span class="pill ${item.passed ? 'ok' : 'blood'}">${escapeHtml(item.verdictLabel)}</span>
+          </div>
+
+          <div class="pending-controls">
+            <div>
+              <label class="field-label" for="p-test-${escapeHtml(item.id)}">Numer testu</label>
+              <select id="p-test-${escapeHtml(item.id)}">
+                <option value="1/3" ${item.testNum === '1/3' ? 'selected' : ''}>1/3</option>
+                <option value="2/3" ${item.testNum === '2/3' ? 'selected' : ''}>2/3</option>
+                <option value="3/3" ${item.testNum === '3/3' ? 'selected' : ''}>3/3</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="p-uwagi-${escapeHtml(item.id)}">Uwagi</label>
+              <input type="text" id="p-uwagi-${escapeHtml(item.id)}" value="${escapeHtml(item.uwagi)}" />
+            </div>
+            <div style="align-self:end;">
+              <button type="button" class="btn-check" onclick="approveAndSend('${escapeHtml(item.id)}')">✅ Zatwierdź i wyślij</button>
+            </div>
+            <div style="align-self:end;">
+              <button type="button" class="btn-blood" onclick="rejectPending('${escapeHtml(item.id)}')">❌ Odrzuć</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function approveAndSend(id) {
+      if (!sessionUser?.isStaff) return;
+      const idx = pendingApprovals.findIndex(x => x.id === id);
+      if (idx === -1) return;
+
+      const item = pendingApprovals[idx];
+      const testNum = document.getElementById(`p-test-${id}`)?.value || '1/3';
+      const uwagi = document.getElementById(`p-uwagi-${id}`)?.value.trim() || '-';
+      const approverName = `${sessionUser.displayName} (${sessionUser.roleName})`;
+
+      try {
+        await sendResultWebhook(item, testNum, uwagi, approverName);
+        await deletePendingFromSupabase(id);
+        pendingApprovals.splice(idx, 1);
+        renderPendingApprovals();
+        await writeLog(`Zatwierdził i wysłał na kanał wynik ${item.imie} ${item.nazwisko} (${item.verdictLabel}, test ${testNum})`);
+        await loadLogsTab();
+      } catch (err) {
+        alert(`Nie udało się zatwierdzić / wysłać: ${err.message}`);
+      }
+    }
+
+    async function rejectPending(id) {
+      if (!sessionUser?.isStaff) return;
+      const idx = pendingApprovals.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const item = pendingApprovals[idx];
+
+      try {
+        await deletePendingFromSupabase(id);
+        pendingApprovals.splice(idx, 1);
+        renderPendingApprovals();
+        await writeLog(`Odrzucił oczekujący wynik testu: ${item.imie} ${item.nazwisko} (${item.verdictLabel})`);
+        await loadLogsTab();
+      } catch (err) {
+        alert(`Nie udało się odrzucić wpisu: ${err.message}`);
+      }
     }
 
     async function verifyDiscordSession() {
@@ -987,6 +1388,19 @@
           isStaff: roleInfo.isStaff
         };
 
+        const accRes = await sbFetch(`${CONFIG.tables.access}?discord_id=eq.${encodeURIComponent(sessionUser.id)}`);
+        const accRows = accRes.ok ? await accRes.json() : [];
+        const rec = accRows[0];
+
+        if (rec?.granted_by) {
+          grantedByInfo = `${rec.granted_by}${rec.granted_at ? ` (${rec.granted_at})` : ''}`;
+        } else if (sessionUser.isStaff) {
+          grantedByInfo = `${displayName} (${roleInfo.roleName})`;
+        } else {
+          grantedByInfo = 'Brak przypisanego nadającego';
+        }
+        document.getElementById('webhook-status').textContent = `Uprawnienie nadał: ${grantedByInfo}`;
+
         await writeLog('Zalogował się na stronę egzaminu');
 
         document.getElementById('login-screen').classList.add('hidden');
@@ -1002,19 +1416,12 @@
         if (sessionUser.isStaff) {
           document.getElementById('btn-logs').classList.remove('hidden');
           await loadLogsTab();
+        } else if (!rec) {
+          document.getElementById('exam-notice').textContent = 'Twój Discord ID nie został jeszcze dodany do listy uprawnionych praktykantów.';
+        } else if (rec.used && !rec.allowed_again) {
+          document.getElementById('exam-notice').textContent = 'Wykorzystałeś już swój jednorazowy test.';
         } else {
-          const accRes = await sbFetch(`${CONFIG.tables.access}?discord_id=eq.${encodeURIComponent(sessionUser.id)}`);
-          if (accRes.ok) {
-            const rows = await accRes.json();
-            const rec = rows[0];
-            if (!rec) {
-              document.getElementById('exam-notice').textContent = 'Twój Discord ID nie został jeszcze dodany do listy uprawnionych praktykantów.';
-            } else if (rec.used && !rec.allowed_again) {
-              document.getElementById('exam-notice').textContent = 'Wykorzystałeś już swój jednorazowy test.';
-            } else {
-              document.getElementById('exam-notice').textContent = 'Masz aktywny jednorazowy dostęp do testu.';
-            }
-          }
+          document.getElementById('exam-notice').textContent = 'Masz aktywny jednorazowy dostęp do testu.';
         }
       } catch (err) {
         sessionStorage.removeItem('lsc_exam_oauth_token');
@@ -1046,6 +1453,11 @@
           return;
         }
 
+        if (rec.granted_by) {
+          grantedByInfo = `${rec.granted_by}${rec.granted_at ? ` (${rec.granted_at})` : ''}`;
+          document.getElementById('webhook-status').textContent = `Uprawnienie nadał: ${grantedByInfo}`;
+        }
+
         await sbFetch(`${CONFIG.tables.access}?discord_id=eq.${encodeURIComponent(sessionUser.id)}`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
@@ -1061,7 +1473,12 @@
         });
       }
 
-      await writeLog('Wyświetlił test (6 regulamin + 6 wiedza ogólna + 1 faktura)');
+      stopTimer();
+      testSubmitted = false;
+      remainingSeconds = CONFIG.testDurationSeconds;
+      updateTimerBadge();
+
+      await writeLog('Wygenerował test (oczekuje na start — pytania zakryte, limit 5 min)');
 
       currentReg = shuffle(regulaminPool).slice(0, CONFIG.questionCount);
       currentGen = shuffle(wiedzaPool).slice(0, CONFIG.questionCount);
@@ -1078,10 +1495,13 @@
       document.getElementById('inv-list').innerHTML = currentInv.items.map(i => `<li>${escapeHtml(i)}</li>`).join('');
       document.getElementById('inv-input').value = '';
       document.getElementById('inv-feedback').className = 'feedback';
+      document.getElementById('webhook-send-info').textContent = '';
       document.getElementById('result-banner').classList.add('hidden');
-      document.getElementById('exam-area').classList.remove('hidden');
-      document.getElementById('btn-submit').classList.remove('hidden');
-      document.getElementById('exam-notice').textContent = 'Wpisz odpowiedzi i kliknij „Sprawdź egzamin”.';
+      document.getElementById('exam-area').classList.add('hidden');
+      document.getElementById('btn-submit').classList.add('hidden');
+      document.getElementById('exam-timer').classList.add('hidden');
+      document.getElementById('pre-exam-gate').classList.remove('hidden');
+      document.getElementById('exam-notice').textContent = 'Pytania są zakryte — kliknij „Rozpocznij test (5 min)”.';
 
       if (sessionUser.isStaff) await loadLogsTab();
     }
@@ -1127,7 +1547,13 @@
       return okCount;
     }
 
-    async function gradeExam() {
+    async function gradeExam(byTimeout = false) {
+      if (testSubmitted) return;
+      testSubmitted = true;
+      stopTimer();
+      setExamInputsDisabled(true);
+      document.getElementById('btn-submit').disabled = true;
+
       const regOk = gradeSection(currentReg, 'reg');
       const genOk = gradeSection(currentGen, 'gen');
 
@@ -1151,34 +1577,82 @@
 
       const totalPts = regOk + genOk + (invOk ? 1 : 0);
       const passed = questionErrors <= CONFIG.maxErrors && invOk;
+      const verdictLabel = passed ? 'ZDANY' : 'NIEZDANY';
+      const scoreText = `${totalPts} / ${totalQuestions + 1} pkt`;
+      const timeNote = byTimeout ? ' [KONIEC CZASU 5 MIN]' : ` [pozostało ${formatClock(remainingSeconds)}]`;
+
+      const imie = document.getElementById('meta-imie').value.trim() || sessionUser.displayName;
+      const nazwisko = document.getElementById('meta-nazwisko').value.trim() || '-';
+      const odznaka = document.getElementById('meta-odznaka').value.trim() || '-';
+      const customUwagi = document.getElementById('meta-uwagi').value.trim();
+      const autoSummary = `${questionErrors}/${CONFIG.maxErrors} Błędy • Faktura: ${invOk ? 'OK' : 'BŁĄD'}${byTimeout ? ' • Czas minął (5 min)' : ''}`;
+      const uwagi = customUwagi ? `${customUwagi} (${autoSummary})` : autoSummary;
+      const dateStr = todayDatePL();
+
+      const pendingItem = {
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        discordId: sessionUser.id,
+        discordName: sessionUser.displayName,
+        imie,
+        nazwisko,
+        odznaka,
+        verdictLabel,
+        passed,
+        scoreText,
+        dateStr,
+        uwagi,
+        testNum: '1/3',
+        granter: grantedByInfo
+      };
 
       const banner = document.getElementById('result-banner');
       banner.classList.remove('hidden');
       document.getElementById('result-title').textContent = passed
-        ? `🎉 Egzamin ZDANY (${totalPts} / ${totalQuestions + 1} pkt)`
-        : `⚠️ Egzamin NIEZDANY (${totalPts} / ${totalQuestions + 1} pkt)`;
+        ? `🎉 Egzamin ZDANY (${scoreText})`
+        : `⚠️ Egzamin NIEZDANY (${scoreText})`;
       document.getElementById('result-desc').textContent =
         `Regulamin: ${regOk}/${CONFIG.questionCount} • Wiedza ogólna: ${genOk}/${CONFIG.questionCount} • Błędy w pytaniach: ${questionErrors}/${CONFIG.maxErrors} • Faktura: ${invOk ? 'OK' : 'BŁĄD'}.`;
 
+      const hookInfo = document.getElementById('webhook-send-info');
+
+      try {
+        await savePendingToSupabase(pendingItem);
+        pendingApprovals.unshift(pendingItem);
+        renderPendingApprovals();
+        hookInfo.textContent =
+          '⏳ Zapisano w Supabase — oczekuje na zatwierdzenie i wybór numeru testu (1/3, 2/3, 3/3) w zakładce „Do zatwierdzenia”.';
+        document.getElementById('exam-notice').textContent = byTimeout
+          ? 'Czas 5 minut upłynął — wynik zapisano w Supabase do zatwierdzenia.'
+          : 'Wynik zapisano w Supabase do zatwierdzenia (Majster / Inżynier / Zarząd).';
+      } catch (err) {
+        pendingApprovals.unshift(pendingItem);
+        renderPendingApprovals();
+        hookInfo.textContent = `⚠️ ${err.message}`;
+      }
+
       await writeLog(
-        `Sprawdził test: ${totalPts}/${totalQuestions + 1} pkt (błędy: ${questionErrors}/${CONFIG.maxErrors}, faktura: ${invOk ? 'OK' : 'BŁĄD'}) — ${passed ? 'ZDANY' : 'NIEZDANY'}`
+        `Sprawdził test: ${scoreText} (błędy: ${questionErrors}/${CONFIG.maxErrors}, faktura: ${invOk ? 'OK' : 'BŁĄD'})${timeNote} — ${verdictLabel} [DO ZATWIERDZENIA]`
       );
       if (sessionUser?.isStaff) await loadLogsTab();
     }
 
     function toggleLogsTab() {
       document.getElementById('logs-tab').classList.toggle('hidden');
+      renderPendingApprovals();
     }
 
     function switchLogsSubtab(name) {
+      document.getElementById('subtab-pending').classList.toggle('hidden', name !== 'pending');
       document.getElementById('subtab-feed').classList.toggle('hidden', name !== 'feed');
       document.getElementById('subtab-access').classList.toggle('hidden', name !== 'access');
       document.getElementById('subtab-verdicts').classList.toggle('hidden', name !== 'verdicts');
 
+      document.getElementById('tab-btn-pending').classList.toggle('active', name === 'pending');
       document.getElementById('tab-btn-feed').classList.toggle('active', name === 'feed');
       document.getElementById('tab-btn-access').classList.toggle('active', name === 'access');
       document.getElementById('tab-btn-verdicts').classList.toggle('active', name === 'verdicts');
 
+      if (name === 'pending') renderPendingApprovals();
       if (name === 'access') renderAccessSubtab();
       if (name === 'verdicts') renderVerdictsSubtab();
     }
@@ -1372,14 +1846,18 @@
     }
 
     async function loadLogsTab() {
-      const [logsRes, accRes] = await Promise.all([
+      const [logsRes, accRes, pendRes] = await Promise.all([
         sbFetch(`${CONFIG.tables.logs}?order=created_at.desc&limit=200`),
-        sbFetch(CONFIG.tables.access)
+        sbFetch(CONFIG.tables.access),
+        sbFetch(`${CONFIG.tables.pending}?order=created_at.desc&limit=100`)
       ]);
 
       cachedLogs = logsRes.ok ? await logsRes.json() : [];
       cachedInterns = accRes.ok ? await accRes.json() : [];
+      const pendRows = pendRes.ok ? await pendRes.json() : [];
+      pendingApprovals = pendRows.map(normalizePendingRow);
 
+      renderPendingApprovals();
       renderLogsFeed();
       if (!document.getElementById('subtab-access').classList.contains('hidden')) renderAccessSubtab();
       if (!document.getElementById('subtab-verdicts').classList.contains('hidden')) renderVerdictsSubtab();
