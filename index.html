@@ -9,22 +9,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #05070c;
-      --bg-cinema: #080c14;
-      --panel: #0d1320;
-      --panel-2: #121a2b;
-      --panel-3: #090e18;
-      --line: #1c273d;
-      --line-soft: #151e30;
+      --bg-void: #060911;
+      --bg-cinema: #090e18;
+      --panel: #0e1523;
+      --panel-2: #141e30;
+      --panel-3: #0a101b;
+      --line: #1e2a42;
+      --line-soft: #162033;
       --blue: #3b82f6;
-      --blue-glow: rgba(59, 130, 246, 0.24);
       --sky: #60a5fa;
       --blood: #dc2626;
       --blood-bright: #ef4444;
-      --blood-glow: rgba(220, 38, 38, 0.28);
-      --crimson-tint: rgba(220, 38, 38, 0.09);
       --ink: #eef2f9;
-      --muted: #8896b0;
+      --muted: #8b9bb5;
       --ok: #22c55e;
       --discord: #5865F2;
     }
@@ -39,76 +36,63 @@
       min-height: 100vh;
       color: var(--ink);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-void);
-      background-image:
-        radial-gradient(ellipse 75% 40% at 50% -6%, rgba(59, 130, 246, 0.16), transparent 65%),
-        radial-gradient(circle at 86% 18%, rgba(220, 38, 38, 0.14), transparent 42%),
-        radial-gradient(circle at 14% 75%, rgba(37, 99, 235, 0.10), transparent 46%),
-        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-cinema) 100%);
-      padding: 20px 16px 64px;
-      overflow-x: hidden;
+      background: linear-gradient(180deg, var(--bg-void) 0%, var(--bg-cinema) 100%);
+      padding: 18px 14px 56px;
     }
 
     .container {
-      max-width: 1380px;
+      max-width: 1320px;
       margin: 0 auto;
     }
 
     .cinema-bar {
       height: 3px;
-      background: linear-gradient(90deg, var(--blue), #1d4ed8, var(--blood), var(--blood-bright));
+      background: linear-gradient(90deg, var(--blue), var(--blood-bright));
     }
 
     .top-header {
-      background: linear-gradient(180deg, rgba(15, 23, 40, 0.96), rgba(10, 15, 27, 0.96));
+      background: var(--panel);
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
-      margin-bottom: 18px;
-      box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.95);
+      margin-bottom: 16px;
     }
 
     .header-body {
-      padding: 16px 22px;
+      padding: 14px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .brand-title {
       font-family: 'Chakra Petch', sans-serif;
       font-style: italic;
       font-weight: 700;
-      font-size: clamp(1.18rem, 2.3vw, 1.48rem);
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: #ffffff;
     }
 
-    .brand-title .blood-accent {
-      color: var(--blood-bright);
-    }
-
-    .brand-title .blue-accent {
-      color: var(--sky);
-    }
+    .brand-title .blood-accent { color: var(--blood-bright); }
+    .brand-title .blue-accent { color: var(--sky); }
 
     .brand-sub {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .card {
-      background: linear-gradient(180deg, rgba(14, 21, 36, 0.94), rgba(10, 15, 26, 0.96));
+      background: var(--panel);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 20px 50px -28px rgba(0, 0, 0, 0.95);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
     }
 
     .card h2 {
@@ -116,8 +100,8 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      font-size: 1.04rem;
-      margin-bottom: 14px;
+      font-size: 1.02rem;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       flex-wrap: wrap;
@@ -131,7 +115,7 @@
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 6px;
-      background: rgba(59, 130, 246, 0.14);
+      background: rgba(59, 130, 246, 0.15);
       border: 1px solid rgba(59, 130, 246, 0.36);
       color: var(--sky);
     }
@@ -153,22 +137,21 @@
       border: 1px solid var(--line);
       background: var(--panel-2);
       color: var(--ink);
-      padding: 9px 15px;
-      border-radius: 9px;
+      padding: 8px 14px;
+      border-radius: 8px;
       font-family: 'Inter', sans-serif;
       font-weight: 600;
-      font-size: 0.86rem;
-      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+      font-size: 0.85rem;
     }
 
-    button:hover {
-      transform: translateY(-1px);
+    button:hover:not(:disabled) {
       border-color: var(--sky);
-      background: #172238;
+      background: #1a263d;
     }
 
-    button:active {
-      transform: translateY(0);
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .btn-discord {
@@ -177,47 +160,36 @@
       color: #fff;
     }
 
-    .btn-discord:hover {
-      background: #4752C4;
-      border-color: rgba(255, 255, 255, 0.3);
-    }
+    .btn-discord:hover:not(:disabled) { background: #4752C4; }
 
     .btn-primary {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      background: #2563eb;
       border-color: #60a5fa;
       color: #fff;
-      box-shadow: 0 8px 22px -10px var(--blue-glow);
     }
 
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-    }
+    .btn-primary:hover:not(:disabled) { background: #1d4ed8; }
 
     .btn-blood {
-      background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%);
+      background: #b91c1c;
       border-color: #ef4444;
       color: #fff;
-      box-shadow: 0 8px 22px -10px var(--blood-glow);
     }
 
-    .btn-blood:hover {
-      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
-    }
+    .btn-blood:hover:not(:disabled) { background: #991b1b; }
 
     .btn-check {
-      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      background: #15803d;
       border-color: #4ade80;
       color: #f0fdf4;
     }
 
-    .btn-check:hover {
-      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
-    }
+    .btn-check:hover:not(:disabled) { background: #166534; }
 
     .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      gap: 16px;
     }
 
     @media (max-width: 860px) {
@@ -228,38 +200,20 @@
       background: var(--panel-3);
       border: 1px solid var(--line-soft);
       border-left: 3px solid var(--blue);
-      border-radius: 10px;
-      padding: 13px 15px;
-      margin-bottom: 11px;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      border-radius: 9px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
     }
 
-    .q-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .q-item:focus-within {
-      border-color: rgba(96, 165, 250, 0.45);
-      background: #0c1220;
-    }
-
-    .q-item.passed {
-      border-color: rgba(34, 197, 94, 0.5);
-      border-left-color: var(--ok);
-      background: rgba(34, 197, 94, 0.06);
-    }
-
-    .q-item.failed {
-      border-color: rgba(239, 68, 68, 0.55);
-      border-left-color: var(--blood-bright);
-      background: rgba(220, 38, 38, 0.08);
-    }
+    .q-item:last-child { margin-bottom: 0; }
+    .q-item.passed { border-color: rgba(34, 197, 94, 0.5); border-left-color: var(--ok); }
+    .q-item.failed { border-color: rgba(239, 68, 68, 0.55); border-left-color: var(--blood-bright); }
 
     .q-text {
       font-weight: 600;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       line-height: 1.45;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
       color: #f8fafc;
     }
 
@@ -269,20 +223,13 @@
       border: 1px solid var(--line);
       color: var(--ink);
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       font-family: 'Inter', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       outline: none;
-      transition: border-color 0.15s ease;
     }
 
-    input[type="text"]::placeholder {
-      color: #55637d;
-    }
-
-    input[type="text"]:focus {
-      border-color: var(--sky);
-    }
+    input[type="text"]:focus { border-color: var(--sky); }
 
     .feedback {
       margin-top: 8px;
@@ -294,29 +241,21 @@
     }
 
     .feedback.show { display: block; }
-    .feedback.ok {
-      background: rgba(34, 197, 94, 0.12);
-      color: #bbf7d0;
-      border-left: 3px solid var(--ok);
-    }
-    .feedback.bad {
-      background: rgba(220, 38, 38, 0.14);
-      color: #fecaca;
-      border-left: 3px solid var(--blood-bright);
-    }
+    .feedback.ok { background: rgba(34, 197, 94, 0.12); color: #bbf7d0; border-left: 3px solid var(--ok); }
+    .feedback.bad { background: rgba(220, 38, 38, 0.14); color: #fecaca; border-left: 3px solid var(--blood-bright); }
 
     .invoice-box {
       background: #060911;
       border: 1px solid var(--line);
       border-left: 4px solid var(--blood-bright);
-      border-radius: 11px;
-      padding: 18px;
+      border-radius: 10px;
+      padding: 16px;
     }
 
     .invoice-title {
       font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
-      font-size: 1.06rem;
+      font-size: 1.04rem;
       color: var(--sky);
       margin-bottom: 10px;
     }
@@ -324,8 +263,8 @@
     .invoice-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
       font-size: 0.82rem;
       font-family: 'JetBrains Mono', monospace;
     }
@@ -340,9 +279,9 @@
 
     .invoice-list {
       margin-left: 20px;
-      margin-bottom: 16px;
-      line-height: 1.7;
-      font-size: 0.93rem;
+      margin-bottom: 14px;
+      line-height: 1.65;
+      font-size: 0.92rem;
       color: #cbd5e1;
     }
 
@@ -351,14 +290,14 @@
       border: 1px solid rgba(239, 68, 68, 0.5);
       color: #fecaca;
       padding: 12px 16px;
-      border-radius: 12px;
-      margin-bottom: 16px;
+      border-radius: 10px;
+      margin-bottom: 14px;
       font-size: 0.88rem;
     }
 
     .tag {
       font-family: 'JetBrains Mono', monospace;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 8px;
       background: var(--panel-3);
       border: 1px solid var(--line);
@@ -380,47 +319,72 @@
 
     .meta-pill {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      padding: 4px 10px;
+      font-size: 0.74rem;
+      padding: 4px 9px;
       border-radius: 6px;
       background: var(--panel-3);
       border: 1px solid var(--line);
       color: #cbd5e1;
     }
 
-    /* DUŻY MODUŁ LOGÓW */
-    .logs-shell {
-      display: grid;
-      grid-template-columns: 245px 1fr 320px;
-      gap: 18px;
-      background: #060911;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px;
-      min-height: 620px;
+    /* ZAKŁADKI WEWNĄTRZ PANELU LOGÓW */
+    .subtabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line-soft);
     }
 
-    @media (max-width: 1080px) {
+    .subtab-btn {
+      background: var(--panel-3);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .subtab-btn.active {
+      background: rgba(220, 38, 38, 0.18);
+      border-color: var(--blood-bright);
+      color: #fca5a5;
+    }
+
+    /* KANAŁOWY WIDOK LOGÓW */
+    .logs-shell {
+      display: grid;
+      grid-template-columns: 230px 1fr 300px;
+      gap: 16px;
+      background: #060911;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    @media (max-width: 1060px) {
       .logs-shell { grid-template-columns: 1fr; }
     }
 
     .logs-sidebar {
       background: var(--panel-3);
       border: 1px solid var(--line-soft);
-      border-radius: 10px;
-      padding: 12px;
+      border-radius: 9px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .logs-group-label {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
       color: #64748b;
-      padding: 8px 10px 4px;
+      padding: 6px 8px 2px;
     }
 
     .ch-btn {
@@ -429,90 +393,76 @@
       background: transparent;
       border: 1px solid transparent;
       color: var(--muted);
-      padding: 10px 12px;
-      border-radius: 8px;
+      padding: 9px 11px;
+      border-radius: 7px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transform: none !important;
     }
 
-    .ch-btn:hover {
-      background: rgba(59, 130, 246, 0.10);
-      border-color: rgba(59, 130, 246, 0.28);
+    .ch-btn:hover:not(:disabled) {
+      background: rgba(59, 130, 246, 0.1);
       color: #e2e8f0;
     }
 
     .ch-btn.active {
       background: rgba(220, 38, 38, 0.16);
-      border-color: rgba(239, 68, 68, 0.48);
+      border-color: rgba(239, 68, 68, 0.45);
       color: #fca5a5;
       font-weight: 700;
     }
 
     .ch-hash {
       color: var(--blood-bright);
-      margin-right: 5px;
+      margin-right: 4px;
       font-weight: 700;
     }
 
     .logs-feed {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      max-height: 720px;
-      overflow-y: auto;
-      padding-right: 6px;
+      gap: 9px;
     }
 
     .log-entry {
       background: var(--panel-3);
       border: 1px solid var(--line-soft);
-      border-left: 4px solid var(--blue);
-      border-radius: 10px;
-      padding: 14px 16px;
+      border-left: 3px solid var(--blue);
+      border-radius: 9px;
+      padding: 12px 15px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
-    .log-entry.cat-LOGIN {
-      border-left-color: var(--sky);
-    }
-
-    .log-entry.cat-EXAM {
-      border-left-color: #a855f7;
-    }
-
-    .log-entry.cat-ACCESS {
-      border-left-color: var(--blood-bright);
-      background: linear-gradient(90deg, rgba(220, 38, 38, 0.09), var(--panel-3) 35%);
-    }
+    .log-entry.cat-LOGIN { border-left-color: var(--sky); }
+    .log-entry.cat-EXAM { border-left-color: #a855f7; }
+    .log-entry.cat-ACCESS { border-left-color: var(--blood-bright); }
 
     .log-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 0.84rem;
+      gap: 8px;
+      font-size: 0.82rem;
     }
 
     .log-user-wrap {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .log-ch-tag {
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
-      font-size: 0.78rem;
-      padding: 3px 9px;
-      border-radius: 6px;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 5px;
       background: rgba(220, 38, 38, 0.16);
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.34);
@@ -524,97 +474,59 @@
       border-color: rgba(59, 130, 246, 0.36);
     }
 
-    .log-author {
-      font-weight: 700;
-      font-size: 0.94rem;
-      color: #f8fafc;
-    }
-
-    .log-meta-id {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .log-time {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      color: #7c8ca8;
-    }
+    .log-author { font-weight: 700; font-size: 0.92rem; color: #f8fafc; }
+    .log-meta-id { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--muted); }
+    .log-time { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: #7c8ca8; }
 
     .log-msg {
-      font-size: 0.91rem;
+      font-size: 0.89rem;
       color: #e2e8f0;
-      line-height: 1.5;
+      line-height: 1.45;
       font-family: 'JetBrains Mono', monospace;
-    }
-
-    .log-actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 2px;
     }
 
     .logs-right {
       background: var(--panel-3);
       border: 1px solid var(--line-soft);
-      border-radius: 10px;
-      padding: 14px;
+      border-radius: 9px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .logs-right h3 {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
       color: var(--sky);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
-    .right-box {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
+    .right-box { display: flex; flex-direction: column; gap: 8px; }
 
-    /* LISTA PRAKTYKANTÓW W LOGACH */
-    .interns-section {
-      margin-top: 18px;
-      background: #060911;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px;
-    }
-
-    .interns-grid {
+    /* PODZAKŁADKA DOSTĘP */
+    .access-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 16px;
-      margin-top: 12px;
     }
 
     @media (max-width: 900px) {
-      .interns-grid { grid-template-columns: 1fr; }
+      .access-grid { grid-template-columns: 1fr; }
     }
 
-    .intern-col {
-      background: var(--panel-3);
-      border: 1px solid var(--line-soft);
+    .access-col {
+      background: #060911;
+      border: 1px solid var(--line);
       border-radius: 10px;
       padding: 14px;
     }
 
-    .intern-col h4 {
+    .access-col h3 {
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
       margin-bottom: 10px;
       display: flex;
       align-items: center;
@@ -622,11 +534,11 @@
       gap: 8px;
     }
 
-    .intern-item {
-      background: var(--panel);
+    .person-row {
+      background: var(--panel-3);
       border: 1px solid var(--line-soft);
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       margin-bottom: 8px;
       display: flex;
       flex-wrap: wrap;
@@ -635,21 +547,47 @@
       gap: 10px;
     }
 
-    .intern-item:last-child {
-      margin-bottom: 0;
+    .person-row:last-child { margin-bottom: 0; }
+    .person-name { font-weight: 700; font-size: 0.92rem; color: #f8fafc; }
+    .person-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    /* PODZAKŁADKA ZDANE / NIEZDANE */
+    .verdict-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    .intern-name {
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: #f8fafc;
+    .verdict-card {
+      background: #060911;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blue);
+      border-radius: 9px;
+      padding: 12px 15px;
+      margin-bottom: 9px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .intern-id {
+    .verdict-card.passed { border-left-color: var(--ok); }
+    .verdict-card.failed { border-left-color: var(--blood-bright); }
+
+    .pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-soft);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 2px;
     }
 
     .hidden { display: none !important; }
@@ -706,68 +644,110 @@
         </div>
       </div>
 
-      <!-- ZAKŁADKA LOGI (Majster, Inżynier, Zarząd) -->
+      <!-- PANEL LOGÓW Z OSOBNYMI ZAKŁADKAMI -->
       <section id="logs-tab" class="card hidden">
-        <h2>📋 Logi <span class="pill blood" id="logs-count-badge">0 wpisów</span></h2>
+        <h2>📋 Panel Logów &amp; Dostępów <span class="pill blood" id="logs-count-badge">0 wpisów</span></h2>
 
-        <div class="logs-shell">
-          <aside class="logs-sidebar">
-            <div class="logs-group-label">Kanały logów</div>
-            <button type="button" class="ch-btn active" data-cat="ALL" onclick="selectLogCategory('ALL')">
-              <span><span class="ch-hash">#</span>wszystkie</span>
-              <span id="cnt-ALL">0</span>
-            </button>
-            <button type="button" class="ch-btn" data-cat="LOGIN" onclick="selectLogCategory('LOGIN')">
-              <span><span class="ch-hash">#</span>logowania</span>
-              <span id="cnt-LOGIN">0</span>
-            </button>
-            <button type="button" class="ch-btn" data-cat="EXAM" onclick="selectLogCategory('EXAM')">
-              <span><span class="ch-hash">#</span>egzaminy</span>
-              <span id="cnt-EXAM">0</span>
-            </button>
-            <button type="button" class="ch-btn" data-cat="ACCESS" onclick="selectLogCategory('ACCESS')">
-              <span><span class="ch-hash">#</span>zezwolenia</span>
-              <span id="cnt-ACCESS">0</span>
-            </button>
-          </aside>
-
-          <div class="logs-feed" id="logs-feed"></div>
-
-          <aside class="logs-right">
-            <div class="right-box">
-              <h3>Szukaj w logach</h3>
-              <input type="text" id="log-search" placeholder="Nick, ID lub treść..." oninput="renderLogsFeed()" />
-            </div>
-
-            <div class="right-box" style="border-top:1px solid var(--line-soft);padding-top:12px;">
-              <h3>Dodaj ID / Zezwolenie praktykanta</h3>
-              <input type="text" id="grant-user-id" placeholder="Discord User ID" />
-              <input type="text" id="grant-user-name" placeholder="Nazwa na LSC (opcjonalnie)" />
-              <button type="button" class="btn-blood" style="width:100%;" onclick="grantInternAccess()">🔓 Nadaj zezwolenie</button>
-            </div>
-          </aside>
+        <div class="subtabs-bar">
+          <button type="button" class="subtab-btn active" id="tab-btn-feed" onclick="switchLogsSubtab('feed')">📜 Logi</button>
+          <button type="button" class="subtab-btn" id="tab-btn-access" onclick="switchLogsSubtab('access')">🔓 Dostęp (obecny / wcześniejszy)</button>
+          <button type="button" class="subtab-btn" id="tab-btn-verdicts" onclick="switchLogsSubtab('verdicts')">📊 Zdane / Niezdane</button>
         </div>
 
-        <!-- LISTA PRAKTYKANTÓW: MAJĄ DOSTĘP / MIELI DOSTĘP -->
-        <div class="interns-section">
-          <h3 style="font-family:'Chakra Petch',sans-serif;font-size:0.98rem;text-transform:uppercase;letter-spacing:0.04em;color:#f8fafc;">
-            👥 Praktykanci — dostęp do testu
-          </h3>
-          <div class="interns-grid">
-            <div class="intern-col">
-              <h4>
+        <!-- PODZAKŁADKA 1: LOGI KANAŁOWE -->
+        <div id="subtab-feed">
+          <div class="logs-shell">
+            <aside class="logs-sidebar">
+              <div class="logs-group-label">Kanały logów</div>
+              <button type="button" class="ch-btn active" data-cat="ALL" onclick="selectLogCategory('ALL')">
+                <span><span class="ch-hash">#</span>wszystkie</span>
+                <span id="cnt-ALL">0</span>
+              </button>
+              <button type="button" class="ch-btn" data-cat="LOGIN" onclick="selectLogCategory('LOGIN')">
+                <span><span class="ch-hash">#</span>logowania</span>
+                <span id="cnt-LOGIN">0</span>
+              </button>
+              <button type="button" class="ch-btn" data-cat="EXAM" onclick="selectLogCategory('EXAM')">
+                <span><span class="ch-hash">#</span>egzaminy</span>
+                <span id="cnt-EXAM">0</span>
+              </button>
+              <button type="button" class="ch-btn" data-cat="ACCESS" onclick="selectLogCategory('ACCESS')">
+                <span><span class="ch-hash">#</span>zezwolenia</span>
+                <span id="cnt-ACCESS">0</span>
+              </button>
+            </aside>
+
+            <div>
+              <div class="logs-feed" id="logs-feed"></div>
+              <div class="pager">
+                <span id="logs-page-info">Strona 1 / 1</span>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" id="logs-prev" onclick="changeLogsPage(-1)">← Poprzednia</button>
+                  <button type="button" id="logs-next" onclick="changeLogsPage(1)">Następna →</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="logs-right">
+              <div class="right-box">
+                <h3>Szukaj w logach</h3>
+                <input type="text" id="log-search" placeholder="Nick, ID lub treść..." oninput="onLogFilterChange()" />
+              </div>
+
+              <div class="right-box" style="border-top:1px solid var(--line-soft);padding-top:12px;">
+                <h3>Dodaj ID / Zezwolenie praktykanta</h3>
+                <input type="text" id="grant-user-id" placeholder="Discord User ID" />
+                <input type="text" id="grant-user-name" placeholder="Nazwa na LSC (opcjonalnie)" />
+                <button type="button" class="btn-blood" style="width:100%;" onclick="grantInternAccess()">🔓 Nadaj zezwolenie</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- PODZAKŁADKA 2: OSOBNA STRONA Z DOSTĘPEM I WCZEŚNIEJSZYM DOSTĘPEM -->
+        <div id="subtab-access" class="hidden">
+          <div class="access-grid">
+            <div class="access-col">
+              <h3>
                 <span style="color:#86efac;">Mają dostęp (jednorazowy)</span>
                 <span class="pill ok" id="cnt-has-access">0</span>
-              </h4>
+              </h3>
               <div id="has-access-list"></div>
             </div>
 
-            <div class="intern-col">
-              <h4>
-                <span style="color:#fca5a5;">Mieli dostęp / wykorzystali</span>
+            <div class="access-col">
+              <h3>
+                <span style="color:#fca5a5;">Wcześniejszy dostęp / wykorzystali</span>
                 <span class="pill blood" id="cnt-used-access">0</span>
-              </h4>
+              </h3>
               <div id="used-access-list"></div>
+            </div>
+          </div>
+
+          <div class="pager">
+            <span id="access-page-info">Strona 1 / 1</span>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="access-prev" onclick="changeAccessPage(-1)">← Poprzednia</button>
+              <button type="button" id="access-next" onclick="changeAccessPage(1)">Następna →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PODZAKŁADKA 3: ZNANE WYNIKI ZDANE / NIEZDANE -->
+        <div id="subtab-verdicts" class="hidden">
+          <div class="verdict-filters">
+            <button type="button" class="subtab-btn active" id="vf-ALL" onclick="setVerdictFilter('ALL')">Wszystkie (<span id="vc-ALL">0</span>)</button>
+            <button type="button" class="subtab-btn" id="vf-PASSED" onclick="setVerdictFilter('PASSED')">✅ Zdane (<span id="vc-PASSED">0</span>)</button>
+            <button type="button" class="subtab-btn" id="vf-FAILED" onclick="setVerdictFilter('FAILED')">❌ Niezdane (<span id="vc-FAILED">0</span>)</button>
+          </div>
+
+          <div id="verdicts-list"></div>
+
+          <div class="pager">
+            <span id="verdicts-page-info">Strona 1 / 1</span>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="verdicts-prev" onclick="changeVerdictsPage(-1)">← Poprzednia</button>
+              <button type="button" id="verdicts-next" onclick="changeVerdictsPage(1)">Następna →</button>
             </div>
           </div>
         </div>
@@ -829,189 +809,48 @@
 
       questionCount: 6,
       maxErrors: 3,
-      invoiceTolerancePct: 1.0
+      invoiceTolerancePct: 1.0,
+      logsPerPage: 12,
+      accessPerPage: 8,
+      verdictsPerPage: 10
     };
 
     const regulaminPool = [
-      {
-        q: "Od jakiej rangi można posiadać broń palną na służbie?",
-        keywords: [["fachowc"]],
-        display: "Od rangi Fachowiec (jeżeli posiada licencję na broń)."
-      },
-      {
-        q: "Od jakiej rangi można posiadać tazer na służbie?",
-        keywords: [["mechanik"]],
-        display: "Od rangi Mechanik."
-      },
-      {
-        q: "Od jakiej rangi można posiadać custom plakietkę?",
-        keywords: [["starsz", "mechanik"]],
-        display: "Od rangi Starszy Mechanik."
-      },
-      {
-        q: "Od jakiej rangi można oprowadzać praktykantów?",
-        keywords: [["mechanik"]],
-        display: "Od rangi Mechanik (maksymalnie 30 min)."
-      },
-      {
-        q: "Jakie trzeba spełnić 2 warunki, aby wyjechać na Status 5?",
-        keywords: [
-          ["zarzad", "8"],
-          ["zarzad", "osiem"],
-          ["zgoda", "8"]
-        ],
-        display: "Zgoda Zarządu oraz minimum 8 mechaników na służbie."
-      },
-      {
-        q: "Co oznacza Status 5?",
-        keywords: [["patrol"]],
-        display: "Patrol po mieście."
-      },
-      {
-        q: "Czy można nosić maskę na duty?",
-        keywords: [["nie"]],
-        display: "Nie (wyjątek stanowi Zarząd)."
-      },
-      {
-        q: "Czy kajdanki są legalne na służbie oraz od jakiej rangi?",
-        keywords: [["tak", "licenc"], ["tak", "praktykant"], ["tak", "kazd"]],
-        display: "Tak — od rangi Praktykant / każdy, kto posiada licencję na broń."
-      },
-      {
-        q: "Ile można maksymalnie sprzedać zestawów naprawczych a ile zestawów reperacyjnych?",
-        keywords: [["150", "250"]],
-        display: "Zestawów naprawczych: 150, zestawów reperacyjnych: 250."
-      },
-      {
-        q: "Na jaką rangę można awansować za 6 plusów?",
-        keywords: [["starsz", "mechanik"]],
-        display: "Starszy Mechanik."
-      },
-      {
-        q: "Czy można udostępniać swoją zniżkę pracowniczą znajomym/klientom?",
-        keywords: [["nie"]],
-        display: "Nie."
-      },
-      {
-        q: "Od jakiej rangi można montować silniki V6 / V8 / V10?",
-        keywords: [["mechanik"]],
-        display: "Od rangi Mechanik."
-      },
-      {
-        q: "Kiedy posiadanie adrenaliny i apteczek na służbie jest legalne?",
-        keywords: [["kpp"]],
-        display: "Tylko wtedy, gdy pracownik posiada KPP."
-      },
-      {
-        q: "Ile maksymalnie może trwać przerwa w służbie (Status 2)?",
-        keywords: [["15"], ["pietnasc"]],
-        display: "Maksymalnie 15 minut."
-      },
-      {
-        q: "Kto może wyrazić zgodę na zlecenia od NPC (Status 6)?",
-        keywords: [["inzynier"], ["zarzad"]],
-        display: "Inżynier lub Zarząd LSC."
-      }
+      { q: "Od jakiej rangi można posiadać broń palną na służbie?", keywords: [["fachowc"]], display: "Od rangi Fachowiec (jeżeli posiada licencję na broń)." },
+      { q: "Od jakiej rangi można posiadać tazer na służbie?", keywords: [["mechanik"]], display: "Od rangi Mechanik." },
+      { q: "Od jakiej rangi można posiadać custom plakietkę?", keywords: [["starsz", "mechanik"]], display: "Od rangi Starszy Mechanik." },
+      { q: "Od jakiej rangi można oprowadzać praktykantów?", keywords: [["mechanik"]], display: "Od rangi Mechanik (maksymalnie 30 min)." },
+      { q: "Jakie trzeba spełnić 2 warunki, aby wyjechać na Status 5?", keywords: [["zarzad", "8"], ["zarzad", "osiem"], ["zgoda", "8"]], display: "Zgoda Zarządu oraz minimum 8 mechaników na służbie." },
+      { q: "Co oznacza Status 5?", keywords: [["patrol"]], display: "Patrol po mieście." },
+      { q: "Czy można nosić maskę na duty?", keywords: [["nie"]], display: "Nie (wyjątek stanowi Zarząd)." },
+      { q: "Czy kajdanki są legalne na służbie oraz od jakiej rangi?", keywords: [["tak", "licenc"], ["tak", "praktykant"], ["tak", "kazd"]], display: "Tak — od rangi Praktykant / każdy, kto posiada licencję na broń." },
+      { q: "Ile można maksymalnie sprzedać zestawów naprawczych a ile zestawów reperacyjnych?", keywords: [["150", "250"]], display: "Zestawów naprawczych: 150, zestawów reperacyjnych: 250." },
+      { q: "Na jaką rangę można awansować za 6 plusów?", keywords: [["starsz", "mechanik"]], display: "Starszy Mechanik." },
+      { q: "Czy można udostępniać swoją zniżkę pracowniczą znajomym/klientom?", keywords: [["nie"]], display: "Nie." },
+      { q: "Od jakiej rangi można montować silniki V6 / V8 / V10?", keywords: [["mechanik"]], display: "Od rangi Mechanik." },
+      { q: "Kiedy posiadanie adrenaliny i apteczek na służbie jest legalne?", keywords: [["kpp"]], display: "Tylko wtedy, gdy pracownik posiada KPP." },
+      { q: "Ile maksymalnie może trwać przerwa w służbie (Status 2)?", keywords: [["15"], ["pietnasc"]], display: "Maksymalnie 15 minut." },
+      { q: "Kto może wyrazić zgodę na zlecenia od NPC (Status 6)?", keywords: [["inzynier"], ["zarzad"]], display: "Inżynier lub Zarząd LSC." }
     ];
 
     const wiedzaPool = [
-      {
-        q: "Czy klient zawsze musi pokazać wizytówkę?",
-        keywords: [["tak"]],
-        display: "Tak (wyjątkiem jest DTU)."
-      },
-      {
-        q: "Kiedy nie przysługuje Ci zniżka pracownicza?",
-        keywords: [
-          ["10", "rang"],
-          ["10", "znizk"],
-          ["10", "klucz"],
-          ["10", "duty"],
-          ["10", "godz"]
-        ],
-        display: "Gdy nie przepracowałeś 10 godzin (bez rangi ze zniżką) lub masz auto na kluczach."
-      },
-      {
-        q: "Jakiej części używamy do zmiany koloru auta?",
-        keywords: [["malowan"]],
-        display: "Zestaw do malowania."
-      },
-      {
-        q: "Jaką część z szafki wyciągniesz, aby zamontować FT?",
-        keywords: [["wydajnosciow"]],
-        display: "Zestaw wydajnościowy."
-      },
-      {
-        q: "Gdy montuje się podtlenek (NOS), jaką część wyciągniesz?",
-        keywords: [["podtlen"], ["nitro"], ["nos"]],
-        display: "Podtlenek."
-      },
-      {
-        q: "Kto posiada zniżki na zestawy reperacyjne / naprawcze?",
-        keywords: [["nikt"]],
-        display: "Nikt (nawet mechanicy nie posiadają zniżki)."
-      },
-      {
-        q: "Co to jest Code 8 i do czego służy?",
-        keywords: [["zbiork"], ["dysponow"]],
-        display: "Zbiórka oraz dysponowanie jednostek."
-      },
-      {
-        q: "Czy klient może zamontować tylko jedną część z FT (np. same hamulce)?",
-        keywords: [["nie"]],
-        display: "Nie."
-      }
+      { q: "Czy klient zawsze musi pokazać wizytówkę?", keywords: [["tak"]], display: "Tak (wyjątkiem jest DTU)." },
+      { q: "Kiedy nie przysługuje Ci zniżka pracownicza?", keywords: [["10", "rang"], ["10", "znizk"], ["10", "klucz"], ["10", "duty"], ["10", "godz"]], display: "Gdy nie przepracowałeś 10 godzin (bez rangi ze zniżką) lub masz auto na kluczach." },
+      { q: "Jakiej części używamy do zmiany koloru auta?", keywords: [["malowan"]], display: "Zestaw do malowania." },
+      { q: "Jaką część z szafki wyciągniesz, aby zamontować FT?", keywords: [["wydajnosciow"]], display: "Zestaw wydajnościowy." },
+      { q: "Gdy montuje się podtlenek (NOS), jaką część wyciągniesz?", keywords: [["podtlen"], ["nitro"], ["nos"]], display: "Podtlenek." },
+      { q: "Kto posiada zniżki na zestawy reperacyjne / naprawcze?", keywords: [["nikt"]], display: "Nikt (nawet mechanicy nie posiadają zniżki)." },
+      { q: "Co to jest Code 8 i do czego służy?", keywords: [["zbiork"], ["dysponow"]], display: "Zbiórka oraz dysponowanie jednostek." },
+      { q: "Czy klient może zamontować tylko jedną część z FT (np. same hamulce)?", keywords: [["nie"]], display: "Nie." }
     ];
 
     const invoicePool = [
-      {
-        title: "Auto: BRIOSOAV — Wizytówka DOJ (zarząd) i UWU (pracownik)",
-        type: "BRIOSOAV",
-        discount: "DOJ (zarząd) / UWU (pracownik)",
-        items: ["FullTune", "5 części wizualnych", "Tuning driftu"],
-        amount: 6523750,
-        display: "6 523 750 $"
-      },
-      {
-        title: "Auto: KANJO — Wizytówka LSPD (pracownik) i PUFF PUFF (zarząd)",
-        type: "KANJO",
-        discount: "LSPD (pracownik) / PUFF PUFF (zarząd)",
-        items: ["FullTune", "4 części wizualne", "Hamulce ceramiczne"],
-        amount: 1484100,
-        display: "1 484 100 $"
-      },
-      {
-        title: "Auto z CarDealer — Cena auta 2 350 000$ (LSPD Oficer 1)",
-        type: "CarDealer (2 350 000$)",
-        discount: "Pracownik LSPD Oficer 1",
-        items: ["FullTune", "4 części wizualne"],
-        amount: 1397250,
-        display: "1 397 250 $"
-      },
-      {
-        title: "Auto Zablokowane — Opiekun Zarządu EMS",
-        type: "Auto Zablokowane",
-        discount: "Opiekun Zarządu EMS",
-        items: ["FullTune", "5 części wizualnych"],
-        amount: 5312500,
-        display: "5 312 500 $"
-      },
-      {
-        title: "Auto z CarDealer — Cena auta 16 500 000$ (Zarząd EMS)",
-        type: "CarDealer (16 500 000$)",
-        discount: "Zarząd EMS",
-        items: ["FullTune", "11 części wizualnych", "Mycie pojazdu", "Naprawa pojazdu"],
-        amount: 8415000,
-        display: "8 415 000 $"
-      },
-      {
-        title: "Auto Limitowane — Pracownik UWU CAFE",
-        type: "Auto Limitowane",
-        discount: "Pracownik UWU CAFE",
-        items: ["FullTune", "8 części wizualnych", "Mycie pojazdu", "Naprawa pojazdu"],
-        amount: 6030000,
-        display: "6 030 000 $"
-      }
+      { title: "Auto: BRIOSOAV — Wizytówka DOJ (zarząd) i UWU (pracownik)", type: "BRIOSOAV", discount: "DOJ (zarząd) / UWU (pracownik)", items: ["FullTune", "5 części wizualnych", "Tuning driftu"], amount: 6523750, display: "6 523 750 $" },
+      { title: "Auto: KANJO — Wizytówka LSPD (pracownik) i PUFF PUFF (zarząd)", type: "KANJO", discount: "LSPD (pracownik) / PUFF PUFF (zarząd)", items: ["FullTune", "4 części wizualne", "Hamulce ceramiczne"], amount: 1484100, display: "1 484 100 $" },
+      { title: "Auto z CarDealer — Cena auta 2 350 000$ (LSPD Oficer 1)", type: "CarDealer (2 350 000$)", discount: "Pracownik LSPD Oficer 1", items: ["FullTune", "4 części wizualne"], amount: 1397250, display: "1 397 250 $" },
+      { title: "Auto Zablokowane — Opiekun Zarządu EMS", type: "Auto Zablokowane", discount: "Opiekun Zarządu EMS", items: ["FullTune", "5 części wizualnych"], amount: 5312500, display: "5 312 500 $" },
+      { title: "Auto z CarDealer — Cena auta 16 500 000$ (Zarząd EMS)", type: "CarDealer (16 500 000$)", discount: "Zarząd EMS", items: ["FullTune", "11 części wizualnych", "Mycie pojazdu", "Naprawa pojazdu"], amount: 8415000, display: "8 415 000 $" },
+      { title: "Auto Limitowane — Pracownik UWU CAFE", type: "Auto Limitowane", discount: "Pracownik UWU CAFE", items: ["FullTune", "8 części wizualnych", "Mycie pojazdu", "Naprawa pojazdu"], amount: 6030000, display: "6 030 000 $" }
     ];
 
     let sessionUser = null;
@@ -1020,7 +859,12 @@
     let currentInv = null;
     let cachedLogs = [];
     let cachedInterns = [];
+
     let activeLogCategory = 'ALL';
+    let logsPage = 1;
+    let accessPage = 1;
+    let verdictsPage = 1;
+    let verdictFilter = 'ALL';
 
     function nowPL() {
       return new Date().toLocaleString('pl-PL', {
@@ -1035,18 +879,10 @@
     }
 
     function resolveRole(memberRoles = []) {
-      if (memberRoles.includes(CONFIG.roles.ZARZAD)) {
-        return { roleId: CONFIG.roles.ZARZAD, roleName: 'Zarząd', isStaff: true };
-      }
-      if (memberRoles.includes(CONFIG.roles.INZYNIER)) {
-        return { roleId: CONFIG.roles.INZYNIER, roleName: 'Inżynier', isStaff: true };
-      }
-      if (memberRoles.includes(CONFIG.roles.MAJSTER)) {
-        return { roleId: CONFIG.roles.MAJSTER, roleName: 'Majster', isStaff: true };
-      }
-      if (memberRoles.includes(CONFIG.roles.PRAKTYKANT)) {
-        return { roleId: CONFIG.roles.PRAKTYKANT, roleName: 'Praktykant', isStaff: false };
-      }
+      if (memberRoles.includes(CONFIG.roles.ZARZAD)) return { roleId: CONFIG.roles.ZARZAD, roleName: 'Zarząd', isStaff: true };
+      if (memberRoles.includes(CONFIG.roles.INZYNIER)) return { roleId: CONFIG.roles.INZYNIER, roleName: 'Inżynier', isStaff: true };
+      if (memberRoles.includes(CONFIG.roles.MAJSTER)) return { roleId: CONFIG.roles.MAJSTER, roleName: 'Majster', isStaff: true };
+      if (memberRoles.includes(CONFIG.roles.PRAKTYKANT)) return { roleId: CONFIG.roles.PRAKTYKANT, roleName: 'Praktykant', isStaff: false };
       return null;
     }
 
@@ -1054,7 +890,6 @@
       const txt = String(actionText).toLowerCase();
       if (txt.includes('zalogowa')) return 'LOGIN';
       if (txt.includes('zezwolen') || txt.includes('id') || txt.includes('dostep')) return 'ACCESS';
-      if (txt.includes('test') || txt.includes('sprawdzi') || txt.includes('pyta')) return 'EXAM';
       return 'EXAM';
     }
 
@@ -1062,6 +897,19 @@
       if (cat === 'LOGIN') return '#logowania';
       if (cat === 'ACCESS') return '#zezwolenia';
       return '#egzaminy';
+    }
+
+    function parseVerdictEntry(row) {
+      const act = String(row.action || '');
+      if (!act.includes('Sprawdził test:')) return null;
+      const isFailed = act.includes('NIEZDANY');
+      const isPassed = !isFailed && act.includes('ZDANY');
+      if (!isPassed && !isFailed) return null;
+      return {
+        ...row,
+        passed: isPassed,
+        status: isPassed ? 'PASSED' : 'FAILED'
+      };
     }
 
     function startDiscordAuth() {
@@ -1117,23 +965,17 @@
       document.getElementById('auth-error').classList.add('hidden');
 
       try {
-        const uRes = await fetch('https://discord.com/api/users/@me', {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        const uRes = await fetch('https://discord.com/api/users/@me', { headers: { Authorization: `Bearer ${token}` } });
         if (!uRes.ok) throw new Error('Sesja Discord wygasła. Zaloguj się ponownie.');
         const uData = await uRes.json();
 
-        const mRes = await fetch(`https://discord.com/api/users/@me/guilds/${CONFIG.discordGuildId}/member`, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        const mRes = await fetch(`https://discord.com/api/users/@me/guilds/${CONFIG.discordGuildId}/member`, { headers: { Authorization: `Bearer ${token}` } });
         if (mRes.status === 404) throw new Error('Konto nie znajduje się na serwerze Discord LSC.');
         if (!mRes.ok) throw new Error('Nie udało się pobrać ról z serwera Discord LSC.');
 
         const mData = await mRes.json();
         const roleInfo = resolveRole(mData.roles || []);
-        if (!roleInfo) {
-          throw new Error('Brak wymaganej roli (Praktykant, Majster, Inżynier lub Zarząd).');
-        }
+        if (!roleInfo) throw new Error('Brak wymaganej roli (Praktykant, Majster, Inżynier lub Zarząd).');
 
         const displayName = mData.nick || uData.global_name || uData.username;
         sessionUser = {
@@ -1166,14 +1008,11 @@
             const rows = await accRes.json();
             const rec = rows[0];
             if (!rec) {
-              document.getElementById('exam-notice').textContent =
-                'Twój Discord ID nie został jeszcze dodany do listy uprawnionych praktykantów.';
+              document.getElementById('exam-notice').textContent = 'Twój Discord ID nie został jeszcze dodany do listy uprawnionych praktykantów.';
             } else if (rec.used && !rec.allowed_again) {
-              document.getElementById('exam-notice').textContent =
-                'Wykorzystałeś już swój jednorazowy test.';
-            } else if (rec.allowed_again || !rec.used) {
-              document.getElementById('exam-notice').textContent =
-                'Masz aktywny jednorazowy dostęp do testu.';
+              document.getElementById('exam-notice').textContent = 'Wykorzystałeś już swój jednorazowy test.';
+            } else {
+              document.getElementById('exam-notice').textContent = 'Masz aktywny jednorazowy dostęp do testu.';
             }
           }
         }
@@ -1197,32 +1036,28 @@
 
         if (!rec) {
           await writeLog('Próba otwarcia testu — brak dodanego Discord ID');
-          document.getElementById('exam-notice').textContent =
-            'Nie możesz jeszcze otworzyć testu — najpierw musisz mieć dodane swoje Discord ID.';
+          document.getElementById('exam-notice').textContent = 'Nie możesz jeszcze otworzyć testu — najpierw musisz mieć dodane swoje Discord ID.';
           return;
         }
 
         if (rec.used && !rec.allowed_again) {
           await writeLog('Zablokowano ponowne wyświetlenie pytań (limit jednorazowego otwarcia)');
-          document.getElementById('exam-notice').textContent =
-            'Test można otworzyć tylko jednorazowo. Wykorzystałeś już swój dostęp.';
+          document.getElementById('exam-notice').textContent = 'Test można otworzyć tylko jednorazowo. Wykorzystałeś już swój dostęp.';
           return;
         }
-
-        const payload = {
-          discord_id: sessionUser.id,
-          discord_name: sessionUser.displayName,
-          used: true,
-          used_at: nowPL(),
-          allowed_again: false,
-          granted_by: rec?.granted_by || null,
-          granted_at: rec?.granted_at || null
-        };
 
         await sbFetch(`${CONFIG.tables.access}?discord_id=eq.${encodeURIComponent(sessionUser.id)}`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            discord_id: sessionUser.id,
+            discord_name: sessionUser.displayName,
+            used: true,
+            used_at: nowPL(),
+            allowed_again: false,
+            granted_by: rec?.granted_by || null,
+            granted_at: rec?.granted_at || null
+          })
         });
       }
 
@@ -1335,11 +1170,35 @@
       document.getElementById('logs-tab').classList.toggle('hidden');
     }
 
+    function switchLogsSubtab(name) {
+      document.getElementById('subtab-feed').classList.toggle('hidden', name !== 'feed');
+      document.getElementById('subtab-access').classList.toggle('hidden', name !== 'access');
+      document.getElementById('subtab-verdicts').classList.toggle('hidden', name !== 'verdicts');
+
+      document.getElementById('tab-btn-feed').classList.toggle('active', name === 'feed');
+      document.getElementById('tab-btn-access').classList.toggle('active', name === 'access');
+      document.getElementById('tab-btn-verdicts').classList.toggle('active', name === 'verdicts');
+
+      if (name === 'access') renderAccessSubtab();
+      if (name === 'verdicts') renderVerdictsSubtab();
+    }
+
     function selectLogCategory(cat) {
       activeLogCategory = cat;
+      logsPage = 1;
       document.querySelectorAll('.logs-sidebar .ch-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.cat === cat);
       });
+      renderLogsFeed();
+    }
+
+    function onLogFilterChange() {
+      logsPage = 1;
+      renderLogsFeed();
+    }
+
+    function changeLogsPage(delta) {
+      logsPage = Math.max(1, logsPage + delta);
       renderLogsFeed();
     }
 
@@ -1355,125 +1214,175 @@
       document.getElementById('cnt-ACCESS').textContent = counts.ACCESS;
     }
 
-    function renderInternsLists() {
+    function renderLogsFeed() {
+      updateCategoryCounters();
+
+      const query = (document.getElementById('log-search')?.value || '').trim().toLowerCase();
+      const filtered = cachedLogs.filter(row => {
+        const cat = getLogCategory(row.action);
+        if (activeLogCategory !== 'ALL' && cat !== activeLogCategory) return false;
+        if (!query) return true;
+        return `${row.discord_name || ''} ${row.discord_id || ''} ${row.role_name || ''} ${row.action || ''}`.toLowerCase().includes(query);
+      });
+
+      document.getElementById('logs-count-badge').textContent = `${filtered.length} wpisów`;
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / CONFIG.logsPerPage));
+      logsPage = Math.min(logsPage, totalPages);
+      const slice = filtered.slice((logsPage - 1) * CONFIG.logsPerPage, logsPage * CONFIG.logsPerPage);
+
+      const feed = document.getElementById('logs-feed');
+      if (!slice.length) {
+        feed.innerHTML = `<div class="log-entry"><div class="log-msg" style="color:var(--muted);">Brak logów na tej stronie.</div></div>`;
+      } else {
+        feed.innerHTML = slice.map(row => {
+          const dt = row.created_at ? new Date(row.created_at).toLocaleString('pl-PL') : '-';
+          const cat = getLogCategory(row.action);
+          const tagClass = cat === 'ACCESS' ? 'log-ch-tag' : 'log-ch-tag blue';
+          return `
+            <div class="log-entry cat-${cat}">
+              <div class="log-head">
+                <div class="log-user-wrap">
+                  <span class="${tagClass}">${escapeHtml(getChannelName(cat))}</span>
+                  <span class="log-author">${escapeHtml(row.discord_name || 'Nieznany')}</span>
+                  <span class="log-meta-id">[${escapeHtml(row.role_name || 'Rola')} • ID: ${escapeHtml(row.discord_id || '-')}]</span>
+                </div>
+                <span class="log-time">${escapeHtml(dt)}</span>
+              </div>
+              <div class="log-msg">${escapeHtml(row.action || '-')}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('logs-page-info').textContent = `Strona ${logsPage} / ${totalPages}`;
+      document.getElementById('logs-prev').disabled = logsPage <= 1;
+      document.getElementById('logs-next').disabled = logsPage >= totalPages;
+    }
+
+    function changeAccessPage(delta) {
+      accessPage = Math.max(1, accessPage + delta);
+      renderAccessSubtab();
+    }
+
+    function renderAccessSubtab() {
       const hasAccess = [];
       const usedAccess = [];
 
       cachedInterns.forEach(rec => {
-        if (rec.allowed_again || !rec.used) {
-          hasAccess.push(rec);
-        } else {
-          usedAccess.push(rec);
-        }
+        if (rec.allowed_again || !rec.used) hasAccess.push(rec);
+        else usedAccess.push(rec);
       });
 
       document.getElementById('cnt-has-access').textContent = hasAccess.length;
       document.getElementById('cnt-used-access').textContent = usedAccess.length;
 
-      const hasBox = document.getElementById('has-access-list');
-      if (!hasAccess.length) {
-        hasBox.innerHTML = `<div class="intern-item"><span class="intern-id">Brak praktykantów z aktywnym dostępem.</span></div>`;
-      } else {
-        hasBox.innerHTML = hasAccess.map(rec => `
-          <div class="intern-item">
-            <div>
-              <div class="intern-name">${escapeHtml(rec.discord_name || rec.discord_id)}</div>
-              <div class="intern-id">ID: ${escapeHtml(rec.discord_id)}${rec.granted_at ? ` • Nadano: ${escapeHtml(rec.granted_at)}` : ''}</div>
-            </div>
-            <span class="pill ok">Gotowy (1 otwarcie)</span>
-          </div>
-        `).join('');
-      }
+      const maxLen = Math.max(hasAccess.length, usedAccess.length, 1);
+      const totalPages = Math.max(1, Math.ceil(maxLen / CONFIG.accessPerPage));
+      accessPage = Math.min(accessPage, totalPages);
 
-      const usedBox = document.getElementById('used-access-list');
-      if (!usedAccess.length) {
-        usedBox.innerHTML = `<div class="intern-item"><span class="intern-id">Nikt jeszcze nie wykorzystał dostępu.</span></div>`;
-      } else {
-        usedBox.innerHTML = usedAccess.map(rec => `
-          <div class="intern-item">
-            <div>
-              <div class="intern-name">${escapeHtml(rec.discord_name || rec.discord_id)}</div>
-              <div class="intern-id">ID: ${escapeHtml(rec.discord_id)}${rec.used_at ? ` • Użyto: ${escapeHtml(rec.used_at)}` : ''}</div>
+      const start = (accessPage - 1) * CONFIG.accessPerPage;
+      const hasSlice = hasAccess.slice(start, start + CONFIG.accessPerPage);
+      const usedSlice = usedAccess.slice(start, start + CONFIG.accessPerPage);
+
+      document.getElementById('has-access-list').innerHTML = hasSlice.length
+        ? hasSlice.map(rec => `
+            <div class="person-row">
+              <div>
+                <div class="person-name">${escapeHtml(rec.discord_name || rec.discord_id)}</div>
+                <div class="person-sub">ID: ${escapeHtml(rec.discord_id)}${rec.granted_at ? ` • Nadano: ${escapeHtml(rec.granted_at)}` : ''}</div>
+              </div>
+              <span class="pill ok">Aktywny (1x)</span>
             </div>
-            <button type="button" class="btn-blood" onclick="quickGrant('${escapeHtml(rec.discord_id)}', '${escapeHtml(rec.discord_name || '')}')">🔓 Nadaj ponownie</button>
-          </div>
-        `).join('');
-      }
+          `).join('')
+        : `<div class="person-row"><span class="person-sub">Brak osób na tej stronie.</span></div>`;
+
+      document.getElementById('used-access-list').innerHTML = usedSlice.length
+        ? usedSlice.map(rec => `
+            <div class="person-row">
+              <div>
+                <div class="person-name">${escapeHtml(rec.discord_name || rec.discord_id)}</div>
+                <div class="person-sub">ID: ${escapeHtml(rec.discord_id)}${rec.used_at ? ` • Użyto: ${escapeHtml(rec.used_at)}` : ''}</div>
+              </div>
+              <button type="button" class="btn-blood" onclick="quickGrant('${escapeHtml(rec.discord_id)}', '${escapeHtml(rec.discord_name || '')}')">🔓 Nadaj zezwolenie</button>
+            </div>
+          `).join('')
+        : `<div class="person-row"><span class="person-sub">Brak osób na tej stronie.</span></div>`;
+
+      document.getElementById('access-page-info').textContent = `Strona ${accessPage} / ${totalPages}`;
+      document.getElementById('access-prev').disabled = accessPage <= 1;
+      document.getElementById('access-next').disabled = accessPage >= totalPages;
     }
 
-    function renderLogsFeed() {
-      updateCategoryCounters();
-      renderInternsLists();
+    function setVerdictFilter(mode) {
+      verdictFilter = mode;
+      verdictsPage = 1;
+      ['ALL', 'PASSED', 'FAILED'].forEach(k => {
+        document.getElementById(`vf-${k}`).classList.toggle('active', k === mode);
+      });
+      renderVerdictsSubtab();
+    }
 
-      const accMap = {};
-      cachedInterns.forEach(i => { accMap[i.discord_id] = i; });
+    function changeVerdictsPage(delta) {
+      verdictsPage = Math.max(1, verdictsPage + delta);
+      renderVerdictsSubtab();
+    }
 
-      const query = (document.getElementById('log-search')?.value || '').trim().toLowerCase();
+    function renderVerdictsSubtab() {
+      const allVerdicts = cachedLogs.map(parseVerdictEntry).filter(Boolean);
+      const passedCount = allVerdicts.filter(v => v.passed).length;
+      const failedCount = allVerdicts.filter(v => !v.passed).length;
 
-      const visibleLogs = cachedLogs.filter(row => {
-        const cat = getLogCategory(row.action);
-        if (activeLogCategory !== 'ALL' && cat !== activeLogCategory) return false;
-        if (!query) return true;
-        const hay = `${row.discord_name || ''} ${row.discord_id || ''} ${row.role_name || ''} ${row.action || ''}`.toLowerCase();
-        return hay.includes(query);
+      document.getElementById('vc-ALL').textContent = allVerdicts.length;
+      document.getElementById('vc-PASSED').textContent = passedCount;
+      document.getElementById('vc-FAILED').textContent = failedCount;
+
+      const filtered = allVerdicts.filter(v => {
+        if (verdictFilter === 'PASSED') return v.passed;
+        if (verdictFilter === 'FAILED') return !v.passed;
+        return true;
       });
 
-      document.getElementById('logs-count-badge').textContent = `${visibleLogs.length} wpisów`;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / CONFIG.verdictsPerPage));
+      verdictsPage = Math.min(verdictsPage, totalPages);
+      const slice = filtered.slice((verdictsPage - 1) * CONFIG.verdictsPerPage, verdictsPage * CONFIG.verdictsPerPage);
 
-      const feed = document.getElementById('logs-feed');
-      if (!visibleLogs.length) {
-        feed.innerHTML = `<div class="log-entry"><div class="log-msg" style="color:var(--muted);">Brak logów spełniających kryteria.</div></div>`;
-        return;
+      const box = document.getElementById('verdicts-list');
+      if (!slice.length) {
+        box.innerHTML = `<div class="verdict-card"><span class="person-sub">Brak wyników egzaminów dla wybranego filtra.</span></div>`;
+      } else {
+        box.innerHTML = slice.map(v => {
+          const dt = v.created_at ? new Date(v.created_at).toLocaleString('pl-PL') : '-';
+          return `
+            <div class="verdict-card ${v.passed ? 'passed' : 'failed'}">
+              <div>
+                <div class="person-name">${escapeHtml(v.discord_name || 'Nieznany')} <span class="person-sub">(${escapeHtml(v.discord_id)})</span></div>
+                <div class="person-sub" style="margin-top:4px;color:#dbe4f3;">${escapeHtml(v.action)}</div>
+                <div class="person-sub">${escapeHtml(dt)}</div>
+              </div>
+              <span class="pill ${v.passed ? 'ok' : 'blood'}">${v.passed ? 'ZDANY' : 'NIEZDANY'}</span>
+            </div>
+          `;
+        }).join('');
       }
 
-      feed.innerHTML = visibleLogs.map(row => {
-        const dt = row.created_at ? new Date(row.created_at).toLocaleString('pl-PL') : '-';
-        const cat = getLogCategory(row.action);
-        const isIntern = row.role_id === CONFIG.roles.PRAKTYKANT;
-        const rec = accMap[row.discord_id];
-        const canGrant = isIntern && (!rec || (!rec.allowed_again && rec.used));
-        const tagClass = cat === 'ACCESS' ? 'log-ch-tag' : 'log-ch-tag blue';
-
-        let accessStatus = '-';
-        if (isIntern) {
-          if (!rec) accessStatus = 'Brak ID na liście';
-          else if (rec.allowed_again || !rec.used) accessStatus = 'Ma dostęp (1 otwarcie)';
-          else accessStatus = 'Wykorzystano (1/1)';
-        }
-
-        return `
-          <div class="log-entry cat-${cat}">
-            <div class="log-head">
-              <div class="log-user-wrap">
-                <span class="${tagClass}">${escapeHtml(getChannelName(cat))}</span>
-                <span class="log-author">${escapeHtml(row.discord_name || 'Nieznany')}</span>
-                <span class="log-meta-id">[${escapeHtml(row.role_name || 'Rola')} • ID: ${escapeHtml(row.discord_id || '-')}]</span>
-              </div>
-              <span class="log-time">${escapeHtml(dt)}</span>
-            </div>
-            <div class="log-msg">${escapeHtml(row.action || '-')}</div>
-            ${
-              isIntern
-                ? `<div class="log-actions-row">
-                     <span class="meta-pill">${escapeHtml(accessStatus)}</span>
-                     ${canGrant ? `<button type="button" class="btn-blood" onclick="quickGrant('${escapeHtml(row.discord_id)}', '${escapeHtml(row.discord_name || '')}')">🔓 Nadaj zezwolenie</button>` : ''}
-                   </div>`
-                : ''
-            }
-          </div>
-        `;
-      }).join('');
+      document.getElementById('verdicts-page-info').textContent = `Strona ${verdictsPage} / ${totalPages}`;
+      document.getElementById('verdicts-prev').disabled = verdictsPage <= 1;
+      document.getElementById('verdicts-next').disabled = verdictsPage >= totalPages;
     }
 
     async function loadLogsTab() {
       const [logsRes, accRes] = await Promise.all([
-        sbFetch(`${CONFIG.tables.logs}?order=created_at.desc&limit=150`),
+        sbFetch(`${CONFIG.tables.logs}?order=created_at.desc&limit=200`),
         sbFetch(CONFIG.tables.access)
       ]);
 
       cachedLogs = logsRes.ok ? await logsRes.json() : [];
       cachedInterns = accRes.ok ? await accRes.json() : [];
+
       renderLogsFeed();
+      if (!document.getElementById('subtab-access').classList.contains('hidden')) renderAccessSubtab();
+      if (!document.getElementById('subtab-verdicts').classList.contains('hidden')) renderVerdictsSubtab();
     }
 
     async function quickGrant(userId, userName) {
