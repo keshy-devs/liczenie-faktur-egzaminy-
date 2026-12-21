@@ -3,28 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LSC GARAGE • Egzamin &amp; Logi | Oslo RP</title>
+  <title>LSC • Egzamin &amp; Logi | Oslo RP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-garage: #090b0f;
-      --bg-pit: #0e1218;
-      --bay: #131820;
-      --bay-elev: #19202b;
-      --bay-deep: #0b0e13;
-      --line: #262f3d;
-      --line-bright: #3b475c;
-      --amber: #f59e0b;
-      --amber-dim: rgba(245, 158, 11, 0.14);
-      --orange: #ea580c;
-      --steel: #94a3b8;
-      --cyan: #38bdf8;
-      --ink: #f1f5f9;
-      --muted: #8b98ad;
+      --bg-void: #05070c;
+      --bg-cinema: #080c14;
+      --panel: #0d1320;
+      --panel-2: #121a2b;
+      --panel-3: #090e18;
+      --line: #1c273d;
+      --line-soft: #151e30;
+      --blue: #3b82f6;
+      --blue-glow: rgba(59, 130, 246, 0.24);
+      --sky: #60a5fa;
+      --blood: #dc2626;
+      --blood-bright: #ef4444;
+      --blood-glow: rgba(220, 38, 38, 0.28);
+      --crimson-tint: rgba(220, 38, 38, 0.09);
+      --ink: #eef2f9;
+      --muted: #8896b0;
       --ok: #22c55e;
-      --bad: #ef4444;
       --discord: #5865F2;
     }
 
@@ -38,50 +39,37 @@
       min-height: 100vh;
       color: var(--ink);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-garage);
+      background-color: var(--bg-void);
       background-image:
-        radial-gradient(ellipse 80% 42% at 50% -6%, rgba(245, 158, 11, 0.14), transparent 65%),
-        radial-gradient(circle at 8% 35%, rgba(234, 88, 12, 0.08), transparent 45%),
-        repeating-linear-gradient(
-          -45deg,
-          rgba(255, 255, 255, 0.012) 0px,
-          rgba(255, 255, 255, 0.012) 1px,
-          transparent 1px,
-          transparent 10px
-        ),
-        linear-gradient(180deg, var(--bg-garage) 0%, var(--bg-pit) 100%);
-      padding: 22px 16px 64px;
+        radial-gradient(ellipse 75% 40% at 50% -6%, rgba(59, 130, 246, 0.16), transparent 65%),
+        radial-gradient(circle at 86% 18%, rgba(220, 38, 38, 0.14), transparent 42%),
+        radial-gradient(circle at 14% 75%, rgba(37, 99, 235, 0.10), transparent 46%),
+        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-cinema) 100%);
+      padding: 20px 16px 64px;
       overflow-x: hidden;
     }
 
     .container {
-      max-width: 1140px;
+      max-width: 1220px;
       margin: 0 auto;
     }
 
-    .hazard-stripe {
-      height: 6px;
-      background: repeating-linear-gradient(
-        -55deg,
-        var(--amber) 0px,
-        var(--amber) 12px,
-        #11151c 12px,
-        #11151c 24px
-      );
-      opacity: 0.9;
+    .cinema-bar {
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), #1d4ed8, var(--blood), var(--blood-bright));
     }
 
-    .garage-header {
-      background: var(--bay);
+    .top-header {
+      background: linear-gradient(180deg, rgba(15, 23, 40, 0.96), rgba(10, 15, 27, 0.96));
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
-      margin-bottom: 20px;
-      box-shadow: 0 22px 48px -24px rgba(0, 0, 0, 0.95);
+      margin-bottom: 18px;
+      box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.95);
     }
 
-    .header-inner {
-      padding: 18px 22px;
+    .header-body {
+      padding: 16px 22px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -89,83 +77,46 @@
       gap: 14px;
     }
 
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .wrench-plate {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: linear-gradient(145deg, #1d2430, #0e1218);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      flex-shrink: 0;
-    }
-
     .brand-title {
       font-family: 'Chakra Petch', sans-serif;
       font-style: italic;
       font-weight: 700;
-      font-size: clamp(1.18rem, 2.4vw, 1.52rem);
+      font-size: clamp(1.18rem, 2.3vw, 1.48rem);
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: #ffffff;
     }
 
-    .brand-title span {
-      color: var(--amber);
+    .brand-title .blood-accent {
+      color: var(--blood-bright);
+    }
+
+    .brand-title .blue-accent {
+      color: var(--sky);
     }
 
     .brand-sub {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       margin-top: 3px;
     }
 
-    .bay-card {
-      position: relative;
-      background: var(--bay);
+    .card {
+      background: linear-gradient(180deg, rgba(14, 21, 36, 0.94), rgba(10, 15, 26, 0.96));
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 20px 22px;
+      border-radius: 14px;
+      padding: 20px;
       margin-bottom: 18px;
-      box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 20px 50px -28px rgba(0, 0, 0, 0.95);
     }
 
-    .bay-card::before {
-      content: '•';
-      position: absolute;
-      top: 10px;
-      left: 12px;
-      font-size: 0.7rem;
-      color: #3d495e;
-      line-height: 1;
-    }
-
-    .bay-card::after {
-      content: '•';
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      font-size: 0.7rem;
-      color: #3d495e;
-      line-height: 1;
-    }
-
-    .bay-card h2 {
+    .card h2 {
       font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      font-size: 1.06rem;
+      font-size: 1.04rem;
       margin-bottom: 14px;
       display: flex;
       align-items: center;
@@ -174,35 +125,40 @@
       color: #f8fafc;
     }
 
-    .spec-badge {
+    .pill {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 6px;
-      background: var(--amber-dim);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: var(--amber);
-      text-transform: none;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.36);
+      color: var(--sky);
+    }
+
+    .pill.blood {
+      background: rgba(220, 38, 38, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
     }
 
     button {
       cursor: pointer;
-      border: 1px solid var(--line-bright);
-      background: var(--bay-elev);
+      border: 1px solid var(--line);
+      background: var(--panel-2);
       color: var(--ink);
-      padding: 10px 16px;
-      border-radius: 10px;
+      padding: 9px 15px;
+      border-radius: 9px;
       font-family: 'Inter', sans-serif;
       font-weight: 600;
-      font-size: 0.88rem;
-      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+      font-size: 0.86rem;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
     }
 
     button:hover {
       transform: translateY(-1px);
-      border-color: var(--amber);
-      background: #202938;
+      border-color: var(--sky);
+      background: #172238;
     }
 
     button:active {
@@ -211,7 +167,7 @@
 
     .btn-discord {
       background: var(--discord);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.16);
       color: #fff;
     }
 
@@ -221,50 +177,35 @@
     }
 
     .btn-primary {
-      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
-      border: 1px solid #fbbf24;
-      color: #090b0f;
-      font-weight: 700;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border-color: #60a5fa;
+      color: #fff;
+      box-shadow: 0 8px 22px -10px var(--blue-glow);
     }
 
     .btn-primary:hover {
-      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
-      border-color: #fde68a;
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    }
+
+    .btn-blood {
+      background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%);
+      border-color: #ef4444;
+      color: #fff;
+      box-shadow: 0 8px 22px -10px var(--blood-glow);
+    }
+
+    .btn-blood:hover {
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
     }
 
     .btn-check {
-      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
-      border: 1px solid #4ade80;
-      color: #06120a;
-      font-weight: 700;
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      border-color: #4ade80;
+      color: #f0fdf4;
     }
 
     .btn-check:hover {
-      background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
-    }
-
-    .cat-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .cat-btn {
-      padding: 7px 13px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      border-radius: 8px;
-      background: var(--bay-deep);
-      border: 1px solid var(--line);
-      color: var(--muted);
-    }
-
-    .cat-btn.active {
-      background: var(--amber-dim);
-      border-color: var(--amber);
-      color: var(--amber);
-      font-weight: 700;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
     }
 
     .grid {
@@ -273,15 +214,15 @@
       gap: 18px;
     }
 
-    @media (max-width: 840px) {
+    @media (max-width: 860px) {
       .grid { grid-template-columns: 1fr; }
     }
 
     .q-item {
-      background: var(--bay-deep);
-      border: 1px solid var(--line);
-      border-left: 3px solid #334155;
-      border-radius: 11px;
+      background: var(--panel-3);
+      border: 1px solid var(--line-soft);
+      border-left: 3px solid var(--blue);
+      border-radius: 10px;
       padding: 13px 15px;
       margin-bottom: 11px;
       transition: border-color 0.15s ease, background 0.15s ease;
@@ -292,21 +233,20 @@
     }
 
     .q-item:focus-within {
-      border-color: var(--line-bright);
-      border-left-color: var(--amber);
-      background: #0e1219;
+      border-color: rgba(96, 165, 250, 0.45);
+      background: #0c1220;
     }
 
     .q-item.passed {
-      border-color: rgba(34, 197, 94, 0.55);
+      border-color: rgba(34, 197, 94, 0.5);
       border-left-color: var(--ok);
       background: rgba(34, 197, 94, 0.06);
     }
 
     .q-item.failed {
       border-color: rgba(239, 68, 68, 0.55);
-      border-left-color: var(--bad);
-      background: rgba(239, 68, 68, 0.06);
+      border-left-color: var(--blood-bright);
+      background: rgba(220, 38, 38, 0.08);
     }
 
     .q-text {
@@ -319,11 +259,11 @@
 
     input[type="text"] {
       width: 100%;
-      background: #07090d;
+      background: #060910;
       border: 1px solid var(--line);
       color: var(--ink);
-      border-radius: 9px;
-      padding: 10px 12px;
+      border-radius: 8px;
+      padding: 9px 12px;
       font-family: 'Inter', sans-serif;
       font-size: 0.9rem;
       outline: none;
@@ -331,11 +271,11 @@
     }
 
     input[type="text"]::placeholder {
-      color: #5c687c;
+      color: #55637d;
     }
 
     input[type="text"]:focus {
-      border-color: var(--amber);
+      border-color: var(--sky);
     }
 
     .feedback {
@@ -354,16 +294,16 @@
       border-left: 3px solid var(--ok);
     }
     .feedback.bad {
-      background: rgba(239, 68, 68, 0.12);
+      background: rgba(220, 38, 38, 0.14);
       color: #fecaca;
-      border-left: 3px solid var(--bad);
+      border-left: 3px solid var(--blood-bright);
     }
 
     .invoice-box {
-      background: #080b10;
-      border: 1px solid var(--line-bright);
-      border-left: 4px solid var(--cyan);
-      border-radius: 12px;
+      background: #060911;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blood-bright);
+      border-radius: 11px;
       padding: 18px;
     }
 
@@ -371,7 +311,7 @@
       font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
       font-size: 1.06rem;
-      color: var(--amber);
+      color: var(--sky);
       margin-bottom: 10px;
     }
 
@@ -385,7 +325,7 @@
     }
 
     .invoice-meta span {
-      background: var(--bay-elev);
+      background: var(--panel-2);
       border: 1px solid var(--line);
       padding: 5px 10px;
       border-radius: 7px;
@@ -401,8 +341,8 @@
     }
 
     .alert {
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: rgba(220, 38, 38, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.5);
       color: #fecaca;
       padding: 12px 16px;
       border-radius: 12px;
@@ -414,7 +354,7 @@
       font-family: 'JetBrains Mono', monospace;
       padding: 6px 12px;
       border-radius: 8px;
-      background: var(--bay-deep);
+      background: var(--panel-3);
       border: 1px solid var(--line);
       font-size: 0.8rem;
       font-weight: 600;
@@ -427,7 +367,7 @@
       gap: 8px;
       margin-top: 12px;
       padding-top: 12px;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--line-soft);
       font-size: 0.82rem;
       color: var(--muted);
     }
@@ -437,59 +377,216 @@
       font-size: 0.74rem;
       padding: 4px 9px;
       border-radius: 6px;
-      background: var(--bay-deep);
+      background: var(--panel-3);
       border: 1px solid var(--line);
       color: #cbd5e1;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
+    /* LOGI — 3-KOLUMNOWY WIDOK KANAŁOWY JAK NA SCREENIE */
+    .logs-shell {
+      display: grid;
+      grid-template-columns: 220px 1fr 270px;
+      gap: 14px;
+      background: #060911;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 460px;
     }
 
-    th, td {
+    @media (max-width: 980px) {
+      .logs-shell { grid-template-columns: 1fr; }
+    }
+
+    .logs-sidebar {
+      background: var(--panel-3);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
       padding: 10px;
-      border-bottom: 1px solid var(--line);
-      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    th {
+    .logs-group-label {
       font-family: 'JetBrains Mono', monospace;
-      color: var(--amber);
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      background: var(--bay-deep);
+      letter-spacing: 0.06em;
+      color: #64748b;
+      padding: 8px 8px 4px;
     }
 
-    tbody tr:hover {
-      background: rgba(245, 158, 11, 0.05);
+    .ch-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transform: none !important;
     }
 
-    .grant-row {
+    .ch-btn:hover {
+      background: rgba(59, 130, 246, 0.09);
+      border-color: rgba(59, 130, 246, 0.25);
+      color: #e2e8f0;
+    }
+
+    .ch-btn.active {
+      background: rgba(220, 38, 38, 0.15);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      font-weight: 700;
+    }
+
+    .ch-hash {
+      color: var(--blood-bright);
+      margin-right: 4px;
+      font-weight: 700;
+    }
+
+    .logs-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .log-entry {
+      background: var(--panel-3);
+      border: 1px solid var(--line-soft);
+      border-left: 3px solid var(--blue);
+      border-radius: 9px;
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .log-entry.cat-LOGIN {
+      border-left-color: var(--sky);
+    }
+
+    .log-entry.cat-EXAM {
+      border-left-color: #a855f7;
+    }
+
+    .log-entry.cat-ACCESS {
+      border-left-color: var(--blood-bright);
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.08), var(--panel-3) 35%);
+    }
+
+    .log-head {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
     }
 
-    .grant-row input { flex: 1; min-width: 190px; }
+    .log-user-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .log-ch-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.73rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(220, 38, 38, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.32);
+    }
+
+    .log-ch-tag.blue {
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--sky);
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+
+    .log-author {
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .log-meta-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .log-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: #64748b;
+    }
+
+    .log-msg {
+      font-size: 0.85rem;
+      color: #dbe4f3;
+      line-height: 1.45;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .log-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .logs-right {
+      background: var(--panel-3);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .logs-right h3 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sky);
+      margin-bottom: 6px;
+    }
+
+    .right-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
 
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="garage-header">
-      <div class="hazard-stripe"></div>
-      <div class="header-inner">
-        <div class="brand-row">
-          <div class="wrench-plate">🔧</div>
-          <div>
-            <h1 class="brand-title">Los Santos <span>Customs</span> • Warsztat &amp; Egzamin</h1>
-            <p class="brand-sub">6 REGULAMIN + 6 WIEDZA + 1 FAKTURA • OSLO RP</p>
-          </div>
+    <header class="top-header">
+      <div class="cinema-bar"></div>
+      <div class="header-body">
+        <div>
+          <h1 class="brand-title">Los Santos <span class="blue-accent">Customs</span> <span class="blood-accent">//</span> Egzamin</h1>
+          <p class="brand-sub">6 REGULAMIN + 6 WIEDZA + 1 FAKTURA • OSLO RP</p>
         </div>
         <div id="auth-controls" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
           <button type="button" class="btn-discord" onclick="startDiscordAuth()">Autoryzuj przez Discord</button>
@@ -500,13 +597,13 @@
     <div id="auth-error" class="alert hidden"></div>
 
     <!-- EKRAN LOGOWANIA -->
-    <section id="login-screen" class="bay-card" style="max-width:580px;margin:28px auto;text-align:center;">
-      <h2 style="justify-content:center;">Stanowisko Weryfikacji • LSC</h2>
+    <section id="login-screen" class="card" style="max-width:560px;margin:28px auto;text-align:center;">
+      <h2 style="justify-content:center;">Weryfikacja Ról • LSC</h2>
       <p style="color:var(--muted);font-size:0.92rem;line-height:1.6;margin-bottom:18px;">
-        Zaloguj się kontem Discord, aby sprawdzić Twoje role na serwerze LSC.
+        Zaloguj się kontem Discord, aby sprawdzić swoje role na serwerze LSC.
         Wymagana rola: <strong style="color:#fff;">Praktykant</strong>, <strong style="color:#fff;">Majster</strong>, <strong style="color:#fff;">Inżynier</strong> lub <strong style="color:#fff;">Zarząd</strong>.
       </p>
-      <p id="auth-status" style="color:var(--amber);font-size:0.84rem;margin-bottom:14px;font-family:'JetBrains Mono',monospace;"></p>
+      <p id="auth-status" style="color:var(--sky);font-size:0.84rem;margin-bottom:14px;font-family:'JetBrains Mono',monospace;"></p>
       <button type="button" id="btn-login-main" class="btn-discord" style="width:100%;padding:13px;font-size:0.95rem;" onclick="startDiscordAuth()">
         Zaloguj przez Discord
       </button>
@@ -514,75 +611,84 @@
 
     <!-- PANEL PO ZALOGOWANIU -->
     <div id="app-screen" class="hidden">
-      <div class="bay-card">
+      <div class="card">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
             <span class="tag">👤 <span id="user-display"></span></span>
-            <span class="tag" style="border-color:rgba(245,158,11,0.45);color:var(--amber);">🛠️ <span id="role-display"></span></span>
+            <span class="tag" style="border-color:rgba(239,68,68,0.45);color:#fca5a5;">⚡ <span id="role-display"></span></span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
             <button type="button" class="btn-primary" id="btn-start" onclick="startExam()">🎲 Wyświetl / losuj test</button>
             <button type="button" class="btn-check hidden" id="btn-submit" onclick="gradeExam()">✅ Sprawdź egzamin</button>
-            <button type="button" class="hidden" id="btn-logs" onclick="toggleLogsTab()">📋 Logi</button>
+            <button type="button" class="btn-blood hidden" id="btn-logs" onclick="toggleLogsTab()">📋 Logi</button>
           </div>
         </div>
         <div class="meta-strip">
           <span class="meta-pill">Max błędów: 3 / 12</span>
+          <span class="meta-pill">Faktura: 1% błędu</span>
           <span id="exam-notice" style="align-self:center;"></span>
         </div>
       </div>
 
       <!-- ZAKŁADKA LOGI (Majster, Inżynier, Zarząd) -->
-      <section id="logs-tab" class="bay-card hidden">
-        <h2>📋 Logi <span class="spec-badge" id="logs-count-badge">0 wpisów</span></h2>
+      <section id="logs-tab" class="card hidden">
+        <h2>📋 Logi <span class="pill blood" id="logs-count-badge">0 wpisów</span></h2>
 
-        <div class="cat-bar" id="log-category-bar">
-          <button type="button" class="cat-btn active" data-cat="ALL" onclick="selectLogCategory('ALL')">Wszystkie</button>
-          <button type="button" class="cat-btn" data-cat="LOGIN" onclick="selectLogCategory('LOGIN')">Logowania</button>
-          <button type="button" class="cat-btn" data-cat="EXAM" onclick="selectLogCategory('EXAM')">Testy i wyniki</button>
-          <button type="button" class="cat-btn" data-cat="ACCESS" onclick="selectLogCategory('ACCESS')">Zezwolenia praktykantów</button>
-        </div>
+        <div class="logs-shell">
+          <aside class="logs-sidebar">
+            <div class="logs-group-label">Kanały logów</div>
+            <button type="button" class="ch-btn active" data-cat="ALL" onclick="selectLogCategory('ALL')">
+              <span><span class="ch-hash">#</span>wszystkie</span>
+              <span id="cnt-ALL">0</span>
+            </button>
+            <button type="button" class="ch-btn" data-cat="LOGIN" onclick="selectLogCategory('LOGIN')">
+              <span><span class="ch-hash">#</span>logowania</span>
+              <span id="cnt-LOGIN">0</span>
+            </button>
+            <button type="button" class="ch-btn" data-cat="EXAM" onclick="selectLogCategory('EXAM')">
+              <span><span class="ch-hash">#</span>egzaminy</span>
+              <span id="cnt-EXAM">0</span>
+            </button>
+            <button type="button" class="ch-btn" data-cat="ACCESS" onclick="selectLogCategory('ACCESS')">
+              <span><span class="ch-hash">#</span>zezwolenia</span>
+              <span id="cnt-ACCESS">0</span>
+            </button>
+          </aside>
 
-        <div class="grant-row">
-          <input type="text" id="grant-user-id" placeholder="Discord User ID praktykanta" />
-          <input type="text" id="grant-user-name" placeholder="Nazwa na Discordzie LSC (opcjonalnie)" />
-          <button type="button" class="btn-primary" onclick="grantInternAccess()">🔓 Nadaj zezwolenie</button>
-        </div>
+          <div class="logs-feed" id="logs-feed"></div>
 
-        <div style="overflow-x:auto;border-radius:10px;border:1px solid var(--line);">
-          <table>
-            <thead>
-              <tr>
-                <th>Data i godzina</th>
-                <th>Kategoria</th>
-                <th>Nazwa na Discordzie LSC</th>
-                <th>Discord ID</th>
-                <th>Rola</th>
-                <th>Akcja</th>
-                <th>Zezwolenie</th>
-              </tr>
-            </thead>
-            <tbody id="logs-tbody"></tbody>
-          </table>
+          <aside class="logs-right">
+            <div class="right-box">
+              <h3>Szukaj w logach</h3>
+              <input type="text" id="log-search" placeholder="Nick, ID lub treść..." oninput="renderLogsFeed()" />
+            </div>
+
+            <div class="right-box" style="border-top:1px solid var(--line-soft);padding-top:12px;">
+              <h3>Zezwolenie dla praktykanta</h3>
+              <input type="text" id="grant-user-id" placeholder="Discord User ID" />
+              <input type="text" id="grant-user-name" placeholder="Nazwa na LSC (opcjonalnie)" />
+              <button type="button" class="btn-blood" style="width:100%;" onclick="grantInternAccess()">🔓 Nadaj zezwolenie</button>
+            </div>
+          </aside>
         </div>
       </section>
 
       <!-- EGZAMIN -->
       <div id="exam-area" class="hidden">
         <div class="grid">
-          <section class="bay-card">
-            <h2>📜 Regulamin <span class="spec-badge">6 pytań</span></h2>
+          <section class="card">
+            <h2>📜 Regulamin <span class="pill">6 pytań</span></h2>
             <div id="reg-container"></div>
           </section>
 
-          <section class="bay-card">
-            <h2>🛠️ Wiedza ogólna mechanika <span class="spec-badge">6 pytań</span></h2>
+          <section class="card">
+            <h2>🛠️ Wiedza ogólna mechanika <span class="pill">6 pytań</span></h2>
             <div id="gen-container"></div>
           </section>
         </div>
 
-        <section class="bay-card">
-          <h2>🧾 Faktura do policzenia</h2>
+        <section class="card">
+          <h2>🧾 Faktura do policzenia <span class="pill blood">1% błędu</span></h2>
           <div class="invoice-box" id="invoice-box">
             <div class="invoice-title" id="inv-title"></div>
             <div class="invoice-meta" id="inv-meta"></div>
@@ -592,7 +698,7 @@
           </div>
         </section>
 
-        <div id="result-banner" class="bay-card hidden" style="text-align:center;">
+        <div id="result-banner" class="card hidden" style="text-align:center;">
           <h2 id="result-title" style="justify-content:center;"></h2>
           <p id="result-desc" style="color:var(--muted);line-height:1.5;"></p>
         </div>
@@ -623,98 +729,87 @@
 
       questionCount: 6,
       maxErrors: 3,
-      maxErrorPct: 37,
-      invoiceLowErrorsTolerancePct: 4.5
+      invoiceTolerancePct: 1.0
     };
 
     const regulaminPool = [
       {
         q: "Od jakiej rangi można posiadać broń palną na służbie?",
-        accepted: ["od fachowca", "fachowiec", "od rangi fachowiec", "fachowiec z licencja"],
+        keywords: [["fachowc"]],
         display: "Od rangi Fachowiec (jeżeli posiada licencję na broń)."
       },
       {
         q: "Od jakiej rangi można posiadać tazer na służbie?",
-        accepted: ["od mechanika", "mechanik", "od rangi mechanik"],
+        keywords: [["mechanik"]],
         display: "Od rangi Mechanik."
       },
       {
         q: "Od jakiej rangi można posiadać custom plakietkę?",
-        accepted: ["od starszego mechanika", "starszy mechanik", "od rangi starszy mechanik"],
+        keywords: [["starsz", "mechanik"]],
         display: "Od rangi Starszy Mechanik."
       },
       {
         q: "Od jakiej rangi można oprowadzać praktykantów?",
-        accepted: ["od mechanika", "mechanik", "od rangi mechanik"],
+        keywords: [["mechanik"]],
         display: "Od rangi Mechanik (maksymalnie 30 min)."
       },
       {
         q: "Jakie trzeba spełnić 2 warunki, aby wyjechać na Status 5?",
-        accepted: [
-          "zgoda zarzadu i minimum 8 mechanikow",
-          "zgoda zarzadu 8 mechanikow na sluzbie",
-          "pozwolenie zarzadu i 8 mechanikow na duty"
+        keywords: [
+          ["zarzad", "8"],
+          ["zarzad", "osiem"],
+          ["zgoda", "8"]
         ],
         display: "Zgoda Zarządu oraz minimum 8 mechaników na służbie."
       },
       {
         q: "Co oznacza Status 5?",
-        accepted: ["patrol po miescie", "patrol"],
+        keywords: [["patrol"]],
         display: "Patrol po mieście."
       },
       {
         q: "Czy można nosić maskę na duty?",
-        accepted: ["nie", "nie wyjatek zarzad", "nie tylko zarzad"],
+        keywords: [["nie"]],
         display: "Nie (wyjątek stanowi Zarząd)."
       },
       {
         q: "Czy kajdanki są legalne na służbie oraz od jakiej rangi?",
-        accepted: [
-          "tak kazdy kto ma licencje na bron",
-          "tak od praktykanta",
-          "tak licencja na bron",
-          "tak praktykant"
-        ],
+        keywords: [["tak", "licenc"], ["tak", "praktykant"], ["tak", "kazd"]],
         display: "Tak — od rangi Praktykant / każdy, kto posiada licencję na broń."
       },
       {
         q: "Ile można maksymalnie sprzedać zestawów naprawczych a ile zestawów reperacyjnych?",
-        accepted: [
-          "150 naprawczych i 250 reperacyjnych",
-          "150 zestawow naprawczych 250 reperacyjnych",
-          "150 i 250",
-          "150"
-        ],
+        keywords: [["150", "250"]],
         display: "Zestawów naprawczych: 150, zestawów reperacyjnych: 250."
       },
       {
         q: "Na jaką rangę można awansować za 6 plusów?",
-        accepted: ["starszy mechanik", "na starszego mechanika"],
+        keywords: [["starsz", "mechanik"]],
         display: "Starszy Mechanik."
       },
       {
         q: "Czy można udostępniać swoją zniżkę pracowniczą znajomym/klientom?",
-        accepted: ["nie"],
+        keywords: [["nie"]],
         display: "Nie."
       },
       {
         q: "Od jakiej rangi można montować silniki V6 / V8 / V10?",
-        accepted: ["od mechanika", "mechanik", "od rangi mechanik"],
+        keywords: [["mechanik"]],
         display: "Od rangi Mechanik."
       },
       {
         q: "Kiedy posiadanie adrenaliny i apteczek na służbie jest legalne?",
-        accepted: ["gdy ma kpp", "jesli posiada kpp", "kpp", "tylko z kpp"],
+        keywords: [["kpp"]],
         display: "Tylko wtedy, gdy pracownik posiada KPP."
       },
       {
         q: "Ile maksymalnie może trwać przerwa w służbie (Status 2)?",
-        accepted: ["15 minut", "15 min", "maks 15 min", "max 15 minut"],
+        keywords: [["15"], ["pietnasc"]],
         display: "Maksymalnie 15 minut."
       },
       {
         q: "Kto może wyrazić zgodę na zlecenia od NPC (Status 6)?",
-        accepted: ["inzynier i zarzad lsc", "zarzad lub inzynier", "inzynier lub zarzad"],
+        keywords: [["inzynier"], ["zarzad"]],
         display: "Inżynier lub Zarząd LSC."
       }
     ];
@@ -722,107 +817,69 @@
     const wiedzaPool = [
       {
         q: "Czy klient zawsze musi pokazać wizytówkę?",
-        accepted: ["tak wyjatkiem jest dtu", "tak oprocz dtu", "tak dtu", "tak"],
+        keywords: [["tak"]],
         display: "Tak (wyjątkiem jest DTU)."
       },
       {
         q: "Kiedy nie przysługuje Ci zniżka pracownicza?",
-        accepted: [
-          "gdy nie przepracowales 10 godzin i auto na kluczach",
-          "bez 10h i auto na kluczach",
-          "ponizej 10 godzin i klucze",
-          "nie ma 10h i na kluczach"
+        keywords: [
+          ["10", "rang"],
+          ["10", "znizk"],
+          ["10", "klucz"],
+          ["10", "duty"],
+          ["10", "godz"]
         ],
         display: "Gdy nie przepracowałeś 10 godzin (bez rangi ze zniżką) lub masz auto na kluczach."
       },
       {
         q: "Jakiej części używamy do zmiany koloru auta?",
-        accepted: ["zestaw do malowania", "do malowania"],
+        keywords: [["malowan"]],
         display: "Zestaw do malowania."
       },
       {
         q: "Jaką część z szafki wyciągniesz, aby zamontować FT?",
-        accepted: ["zestaw wydajnosciowy", "wydajnosciowy"],
+        keywords: [["wydajnosciow"]],
         display: "Zestaw wydajnościowy."
       },
       {
         q: "Gdy montuje się podtlenek (NOS), jaką część wyciągniesz?",
-        accepted: ["podtlenek", "butla podtlenku", "podtlenek nitro"],
+        keywords: [["podtlen"], ["nitro"], ["nos"]],
         display: "Podtlenek."
       },
       {
         q: "Kto posiada zniżki na zestawy reperacyjne / naprawcze?",
-        accepted: ["nikt", "nikt nawet mechanicy"],
+        keywords: [["nikt"]],
         display: "Nikt (nawet mechanicy nie posiadają zniżki)."
       },
       {
         q: "Co to jest Code 8 i do czego służy?",
-        accepted: ["zbiorka i dysponowanie jednostek", "zbiorka mechanikow", "zbiorka jednostek"],
+        keywords: [["zbiork"], ["dysponow"]],
         display: "Zbiórka oraz dysponowanie jednostek."
       },
       {
         q: "Czy klient może zamontować tylko jedną część z FT (np. same hamulce)?",
-        accepted: ["nie"],
+        keywords: [["nie"]],
         display: "Nie."
       }
     ];
 
+    // Dokładnie 6 faktur wskazanych przez użytkownika
     const invoicePool = [
       {
-        title: "Auto Limitowane — Zniżka UWU CAFE",
-        type: "Auto Limitowane",
-        discount: "Pracownik UWU CAFE",
-        items: ["FullTune", "8 części wizualnych", "Mycie pojazdu", "Naprawa na warsztacie"],
-        amount: 6030000,
-        display: "6 030 000 $"
+        title: "Auto: BRIOSOAV — Wizytówka DOJ (zarząd) i UWU (pracownik)",
+        type: "BRIOSOAV",
+        discount: "DOJ (zarząd) / UWU (pracownik)",
+        items: ["FullTune", "5 części wizualnych", "Tuning driftu"],
+        amount: 6523750,
+        display: "6 523 750 $"
       },
       {
-        title: "Car Dealer — Cena auta 16 500 000$ (Zarząd EMS)",
-        type: "Car Dealer (16 500 000$)",
-        discount: "Zarząd EMS",
-        items: ["FullTune", "11 części wizualnych", "Mycie pojazdu", "Naprawa na warsztacie"],
-        amount: 8415000,
-        display: "8 415 000 $"
-      },
-      {
-        title: "Car Dealer — Cena auta 2 350 000$",
-        type: "Car Dealer (2 350 000$)",
-        discount: "LSPD Oficer 1",
-        items: ["FullTune", "4 części wizualne"],
-        amount: 1343250,
-        display: "1 343 250 $"
-      },
-      {
-        title: "Pojazd: 130IEVOHC — Sandy Shores Custom",
-        type: "Car Dealer",
-        discount: "Kierownik (Sandy Shores Custom)",
-        items: ["FullTune", "Podtlenek (NOS) ×2", "Hamulce ceramiczne", "3 części wizualne", "Naprawa na warsztacie"],
-        amount: 7868500,
-        display: "7 868 500 $"
-      },
-      {
-        title: "Car Dealer — Cena auta 1 800 000$ (bez zniżki)",
-        type: "Car Dealer (1 800 000$)",
-        discount: "Brak zniżki",
-        items: ["FullTune", "5 części wizualnych", "Pancerz Poziom 2 (-20%)", "Mycie pojazdu", "Naprawa na warsztacie"],
-        amount: 3198000,
-        display: "3 198 000 $"
-      },
-      {
-        title: "Auto Limitowane — Pakiet Full + V8 (bez zniżki)",
-        type: "Auto Limitowane",
-        discount: "Brak zniżki",
-        items: ["FullTune", "Silnik V8 4.4L", "Hamulce ceramiczne", "Tuning driftu", "4 części wizualne", "Naprawa poza warsztatem"],
-        amount: 15257500,
-        display: "15 257 500 $"
-      },
-      {
-        title: "Car Dealer — Cena auta 3 200 000$ (bez zniżki)",
-        type: "Car Dealer (3 200 000$)",
-        discount: "Brak zniżki",
-        items: ["FullTune", "Podtlenek (nitro) od klienta ×1", "Pancerz Poziom 3 (-30%)", "6 części wizualnych", "10 zestawów naprawczych", "2 batoniki LSC"],
-        amount: 5948000,
-        display: "5 948 000 $"
+        title: "Auto: KANJO — Wizytówka LSPD (pracownik) i PUFF PUFF (zarząd)",
+        type: "KANJO",
+        discount: "LSPD (pracownik) / PUFF PUFF (zarząd)",
+        items: ["FullTune", "4 części wizualne", "Hamulce ceramiczne"],
+        amount: 1484100,
+        display: "1 484 100 $"
       },
       {
         title: "Auto z CarDealer — Cena auta 2 350 000$ (LSPD Oficer 1)",
@@ -841,20 +898,20 @@
         display: "5 312 500 $"
       },
       {
-        title: "Auto: BRIOSOAV — Wizytówka DOJ (zarząd) i UWU (pracownik)",
-        type: "BRIOSOAV",
-        discount: "DOJ (zarząd) / UWU (pracownik)",
-        items: ["FullTune", "5 części wizualnych", "Tuning driftu"],
-        amount: 6523750,
-        display: "6 523 750 $"
+        title: "Auto z CarDealer — Cena auta 16 500 000$ (Zarząd EMS)",
+        type: "CarDealer (16 500 000$)",
+        discount: "Zarząd EMS",
+        items: ["FullTune", "11 części wizualnych", "Mycie pojazdu", "Naprawa pojazdu"],
+        amount: 8415000,
+        display: "8 415 000 $"
       },
       {
-        title: "Auto: KANJO — Wizytówka LSPD (pracownik) i PUFF PUFF (zarząd)",
-        type: "KANJO",
-        discount: "LSPD (pracownik) / PUFF PUFF (zarząd)",
-        items: ["FullTune", "4 części wizualne", "Hamulce ceramiczne"],
-        amount: 1484100,
-        display: "1 484 100 $"
+        title: "Auto Limitowane — Pracownik UWU CAFE",
+        type: "Auto Limitowane",
+        discount: "Pracownik UWU CAFE",
+        items: ["FullTune", "8 części wizualnych", "Mycie pojazdu", "Naprawa pojazdu"],
+        amount: 6030000,
+        display: "6 030 000 $"
       }
     ];
 
@@ -902,10 +959,10 @@
       return 'EXAM';
     }
 
-    function getCategoryLabel(cat) {
-      if (cat === 'LOGIN') return 'Logowanie';
-      if (cat === 'ACCESS') return 'Zezwolenie';
-      return 'Test';
+    function getChannelName(cat) {
+      if (cat === 'LOGIN') return '#logowania';
+      if (cat === 'ACCESS') return '#zezwolenia';
+      return '#egzaminy';
     }
 
     function startDiscordAuth() {
@@ -1011,7 +1068,7 @@
             const rec = rows[0];
             if (rec && rec.used && !rec.allowed_again) {
               document.getElementById('exam-notice').textContent =
-                'Jako Praktykant wykorzystałeś już swój jednorazowy test. Ponowne wejście wymaga zezwolenia od Majstra, Inżyniera lub Zarządu.';
+                'Jako Praktykant wykorzystałeś już swój jednorazowy test. Ponowne wejście wymaga zezwolenia.';
             }
           }
         }
@@ -1036,7 +1093,7 @@
         if (rec && rec.used && !rec.allowed_again) {
           await writeLog('Zablokowano ponowne wyświetlenie pytań (brak zezwolenia)');
           document.getElementById('exam-notice').textContent =
-            'Wykorzystałeś już swój jednorazowy test. Poproś Majstra, Inżyniera lub Zarząd o nadanie ponownego zezwolenia.';
+            'Wykorzystałeś już swój jednorazowy test. Poproś o ponowne zezwolenie.';
           return;
         }
 
@@ -1110,14 +1167,14 @@
       let okCount = 0;
       list.forEach((item, idx) => {
         const val = document.getElementById(`${prefix}-input-${idx}`).value;
-        const resEval = evaluateAnswer(val, item.accepted);
+        const ok = evaluateAnswer(val, item.keywords);
         const card = document.getElementById(`${prefix}-item-${idx}`);
         const fb = document.getElementById(`${prefix}-fb-${idx}`);
         card.classList.remove('passed', 'failed');
         fb.classList.remove('ok', 'bad');
         fb.classList.add('show');
 
-        if (resEval.ok) {
+        if (ok) {
           okCount++;
           card.classList.add('passed');
           fb.classList.add('ok');
@@ -1143,12 +1200,8 @@
 
       let invOk = false;
       if (!Number.isNaN(parsedInv)) {
-        if (questionErrors < CONFIG.maxErrors) {
-          const diffPct = (Math.abs(parsedInv - currentInv.amount) / currentInv.amount) * 100;
-          invOk = diffPct <= CONFIG.invoiceLowErrorsTolerancePct;
-        } else {
-          invOk = parsedInv === currentInv.amount;
-        }
+        const diffPct = (Math.abs(parsedInv - currentInv.amount) / currentInv.amount) * 100;
+        invOk = diffPct <= CONFIG.invoiceTolerancePct;
       }
 
       const invFb = document.getElementById('inv-feedback');
@@ -1180,53 +1233,77 @@
 
     function selectLogCategory(cat) {
       activeLogCategory = cat;
-      document.querySelectorAll('#log-category-bar .cat-btn').forEach(btn => {
+      document.querySelectorAll('.logs-sidebar .ch-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.cat === cat);
       });
-      renderLogsTable();
+      renderLogsFeed();
     }
 
-    function renderLogsTable() {
+    function updateCategoryCounters() {
+      const counts = { ALL: cachedLogs.length, LOGIN: 0, EXAM: 0, ACCESS: 0 };
+      cachedLogs.forEach(row => {
+        const c = getLogCategory(row.action);
+        counts[c] = (counts[c] || 0) + 1;
+      });
+      document.getElementById('cnt-ALL').textContent = counts.ALL;
+      document.getElementById('cnt-LOGIN').textContent = counts.LOGIN;
+      document.getElementById('cnt-EXAM').textContent = counts.EXAM;
+      document.getElementById('cnt-ACCESS').textContent = counts.ACCESS;
+    }
+
+    function renderLogsFeed() {
+      updateCategoryCounters();
+
       const accMap = {};
       cachedInterns.forEach(i => { accMap[i.discord_id] = i; });
 
-      const visibleLogs = activeLogCategory === 'ALL'
-        ? cachedLogs
-        : cachedLogs.filter(row => getLogCategory(row.action) === activeLogCategory);
+      const query = (document.getElementById('log-search')?.value || '').trim().toLowerCase();
+
+      const visibleLogs = cachedLogs.filter(row => {
+        const cat = getLogCategory(row.action);
+        if (activeLogCategory !== 'ALL' && cat !== activeLogCategory) return false;
+        if (!query) return true;
+        const hay = `${row.discord_name || ''} ${row.discord_id || ''} ${row.role_name || ''} ${row.action || ''}`.toLowerCase();
+        return hay.includes(query);
+      });
 
       document.getElementById('logs-count-badge').textContent = `${visibleLogs.length} wpisów`;
 
-      const tbody = document.getElementById('logs-tbody');
+      const feed = document.getElementById('logs-feed');
       if (!visibleLogs.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);">Brak logów w tej kategorii.</td></tr>`;
+        feed.innerHTML = `<div class="log-entry"><div class="log-msg" style="color:var(--muted);">Brak logów spełniających kryteria.</div></div>`;
         return;
       }
 
-      tbody.innerHTML = visibleLogs.map(row => {
+      feed.innerHTML = visibleLogs.map(row => {
         const dt = row.created_at ? new Date(row.created_at).toLocaleString('pl-PL') : '-';
         const cat = getLogCategory(row.action);
         const isIntern = row.role_id === CONFIG.roles.PRAKTYKANT;
         const rec = accMap[row.discord_id];
         const canGrant = isIntern && (!rec || !rec.allowed_again);
+        const tagClass = cat === 'ACCESS' ? 'log-ch-tag' : 'log-ch-tag blue';
 
         return `
-          <tr>
-            <td>${escapeHtml(dt)}</td>
-            <td><span class="meta-pill">${escapeHtml(getCategoryLabel(cat))}</span></td>
-            <td>${escapeHtml(row.discord_name || '-')}</td>
-            <td>${escapeHtml(row.discord_id || '-')}</td>
-            <td>${escapeHtml(row.role_name || '-')}</td>
-            <td>${escapeHtml(row.action || '-')}</td>
-            <td>
-              ${
-                canGrant
-                  ? `<button type="button" onclick="quickGrant('${escapeHtml(row.discord_id)}', '${escapeHtml(row.discord_name || '')}')">🔓 Nadaj dostęp</button>`
-                  : isIntern && rec?.allowed_again
-                    ? 'Zezwolono'
-                    : '-'
-              }
-            </td>
-          </tr>
+          <div class="log-entry cat-${cat}">
+            <div class="log-head">
+              <div class="log-user-wrap">
+                <span class="${tagClass}">${escapeHtml(getChannelName(cat))}</span>
+                <span class="log-author">${escapeHtml(row.discord_name || 'Nieznany')}</span>
+                <span class="log-meta-id">[${escapeHtml(row.role_name || 'Rola')} • ID: ${escapeHtml(row.discord_id || '-')}]</span>
+              </div>
+              <span class="log-time">${escapeHtml(dt)}</span>
+            </div>
+            <div class="log-msg">${escapeHtml(row.action || '-')}</div>
+            ${
+              canGrant
+                ? `<div class="log-actions-row">
+                     <button type="button" class="btn-blood" onclick="quickGrant('${escapeHtml(row.discord_id)}', '${escapeHtml(row.discord_name || '')}')">🔓 Nadaj zezwolenie</button>
+                   </div>`
+                : isIntern && rec?.allowed_again
+                  ? `<div class="log-actions-row"><span class="meta-pill">Zezwolenie aktywne</span></div>`
+                  : ''
+            }
+          </div>
         `;
       }).join('');
     }
@@ -1239,7 +1316,7 @@
 
       cachedLogs = logsRes.ok ? await logsRes.json() : [];
       cachedInterns = accRes.ok ? await accRes.json() : [];
-      renderLogsTable();
+      renderLogsFeed();
     }
 
     async function quickGrant(userId, userName) {
@@ -1294,12 +1371,14 @@
       return copy;
     }
 
-    function normalize(str) {
+    function normalizeForMatch(str) {
       return (str || '')
         .toLowerCase()
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
         .replace(/ł/g, 'l')
+        .replace(/keid/g, 'kied')
+        .replace(/\+/g, ' ')
         .replace(/[^a-z0-9\s]/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
@@ -1320,19 +1399,25 @@
       return dp[m][n];
     }
 
-    function evaluateAnswer(userInput, acceptedList) {
-      const u = normalize(userInput);
-      if (!u) return { ok: false, errorPct: 100 };
-      let bestError = 100;
-      for (const acc of acceptedList) {
-        const target = normalize(acc);
-        if (!target) continue;
-        const dist = levenshtein(u, target);
-        const maxLen = Math.max(u.length, target.length);
-        const errPct = (dist / maxLen) * 100;
-        if (errPct < bestError) bestError = errPct;
+    function tokenMatches(tokens, stem) {
+      const normStem = normalizeForMatch(stem);
+      if (!normStem) return false;
+      for (const tok of tokens) {
+        if (tok.includes(normStem) || normStem.includes(tok)) return true;
+        if (normStem.length >= 4 && tok.length >= 3) {
+          const prefix = tok.slice(0, Math.min(tok.length, normStem.length));
+          const dist = levenshtein(prefix, normStem.slice(0, prefix.length));
+          if (dist <= 1) return true;
+        }
       }
-      return { ok: bestError <= CONFIG.maxErrorPct, errorPct: Math.round(bestError) };
+      return false;
+    }
+
+    function evaluateAnswer(userInput, keywordGroups) {
+      const norm = normalizeForMatch(userInput);
+      if (!norm) return false;
+      const tokens = norm.split(' ').filter(Boolean);
+      return keywordGroups.some(group => group.every(stem => tokenMatches(tokens, stem)));
     }
 
     function escapeHtml(str) {
