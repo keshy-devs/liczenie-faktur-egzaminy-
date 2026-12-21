@@ -186,12 +186,6 @@
       text-transform: none;
     }
 
-    .spec-badge.strict {
-      background: rgba(239, 68, 68, 0.14);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-    }
-
     button {
       cursor: pointer;
       border: 1px solid var(--line-bright);
@@ -494,7 +488,7 @@
           <div class="wrench-plate">🔧</div>
           <div>
             <h1 class="brand-title">Los Santos <span>Customs</span> • Warsztat &amp; Egzamin</h1>
-            <p class="brand-sub">6 REGULAMIN + 6 WIEDZA + 1 FAKTURA • MAX 3 BŁĘDY • TOLERANCJA 37% / FAKTURA 0%</p>
+            <p class="brand-sub">6 REGULAMIN + 6 WIEDZA + 1 FAKTURA • OSLO RP</p>
           </div>
         </div>
         <div id="auth-controls" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
@@ -534,8 +528,6 @@
         </div>
         <div class="meta-strip">
           <span class="meta-pill">Max błędów: 3 / 12</span>
-          <span class="meta-pill">Tolerancja pytań: 37%</span>
-          <span class="meta-pill" style="border-color:rgba(239,68,68,0.45);color:#fca5a5;">Faktura: 0% błędu</span>
           <span id="exam-notice" style="align-self:center;"></span>
         </div>
       </div>
@@ -590,12 +582,12 @@
         </div>
 
         <section class="bay-card">
-          <h2>🧾 Faktura do policzenia <span class="spec-badge strict">0% błędu</span></h2>
+          <h2>🧾 Faktura do policzenia</h2>
           <div class="invoice-box" id="invoice-box">
             <div class="invoice-title" id="inv-title"></div>
             <div class="invoice-meta" id="inv-meta"></div>
             <ul class="invoice-list" id="inv-list"></ul>
-            <input type="text" id="inv-input" placeholder="Wpisz dokładną kwotę końcową (w $)" />
+            <input type="text" id="inv-input" placeholder="Wpisz kwotę końcową (w $)" />
             <div class="feedback" id="inv-feedback"></div>
           </div>
         </section>
@@ -631,7 +623,8 @@
 
       questionCount: 6,
       maxErrors: 3,
-      maxErrorPct: 37
+      maxErrorPct: 37,
+      invoiceLowErrorsTolerancePct: 4.5
     };
 
     const regulaminPool = [
@@ -1128,11 +1121,11 @@
           okCount++;
           card.classList.add('passed');
           fb.classList.add('ok');
-          fb.textContent = `✅ Zaliczono (błąd: ${resEval.errorPct}% / max ${CONFIG.maxErrorPct}%). Wzorcowa: ${item.display}`;
+          fb.textContent = `✅ Zaliczono. Wzorcowa: ${item.display}`;
         } else {
           card.classList.add('failed');
           fb.classList.add('bad');
-          fb.textContent = `❌ Niezaliczono (błąd: ${resEval.errorPct}% / max ${CONFIG.maxErrorPct}%). Poprawna: ${item.display}`;
+          fb.textContent = `❌ Niezaliczono. Poprawna: ${item.display}`;
         }
       });
       return okCount;
@@ -1147,13 +1140,22 @@
 
       const digitsOnly = document.getElementById('inv-input').value.replace(/[^0-9]/g, '');
       const parsedInv = digitsOnly ? parseInt(digitsOnly, 10) : NaN;
-      const invOk = parsedInv === currentInv.amount;
+
+      let invOk = false;
+      if (!Number.isNaN(parsedInv)) {
+        if (questionErrors < CONFIG.maxErrors) {
+          const diffPct = (Math.abs(parsedInv - currentInv.amount) / currentInv.amount) * 100;
+          invOk = diffPct <= CONFIG.invoiceLowErrorsTolerancePct;
+        } else {
+          invOk = parsedInv === currentInv.amount;
+        }
+      }
 
       const invFb = document.getElementById('inv-feedback');
       invFb.className = `feedback show ${invOk ? 'ok' : 'bad'}`;
       invFb.textContent = invOk
-        ? `✅ Faktura poprawna (0% błędu): ${currentInv.display}`
-        : `❌ Błąd faktury (wymagane 0% błędu). Poprawna kwota: ${currentInv.display}`;
+        ? `✅ Faktura poprawna. Poprawna kwota: ${currentInv.display}`
+        : `❌ Błędna kwota faktury. Poprawna kwota: ${currentInv.display}`;
 
       const totalPts = regOk + genOk + (invOk ? 1 : 0);
       const passed = questionErrors <= CONFIG.maxErrors && invOk;
