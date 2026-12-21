@@ -750,7 +750,7 @@
 
         <div id="subtab-pending">
           <p style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">
-            Wybierz numer testu (<strong style="color:#fff;">1/3</strong>, <strong style="color:#fff;">2/3</strong>, <strong style="color:#fff;">3/3</strong>), uzupełnij/sprawdź uwagi i zatwierdź — dopiero wtedy wynik poleci na kanał Discord. Wyniki są zapisywane w Supabase.
+            Wybierz numer testu (<strong style="color:#fff;">1/3</strong>, <strong style="color:#fff;">2/3</strong>, <strong style="color:#fff;">3/3</strong>), uzupełnij/sprawdź uwagi i zatwierdź — dopiero wtedy wynik poleci na kanał Discord.
           </p>
           <div id="pending-approvals-list"></div>
         </div>
@@ -866,25 +866,25 @@
 
       <div id="exam-area" class="hidden">
         <section class="card">
-          <h2>📝 Dane do karty wyniku <span class="pill">Zatwierdzanie kadry</span></h2>
+          <h2>📝 Dane zaczytane z Discorda <span class="pill ok">Auto</span></h2>
           <div class="meta-form-grid">
             <div>
               <label class="field-label" for="meta-imie">Imię</label>
-              <input type="text" id="meta-imie" placeholder="np. Piotr" />
+              <input type="text" id="meta-imie" placeholder="Zaczytane z Discorda" />
             </div>
             <div>
               <label class="field-label" for="meta-nazwisko">Nazwisko</label>
-              <input type="text" id="meta-nazwisko" placeholder="np. Matthews-Moretti" />
+              <input type="text" id="meta-nazwisko" placeholder="Zaczytane z Discorda" />
             </div>
             <div>
               <label class="field-label" for="meta-odznaka">Numer odznaki</label>
-              <input type="text" id="meta-odznaka" placeholder="np. 159" />
+              <input type="text" id="meta-odznaka" placeholder="Z nicku lub wpisz" />
             </div>
           </div>
 
           <div>
             <label class="field-label" for="meta-uwagi">Uwagi</label>
-            <input type="text" id="meta-uwagi" placeholder="Wpisz własne uwagi (np. o błędach lub przebiegu testu)..." />
+            <input type="text" id="meta-uwagi" placeholder="Opcjonalne uwagi..." />
           </div>
           <div id="webhook-status" class="meta-pill" style="display:inline-block;margin-top:10px;">Uprawnienie nadał: sprawdzanie...</div>
         </section>
@@ -1021,6 +1021,38 @@
     let verdictsPage = 1;
     let verdictFilter = 'ALL';
 
+    function parseIdentityFromDiscord(displayName, username) {
+      const raw = String(displayName || username || '').trim();
+      const badgeMatch = raw.match(/[\[\(|#]\s*(\d{1,5})\s*[\]\)]?$/);
+      const odznaka = badgeMatch ? badgeMatch[1] : '-';
+      const cleanName = raw.replace(/[\[\(|#]\s*\d{1,5}\s*[\]\)]?$/, '').trim();
+      const parts = cleanName.split(/\s+/).filter(Boolean);
+
+      if (parts.length >= 2) {
+        return {
+          imie: parts[0],
+          nazwisko: parts.slice(1).join(' '),
+          odznaka
+        };
+      }
+      return {
+        imie: cleanName || username || '-',
+        nazwisko: '-',
+        odznaka
+      };
+    }
+
+    function autofillUserFields() {
+      if (!sessionUser) return;
+      const parsed = parseIdentityFromDiscord(sessionUser.displayName, sessionUser.username);
+      const imieEl = document.getElementById('meta-imie');
+      const nazwiskoEl = document.getElementById('meta-nazwisko');
+      const odznakaEl = document.getElementById('meta-odznaka');
+      if (imieEl && !imieEl.value.trim()) imieEl.value = parsed.imie;
+      if (nazwiskoEl && !nazwiskoEl.value.trim()) nazwiskoEl.value = parsed.nazwisko;
+      if (odznakaEl && !odznakaEl.value.trim() && parsed.odznaka !== '-') odznakaEl.value = parsed.odznaka;
+    }
+
     function nowPL() {
       return new Date().toLocaleString('pl-PL', {
         timeZone: 'Europe/Warsaw',
@@ -1065,6 +1097,7 @@
     function beginTimedTest() {
       if (!currentReg.length || !currentGen.length || !currentInv) return;
 
+      autofillUserFields();
       testSubmitted = false;
       remainingSeconds = CONFIG.testDurationSeconds;
       updateTimerBadge();
@@ -1208,7 +1241,7 @@
         })
       });
       if (!res.ok) {
-        throw new Error(`Nie udało się zapisać do Supabase (${res.status}). Sprawdź czy tabela ${CONFIG.tables.pending} istnieje.`);
+        throw new Error(`Nie udało się zapisać do Supabase (${res.status}).`);
       }
     }
 
@@ -1223,33 +1256,28 @@
     }
 
     async function sendResultWebhook(item, testNum, uwagi, approverName) {
+      const fullName = [item.imie, item.nazwisko].filter(v => v && v !== '-').join(' ') || item.discordName;
+      const statusBadge = item.passed ? '✅ ZDANY' : '❌ NIEZDANY';
+
       const embed = {
-        title: '📋 Wynik Egzaminu • Los Santos Customs',
+        title: `LSC • Wynik testu ${testNum}`,
+        description: `**${statusBadge}** • **${item.scoreText}**`,
         color: item.passed ? 0x22c55e : 0xef4444,
         fields: [
-          { name: 'Imię', value: item.imie || '-', inline: true },
-          { name: 'Nazwisko', value: item.nazwisko || '-', inline: true },
-          { name: 'Numer odznaki', value: item.odznaka || '-', inline: true },
-          { name: 'Zdane / Niezdane', value: item.verdictLabel, inline: true },
-          { name: 'Data', value: item.dateStr, inline: true },
-          { name: 'Numer wykonanego testu', value: testNum, inline: true },
+          { name: 'Zdający', value: `${fullName} (<@${item.discordId}>)`, inline: true },
+          { name: 'Odznaka', value: item.odznaka || '-', inline: true },
+          { name: 'Data', value: item.dateStr || '-', inline: true },
           { name: 'Uwagi', value: uwagi || '-', inline: false },
-          { name: 'Uprawnienie nadał', value: item.granter || 'Brak danych', inline: true },
-          { name: 'Zatwierdził', value: approverName || 'Kadra LSC', inline: true }
+          { name: 'Zatwierdził', value: approverName || 'Kadra LSC', inline: true },
+          { name: 'Nadał dostęp', value: item.granter || '-', inline: true }
         ],
-        footer: {
-          text: `Rozwiązujący: ${item.discordName} (${item.discordId}) • LSC Oslo RP`
-        },
         timestamp: new Date().toISOString()
       };
 
       const res = await fetch(CONFIG.resultWebhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          content: `Zatwierdzono wynik testu **${testNum}** (uprawnienie nadał: **${item.granter || 'Brak danych'}**)`,
-          embeds: [embed]
-        })
+        body: JSON.stringify({ embeds: [embed] })
       });
 
       if (!res.ok) {
@@ -1278,10 +1306,10 @@
             <div>
               <div class="person-name">
                 ${escapeHtml(item.imie)} ${escapeHtml(item.nazwisko)}
-                <span class="person-sub">• Odznaka: ${escapeHtml(item.odznaka)} • Discord: ${escapeHtml(item.discordName)} (${escapeHtml(item.discordId)})</span>
+                <span class="person-sub">• Odznaka: ${escapeHtml(item.odznaka)} • ${escapeHtml(item.discordName)}</span>
               </div>
               <div class="person-sub" style="margin-top:4px;color:#dbe4f3;">
-                Wynik: <strong>${escapeHtml(item.verdictLabel)}</strong> (${escapeHtml(item.scoreText)}) • Data: ${escapeHtml(item.dateStr)} • Nadał: ${escapeHtml(item.granter)}
+                <strong>${escapeHtml(item.verdictLabel)}</strong> (${escapeHtml(item.scoreText)}) • ${escapeHtml(item.dateStr)} • Nadał: ${escapeHtml(item.granter)}
               </div>
             </div>
             <span class="pill ${item.passed ? 'ok' : 'blood'}">${escapeHtml(item.verdictLabel)}</span>
@@ -1388,6 +1416,8 @@
           isStaff: roleInfo.isStaff
         };
 
+        autofillUserFields();
+
         const accRes = await sbFetch(`${CONFIG.tables.access}?discord_id=eq.${encodeURIComponent(sessionUser.id)}`);
         const accRows = accRes.ok ? await accRes.json() : [];
         const rec = accRows[0];
@@ -1435,6 +1465,7 @@
 
     async function startExam() {
       if (!sessionUser) return;
+      autofillUserFields();
 
       if (!sessionUser.isStaff) {
         const res = await sbFetch(`${CONFIG.tables.access}?discord_id=eq.${encodeURIComponent(sessionUser.id)}`);
@@ -1554,6 +1585,8 @@
       setExamInputsDisabled(true);
       document.getElementById('btn-submit').disabled = true;
 
+      autofillUserFields();
+
       const regOk = gradeSection(currentReg, 'reg');
       const genOk = gradeSection(currentGen, 'gen');
 
@@ -1581,12 +1614,13 @@
       const scoreText = `${totalPts} / ${totalQuestions + 1} pkt`;
       const timeNote = byTimeout ? ' [KONIEC CZASU 5 MIN]' : ` [pozostało ${formatClock(remainingSeconds)}]`;
 
-      const imie = document.getElementById('meta-imie').value.trim() || sessionUser.displayName;
-      const nazwisko = document.getElementById('meta-nazwisko').value.trim() || '-';
-      const odznaka = document.getElementById('meta-odznaka').value.trim() || '-';
+      const parsed = parseIdentityFromDiscord(sessionUser.displayName, sessionUser.username);
+      const imie = document.getElementById('meta-imie').value.trim() || parsed.imie;
+      const nazwisko = document.getElementById('meta-nazwisko').value.trim() || parsed.nazwisko;
+      const odznaka = document.getElementById('meta-odznaka').value.trim() || parsed.odznaka;
       const customUwagi = document.getElementById('meta-uwagi').value.trim();
-      const autoSummary = `${questionErrors}/${CONFIG.maxErrors} Błędy • Faktura: ${invOk ? 'OK' : 'BŁĄD'}${byTimeout ? ' • Czas minął (5 min)' : ''}`;
-      const uwagi = customUwagi ? `${customUwagi} (${autoSummary})` : autoSummary;
+      const autoSummary = `${questionErrors}/${CONFIG.maxErrors} błędy • Faktura: ${invOk ? 'OK' : 'BŁĄD'}${byTimeout ? ' • Czas minął' : ''}`;
+      const uwagi = customUwagi ? `${customUwagi} • ${autoSummary}` : autoSummary;
       const dateStr = todayDatePL();
 
       const pendingItem = {
@@ -1620,10 +1654,7 @@
         pendingApprovals.unshift(pendingItem);
         renderPendingApprovals();
         hookInfo.textContent =
-          '⏳ Zapisano w Supabase — oczekuje na zatwierdzenie i wybór numeru testu (1/3, 2/3, 3/3) w zakładce „Do zatwierdzenia”.';
-        document.getElementById('exam-notice').textContent = byTimeout
-          ? 'Czas 5 minut upłynął — wynik zapisano w Supabase do zatwierdzenia.'
-          : 'Wynik zapisano w Supabase do zatwierdzenia (Majster / Inżynier / Zarząd).';
+          '⏳ Zapisano w Supabase — oczekuje na zatwierdzenie w zakładce „Do zatwierdzenia”.';
       } catch (err) {
         pendingApprovals.unshift(pendingItem);
         renderPendingApprovals();
