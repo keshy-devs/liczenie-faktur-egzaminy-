@@ -1,1 +1,1009 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Egzamin LSC • Discord OAuth2 | Oslo RP</title>
+  <style>
+    :root {
+      --bg: #070a12;
+      --card: #0d1322;
+      --card-2: #131c31;
+      --border: #27385c;
+      --pink: #ec4899;
+      --purple: #a855f7;
+      --cyan: #38bdf8;
+      --gold: #fbbf24;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --ok: #34d399;
+      --bad: #fb7185;
+      --discord: #5865F2;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.14), transparent 52%),
+        radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.10), transparent 45%),
+        var(--bg);
+      padding: 24px 16px 52px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      color: #fff;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .panel h2 {
+      font-size: 1.08rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(236, 72, 153, 0.18);
+      border: 1px solid rgba(236, 72, 153, 0.4);
+      color: #fbcfe8;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--pink);
+      transform: translateY(-1px);
+    }
+
+    .btn-discord {
+      background: var(--discord);
+      border: none;
+      color: #fff;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      border: none;
+      color: #fff;
+    }
+
+    .btn-check {
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      border: none;
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .q-item {
+      background: #070a12;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .q-item.passed { border-color: var(--ok); }
+    .q-item.failed { border-color: var(--bad); }
+
+    .q-text {
+      font-weight: 600;
+      font-size: 0.93rem;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      background: #0b101d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--pink);
+    }
+
+    .feedback {
+      margin-top: 8px;
+      font-size: 0.83rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: rgba(52, 211, 153, 0.14); color: #a7f3d0; border-left: 3px solid var(--ok); }
+    .feedback.bad { background: rgba(251, 113, 133, 0.14); color: #fecdd3; border-left: 3px solid var(--bad); }
+
+    .invoice-box {
+      background: #070a12;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .invoice-title { font-weight: 700; color: var(--cyan); margin-bottom: 8px; }
+    .invoice-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; font-size: 0.85rem; }
+    .invoice-meta span { background: var(--card-2); padding: 4px 10px; border-radius: 8px; }
+    .invoice-list { margin-left: 18px; margin-bottom: 14px; line-height: 1.6; font-size: 0.92rem; }
+
+    .alert {
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #fecdd3;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+
+    .tag {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; }
+
+    .grant-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .grant-row input { flex: 1; min-width: 180px; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>🔧 Los Santos Customs — Egzamin &amp; Weryfikacja Ról</h1>
+        <p>6 pytań regulamin + 6 wiedza ogólna + 1 faktura • Max 3 błędy • Tolerancja 37% / Faktura 0%</p>
+      </div>
+      <div id="auth-controls" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+        <button type="button" class="btn-discord" onclick="startDiscordAuth()">Autoryzuj przez Discord</button>
+      </div>
+    </header>
+
+    <div id="auth-error" class="alert hidden"></div>
+
+    <!-- EKRAN LOGOWANIA -->
+    <section id="login-screen" class="panel" style="max-width:560px;margin:28px auto;text-align:center;">
+      <h2>Weryfikacja uprawnień LSC</h2>
+      <p style="color:var(--muted);font-size:0.9rem;line-height:1.5;margin-bottom:16px;">
+        Zaloguj się kontem Discord, aby sprawdzić Twoje role na serwerze LSC.
+        Wymagana rola: <strong>Praktykant</strong>, <strong>Majster</strong>, <strong>Inżynier</strong> lub <strong>Zarząd</strong>.
+      </p>
+      <p id="auth-status" style="color:var(--gold);font-size:0.86rem;margin-bottom:14px;"></p>
+      <button type="button" id="btn-login-main" class="btn-discord" style="width:100%;padding:13px;" onclick="startDiscordAuth()">
+        Zaloguj przez Discord
+      </button>
+    </section>
+
+    <!-- PANEL PO ZALOGOWANIU -->
+    <div id="app-screen" class="hidden">
+      <div class="panel">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <strong>Zalogowany:</strong> <span id="user-display"></span> •
+            <strong>Rola:</strong> <span id="role-display" style="color:var(--gold);"></span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn-primary" id="btn-start" onclick="startExam()">🎲 Wyświetl / losuj test</button>
+            <button type="button" class="btn-check hidden" id="btn-submit" onclick="gradeExam()">✅ Sprawdź egzamin</button>
+            <button type="button" class="hidden" id="btn-staff" onclick="toggleStaffPanel()">🛡️ Panel Zarządu</button>
+          </div>
+        </div>
+        <p id="exam-notice" style="color:var(--muted);font-size:0.86rem;margin-top:10px;"></p>
+      </div>
+
+      <!-- PANEL ZARZĄDU (Majster, Inżynier, Zarząd) -->
+      <section id="staff-panel" class="panel hidden">
+        <h2>🛡️ Panel Zarządu — Logi i Ponowne Zezwolenia dla Praktykantów</h2>
+
+        <div class="grant-row">
+          <input type="text" id="grant-user-id" placeholder="Discord User ID praktykanta" />
+          <input type="text" id="grant-user-name" placeholder="Nazwa na Discordzie LSC (opcjonalnie)" />
+          <button type="button" class="btn-primary" onclick="grantInternAccess()">🔓 Nadaj zezwolenie</button>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Data i godzina</th>
+                <th>Nazwa na Discordzie LSC</th>
+                <th>Discord ID</th>
+                <th>Rola</th>
+                <th>Akcja</th>
+                <th>Zezwolenie</th>
+              </tr>
+            </thead>
+            <tbody id="logs-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- EGZAMIN -->
+      <div id="exam-area" class="hidden">
+        <div class="grid">
+          <section class="panel">
+            <h2>📜 Regulamin <span class="badge">6 pytań</span></h2>
+            <div id="reg-container"></div>
+          </section>
+
+          <section class="panel">
+            <h2>🛠️ Wiedza ogólna mechanika <span class="badge">6 pytań</span></h2>
+            <div id="gen-container"></div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <h2>🧾 Faktura do policzenia <span class="badge">0% błędu</span></h2>
+          <div class="invoice-box" id="invoice-box">
+            <div class="invoice-title" id="inv-title"></div>
+            <div class="invoice-meta" id="inv-meta"></div>
+            <ul class="invoice-list" id="inv-list"></ul>
+            <input type="text" id="inv-input" placeholder="Wpisz dokładną kwotę końcową (w $)" />
+            <div class="feedback" id="inv-feedback"></div>
+          </div>
+        </section>
+
+        <div id="result-banner" class="panel hidden" style="text-align:center;">
+          <h2 id="result-title" style="justify-content:center;"></h2>
+          <p id="result-desc" style="color:var(--muted);"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      discordClientId: '1529307786670768330',
+      discordGuildId: '1100715662583803916',
+      redirectUri: window.location.origin + window.location.pathname,
+
+      roles: {
+        PRAKTYKANT: '1100855989256863764',
+        MAJSTER: '1100855738324242523',
+        INZYNIER: '1300900654323339295',
+        ZARZAD: '1143211475637387407'
+      },
+
+      supabaseUrl: 'https://mqjwnqdcsbnhcptxddyx.supabase.co',
+      supabaseKey: 'sb_publishable_YxqAyLmm8W3V6eowiczDPg_0UAWsY5-',
+
+      tables: {
+        logs: 'lsc_exam_logs',
+        access: 'lsc_exam_access'
+      },
+
+      questionCount: 6,
+      maxErrors: 3,
+      maxErrorPct: 37
+    };
+
+    const regulaminPool = [
+      {
+        q: "Od jakiej rangi można posiadać broń palną na służbie?",
+        accepted: ["od fachowca", "fachowiec", "od rangi fachowiec", "fachowiec z licencja"],
+        display: "Od rangi Fachowiec (jeżeli posiada licencję na broń)."
+      },
+      {
+        q: "Od jakiej rangi można posiadać tazer na służbie?",
+        accepted: ["od mechanika", "mechanik", "od rangi mechanik"],
+        display: "Od rangi Mechanik."
+      },
+      {
+        q: "Od jakiej rangi można posiadać custom plakietkę?",
+        accepted: ["od starszego mechanika", "starszy mechanik", "od rangi starszy mechanik"],
+        display: "Od rangi Starszy Mechanik."
+      },
+      {
+        q: "Od jakiej rangi można oprowadzać praktykantów?",
+        accepted: ["od mechanika", "mechanik", "od rangi mechanik"],
+        display: "Od rangi Mechanik (maksymalnie 30 min)."
+      },
+      {
+        q: "Jakie trzeba spełnić 2 warunki, aby wyjechać na Status 5?",
+        accepted: [
+          "zgoda zarzadu i minimum 8 mechanikow",
+          "zgoda zarzadu 8 mechanikow na sluzbie",
+          "pozwolenie zarzadu i 8 mechanikow na duty"
+        ],
+        display: "Zgoda Zarządu oraz minimum 8 mechaników na służbie."
+      },
+      {
+        q: "Co oznacza Status 5?",
+        accepted: ["patrol po miescie", "patrol"],
+        display: "Patrol po mieście."
+      },
+      {
+        q: "Czy można nosić maskę na duty?",
+        accepted: ["nie", "nie wyjatek zarzad", "nie tylko zarzad"],
+        display: "Nie (wyjątek stanowi Zarząd)."
+      },
+      {
+        q: "Czy kajdanki są legalne na służbie oraz od jakiej rangi?",
+        accepted: [
+          "tak kazdy kto ma licencje na bron",
+          "tak od praktykanta",
+          "tak licencja na bron",
+          "tak praktykant"
+        ],
+        display: "Tak — od rangi Praktykant / każdy, kto posiada licencję na broń."
+      },
+      {
+        q: "Ile można maksymalnie sprzedać zestawów naprawczych a ile zestawów reperacyjnych?",
+        accepted: [
+          "150 naprawczych i 250 reperacyjnych",
+          "150 zestawow naprawczych 250 reperacyjnych",
+          "150 i 250",
+          "150"
+        ],
+        display: "Zestawów naprawczych: 150, zestawów reperacyjnych: 250."
+      },
+      {
+        q: "Na jaką rangę można awansować za 6 plusów?",
+        accepted: ["starszy mechanik", "na starszego mechanika"],
+        display: "Starszy Mechanik."
+      },
+      {
+        q: "Czy można udostępniać swoją zniżkę pracowniczą znajomym/klientom?",
+        accepted: ["nie"],
+        display: "Nie."
+      },
+      {
+        q: "Od jakiej rangi można montować silniki V6 / V8 / V10?",
+        accepted: ["od mechanika", "mechanik", "od rangi mechanik"],
+        display: "Od rangi Mechanik."
+      },
+      {
+        q: "Kiedy posiadanie adrenaliny i apteczek na służbie jest legalne?",
+        accepted: ["gdy ma kpp", "jesli posiada kpp", "kpp", "tylko z kpp"],
+        display: "Tylko wtedy, gdy pracownik posiada KPP."
+      },
+      {
+        q: "Ile maksymalnie może trwać przerwa w służbie (Status 2)?",
+        accepted: ["15 minut", "15 min", "maks 15 min", "max 15 minut"],
+        display: "Maksymalnie 15 minut."
+      },
+      {
+        q: "Kto może wyrazić zgodę na zlecenia od NPC (Status 6)?",
+        accepted: ["inzynier i zarzad lsc", "zarzad lub inzynier", "inzynier lub zarzad"],
+        display: "Inżynier lub Zarząd LSC."
+      }
+    ];
+
+    const wiedzaPool = [
+      {
+        q: "Czy klient zawsze musi pokazać wizytówkę?",
+        accepted: ["tak wyjatkiem jest dtu", "tak oprocz dtu", "tak dtu", "tak"],
+        display: "Tak (wyjątkiem jest DTU)."
+      },
+      {
+        q: "Kiedy nie przysługuje Ci zniżka pracownicza?",
+        accepted: [
+          "gdy nie przepracowales 10 godzin i auto na kluczach",
+          "bez 10h i auto na kluczach",
+          "ponizej 10 godzin i klucze",
+          "nie ma 10h i na kluczach"
+        ],
+        display: "Gdy nie przepracowałeś 10 godzin (bez rangi ze zniżką) lub masz auto na kluczach."
+      },
+      {
+        q: "Jakiej części używamy do zmiany koloru auta?",
+        accepted: ["zestaw do malowania", "do malowania"],
+        display: "Zestaw do malowania."
+      },
+      {
+        q: "Jaką część z szafki wyciągniesz, aby zamontować FT?",
+        accepted: ["zestaw wydajnosciowy", "wydajnosciowy"],
+        display: "Zestaw wydajnościowy."
+      },
+      {
+        q: "Gdy montuje się podtlenek (NOS), jaką część wyciągniesz?",
+        accepted: ["podtlenek", "butla podtlenku", "podtlenek nitro"],
+        display: "Podtlenek."
+      },
+      {
+        q: "Kto posiada zniżki na zestawy reperacyjne / naprawcze?",
+        accepted: ["nikt", "nikt nawet mechanicy"],
+        display: "Nikt (nawet mechanicy nie posiadają zniżki)."
+      },
+      {
+        q: "Co to jest Code 8 i do czego służy?",
+        accepted: ["zbiorka i dysponowanie jednostek", "zbiorka mechanikow", "zbiorka jednostek"],
+        display: "Zbiórka oraz dysponowanie jednostek."
+      },
+      {
+        q: "Czy klient może zamontować tylko jedną część z FT (np. same hamulce)?",
+        accepted: ["nie"],
+        display: "Nie."
+      }
+    ];
+
+    const invoicePool = [
+      {
+        title: "Auto Limitowane — Zniżka UWU CAFE",
+        type: "Auto Limitowane",
+        discount: "Pracownik UWU CAFE",
+        items: ["FullTune", "8 części wizualnych", "Mycie pojazdu", "Naprawa na warsztacie"],
+        amount: 6030000,
+        display: "6 030 000 $"
+      },
+      {
+        title: "Car Dealer — Cena auta 16 500 000$ (Zarząd EMS)",
+        type: "Car Dealer (16 500 000$)",
+        discount: "Zarząd EMS",
+        items: ["FullTune", "11 części wizualnych", "Mycie pojazdu", "Naprawa na warsztacie"],
+        amount: 8415000,
+        display: "8 415 000 $"
+      },
+      {
+        title: "Car Dealer — Cena auta 2 350 000$",
+        type: "Car Dealer (2 350 000$)",
+        discount: "LSPD Oficer 1",
+        items: ["FullTune", "4 części wizualne"],
+        amount: 1343250,
+        display: "1 343 250 $"
+      },
+      {
+        title: "Pojazd: 130IEVOHC — Sandy Shores Custom",
+        type: "Car Dealer",
+        discount: "Kierownik (Sandy Shores Custom)",
+        items: ["FullTune", "Podtlenek (NOS) ×2", "Hamulce ceramiczne", "3 części wizualne", "Naprawa na warsztacie"],
+        amount: 7868500,
+        display: "7 868 500 $"
+      },
+      {
+        title: "Car Dealer — Cena auta 1 800 000$ (bez zniżki)",
+        type: "Car Dealer (1 800 000$)",
+        discount: "Brak zniżki",
+        items: ["FullTune", "5 części wizualnych", "Pancerz Poziom 2 (-20%)", "Mycie pojazdu", "Naprawa na warsztacie"],
+        amount: 3198000,
+        display: "3 198 000 $"
+      },
+      {
+        title: "Auto Limitowane — Pakiet Full + V8 (bez zniżki)",
+        type: "Auto Limitowane",
+        discount: "Brak zniżki",
+        items: ["FullTune", "Silnik V8 4.4L", "Hamulce ceramiczne", "Tuning driftu", "4 części wizualne", "Naprawa poza warsztatem"],
+        amount: 15257500,
+        display: "15 257 500 $"
+      },
+      {
+        title: "Car Dealer — Cena auta 3 200 000$ (bez zniżki)",
+        type: "Car Dealer (3 200 000$)",
+        discount: "Brak zniżki",
+        items: ["FullTune", "Podtlenek (nitro) od klienta ×1", "Pancerz Poziom 3 (-30%)", "6 części wizualnych", "10 zestawów naprawczych", "2 batoniki LSC"],
+        amount: 5948000,
+        display: "5 948 000 $"
+      }
+    ];
+
+    let sessionUser = null;
+    let currentReg = [];
+    let currentGen = [];
+    let currentInv = null;
+
+    function nowPL() {
+      return new Date().toLocaleString('pl-PL', {
+        timeZone: 'Europe/Warsaw',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+    }
+
+    function resolveRole(memberRoles = []) {
+      if (memberRoles.includes(CONFIG.roles.ZARZAD)) {
+        return { roleId: CONFIG.roles.ZARZAD, roleName: 'Zarząd', isStaff: true };
+      }
+      if (memberRoles.includes(CONFIG.roles.INZYNIER)) {
+        return { roleId: CONFIG.roles.INZYNIER, roleName: 'Inżynier', isStaff: true };
+      }
+      if (memberRoles.includes(CONFIG.roles.MAJSTER)) {
+        return { roleId: CONFIG.roles.MAJSTER, roleName: 'Majster', isStaff: true };
+      }
+      if (memberRoles.includes(CONFIG.roles.PRAKTYKANT)) {
+        return { roleId: CONFIG.roles.PRAKTYKANT, roleName: 'Praktykant', isStaff: false };
+      }
+      return null;
+    }
+
+    function startDiscordAuth() {
+      const scopes = encodeURIComponent('identify guilds.members.read');
+      const redir = encodeURIComponent(CONFIG.redirectUri);
+      window.location.href = `https://discord.com/api/oauth2/authorize?client_id=${CONFIG.discordClientId}&redirect_uri=${redir}&response_type=token&scope=${scopes}`;
+    }
+
+    function logoutDiscord() {
+      sessionStorage.removeItem('lsc_exam_oauth_token');
+      window.location.href = CONFIG.redirectUri;
+    }
+
+    async function sbFetch(path, options = {}) {
+      const headers = {
+        'apikey': CONFIG.supabaseKey,
+        'Authorization': `Bearer ${CONFIG.supabaseKey}`,
+        ...(options.headers || {})
+      };
+      return fetch(`${CONFIG.supabaseUrl}/rest/v1/${path}`, { ...options, headers });
+    }
+
+    async function writeLog(actionText) {
+      if (!sessionUser) return;
+      try {
+        await sbFetch(CONFIG.tables.logs, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify({
+            discord_id: sessionUser.id,
+            discord_name: sessionUser.displayName,
+            role_name: sessionUser.roleName,
+            role_id: sessionUser.roleId,
+            action: actionText
+          })
+        });
+      } catch {}
+    }
+
+    async function verifyDiscordSession() {
+      const hash = new URLSearchParams(window.location.hash.substring(1));
+      const hashToken = hash.get('access_token');
+      if (hashToken) {
+        sessionStorage.setItem('lsc_exam_oauth_token', hashToken);
+        window.history.replaceState(null, null, window.location.pathname);
+      }
+
+      const token = sessionStorage.getItem('lsc_exam_oauth_token');
+      if (!token) return;
+
+      document.getElementById('auth-status').textContent = 'Sprawdzanie ról na serwerze Discord LSC...';
+      document.getElementById('btn-login-main').classList.add('hidden');
+      document.getElementById('auth-error').classList.add('hidden');
+
+      try {
+        const uRes = await fetch('https://discord.com/api/users/@me', {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (!uRes.ok) throw new Error('Sesja Discord wygasła. Zaloguj się ponownie.');
+        const uData = await uRes.json();
+
+        const mRes = await fetch(`https://discord.com/api/users/@me/guilds/${CONFIG.discordGuildId}/member`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (mRes.status === 404) throw new Error('Konto nie znajduje się na serwerze Discord LSC.');
+        if (!mRes.ok) throw new Error('Nie udało się pobrać ról z serwera Discord LSC.');
+
+        const mData = await mRes.json();
+        const roleInfo = resolveRole(mData.roles || []);
+        if (!roleInfo) {
+          throw new Error('Brak wymaganej roli (Praktykant, Majster, Inżynier lub Zarząd).');
+        }
+
+        const displayName = mData.nick || uData.global_name || uData.username;
+        sessionUser = {
+          id: uData.id,
+          username: uData.username,
+          displayName,
+          roleId: roleInfo.roleId,
+          roleName: roleInfo.roleName,
+          isStaff: roleInfo.isStaff
+        };
+
+        await writeLog('Zalogował się na stronę egzaminu');
+
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('app-screen').classList.remove('hidden');
+        document.getElementById('user-display').textContent = `${displayName} (${uData.id})`;
+        document.getElementById('role-display').textContent = roleInfo.roleName;
+        document.getElementById('auth-controls').innerHTML = `
+          <span class="tag">${escapeHtml(displayName)}</span>
+          <span class="tag">${escapeHtml(roleInfo.roleName)}</span>
+          <button type="button" onclick="logoutDiscord()">Wyloguj</button>
+        `;
+
+        if (sessionUser.isStaff) {
+          document.getElementById('btn-staff').classList.remove('hidden');
+          await loadStaffPanel();
+        } else {
+          const accRes = await sbFetch(`${CONFIG.tables.access}?discord_id=eq.${encodeURIComponent(sessionUser.id)}`);
+          if (accRes.ok) {
+            const rows = await accRes.json();
+            const rec = rows[0];
+            if (rec && rec.used && !rec.allowed_again) {
+              document.getElementById('exam-notice').textContent =
+                'Jako Praktykant wykorzystałeś już swój jednorazowy test. Ponowne wejście wymaga zezwolenia od Majstra, Inżyniera lub Zarządu.';
+            }
+          }
+        }
+      } catch (err) {
+        sessionStorage.removeItem('lsc_exam_oauth_token');
+        document.getElementById('auth-status').textContent = '';
+        document.getElementById('btn-login-main').classList.remove('hidden');
+        const errBox = document.getElementById('auth-error');
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    async function startExam() {
+      if (!sessionUser) return;
+
+      if (!sessionUser.isStaff) {
+        const res = await sbFetch(`${CONFIG.tables.access}?discord_id=eq.${encodeURIComponent(sessionUser.id)}`);
+        const rows = res.ok ? await res.json() : [];
+        const rec = rows[0];
+
+        if (rec && rec.used && !rec.allowed_again) {
+          await writeLog('Zablokowano ponowne wyświetlenie pytań (brak zezwolenia)');
+          document.getElementById('exam-notice').textContent =
+            'Wykorzystałeś już swój jednorazowy test. Poproś Majstra, Inżyniera lub Zarząd o nadanie ponownego zezwolenia.';
+          return;
+        }
+
+        const payload = {
+          discord_id: sessionUser.id,
+          discord_name: sessionUser.displayName,
+          used: true,
+          used_at: nowPL(),
+          allowed_again: false,
+          granted_by: rec?.granted_by || null,
+          granted_at: rec?.granted_at || null
+        };
+
+        if (rec) {
+          await sbFetch(`${CONFIG.tables.access}?discord_id=eq.${encodeURIComponent(sessionUser.id)}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+            body: JSON.stringify(payload)
+          });
+        } else {
+          await sbFetch(CONFIG.tables.access, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+            body: JSON.stringify(payload)
+          });
+        }
+      }
+
+      await writeLog('Wyświetlił test (6 regulamin + 6 wiedza ogólna + 1 faktura)');
+
+      currentReg = shuffle(regulaminPool).slice(0, CONFIG.questionCount);
+      currentGen = shuffle(wiedzaPool).slice(0, CONFIG.questionCount);
+      currentInv = invoicePool[Math.floor(Math.random() * invoicePool.length)];
+
+      renderQuestions(currentReg, 'reg-container', 'reg');
+      renderQuestions(currentGen, 'gen-container', 'gen');
+
+      document.getElementById('inv-title').textContent = currentInv.title;
+      document.getElementById('inv-meta').innerHTML = `
+        <span>Typ: ${escapeHtml(currentInv.type)}</span>
+        <span>Zniżka: ${escapeHtml(currentInv.discount)}</span>
+      `;
+      document.getElementById('inv-list').innerHTML = currentInv.items.map(i => `<li>${escapeHtml(i)}</li>`).join('');
+      document.getElementById('inv-input').value = '';
+      document.getElementById('inv-feedback').className = 'feedback';
+      document.getElementById('result-banner').classList.add('hidden');
+      document.getElementById('exam-area').classList.remove('hidden');
+      document.getElementById('btn-submit').classList.remove('hidden');
+      document.getElementById('exam-notice').textContent = 'Wpisz odpowiedzi i kliknij „Sprawdź egzamin”.';
+
+      if (sessionUser.isStaff) await loadStaffPanel();
+    }
+
+    function renderQuestions(list, containerId, prefix) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      list.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'q-item';
+        div.id = `${prefix}-item-${idx}`;
+        div.innerHTML = `
+          <div class="q-text">${idx + 1}. ${escapeHtml(item.q)}</div>
+          <input type="text" id="${prefix}-input-${idx}" placeholder="Wpisz swoją odpowiedź..." autocomplete="off" />
+          <div class="feedback" id="${prefix}-fb-${idx}"></div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function gradeSection(list, prefix) {
+      let okCount = 0;
+      list.forEach((item, idx) => {
+        const val = document.getElementById(`${prefix}-input-${idx}`).value;
+        const resEval = evaluateAnswer(val, item.accepted);
+        const card = document.getElementById(`${prefix}-item-${idx}`);
+        const fb = document.getElementById(`${prefix}-fb-${idx}`);
+        card.classList.remove('passed', 'failed');
+        fb.classList.remove('ok', 'bad');
+        fb.classList.add('show');
+
+        if (resEval.ok) {
+          okCount++;
+          card.classList.add('passed');
+          fb.classList.add('ok');
+          fb.textContent = `✅ Zaliczono (błąd: ${resEval.errorPct}% / max ${CONFIG.maxErrorPct}%). Wzorcowa: ${item.display}`;
+        } else {
+          card.classList.add('failed');
+          fb.classList.add('bad');
+          fb.textContent = `❌ Niezaliczono (błąd: ${resEval.errorPct}% / max ${CONFIG.maxErrorPct}%). Poprawna: ${item.display}`;
+        }
+      });
+      return okCount;
+    }
+
+    async function gradeExam() {
+      const regOk = gradeSection(currentReg, 'reg');
+      const genOk = gradeSection(currentGen, 'gen');
+
+      const totalQuestions = CONFIG.questionCount * 2;
+      const questionErrors = totalQuestions - (regOk + genOk);
+
+      const digitsOnly = document.getElementById('inv-input').value.replace(/[^0-9]/g, '');
+      const parsedInv = digitsOnly ? parseInt(digitsOnly, 10) : NaN;
+      const invOk = parsedInv === currentInv.amount;
+
+      const invFb = document.getElementById('inv-feedback');
+      invFb.className = `feedback show ${invOk ? 'ok' : 'bad'}`;
+      invFb.textContent = invOk
+        ? `✅ Faktura poprawna (0% błędu): ${currentInv.display}`
+        : `❌ Błąd faktury (wymagane 0% błędu). Poprawna kwota: ${currentInv.display}`;
+
+      const totalPts = regOk + genOk + (invOk ? 1 : 0);
+      const passed = questionErrors <= CONFIG.maxErrors && invOk;
+
+      const banner = document.getElementById('result-banner');
+      banner.classList.remove('hidden');
+      document.getElementById('result-title').textContent = passed
+        ? `🎉 Egzamin ZDANY (${totalPts} / ${totalQuestions + 1} pkt)`
+        : `⚠️ Egzamin NIEZDANY (${totalPts} / ${totalQuestions + 1} pkt)`;
+      document.getElementById('result-desc').textContent =
+        `Regulamin: ${regOk}/${CONFIG.questionCount} • Wiedza ogólna: ${genOk}/${CONFIG.questionCount} • Błędy w pytaniach: ${questionErrors}/${CONFIG.maxErrors} • Faktura: ${invOk ? 'OK' : 'BŁĄD'}.`;
+
+      await writeLog(
+        `Sprawdził test: ${totalPts}/${totalQuestions + 1} pkt (błędy: ${questionErrors}/${CONFIG.maxErrors}, faktura: ${invOk ? 'OK' : 'BŁĄD'}) — ${passed ? 'ZDANY' : 'NIEZDANY'}`
+      );
+      if (sessionUser?.isStaff) await loadStaffPanel();
+    }
+
+    function toggleStaffPanel() {
+      document.getElementById('staff-panel').classList.toggle('hidden');
+    }
+
+    async function loadStaffPanel() {
+      const [logsRes, accRes] = await Promise.all([
+        sbFetch(`${CONFIG.tables.logs}?order=created_at.desc&limit=100`),
+        sbFetch(CONFIG.tables.access)
+      ]);
+
+      const logs = logsRes.ok ? await logsRes.json() : [];
+      const interns = accRes.ok ? await accRes.json() : [];
+
+      const accMap = {};
+      interns.forEach(i => { accMap[i.discord_id] = i; });
+
+      const tbody = document.getElementById('logs-tbody');
+      tbody.innerHTML = logs.map(row => {
+        const dt = row.created_at ? new Date(row.created_at).toLocaleString('pl-PL') : '-';
+        const isIntern = row.role_id === CONFIG.roles.PRAKTYKANT;
+        const rec = accMap[row.discord_id];
+        const canGrant = isIntern && (!rec || !rec.allowed_again);
+
+        return `
+          <tr>
+            <td>${escapeHtml(dt)}</td>
+            <td>${escapeHtml(row.discord_name || '-')}</td>
+            <td>${escapeHtml(row.discord_id || '-')}</td>
+            <td>${escapeHtml(row.role_name || '-')}</td>
+            <td>${escapeHtml(row.action || '-')}</td>
+            <td>
+              ${
+                canGrant
+                  ? `<button type="button" onclick="quickGrant('${escapeHtml(row.discord_id)}', '${escapeHtml(row.discord_name || '')}')">🔓 Nadaj dostęp</button>`
+                  : isIntern && rec?.allowed_again
+                    ? 'Zezwolono'
+                    : '-'
+              }
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function quickGrant(userId, userName) {
+      document.getElementById('grant-user-id').value = userId;
+      document.getElementById('grant-user-name').value = userName;
+      await grantInternAccess();
+    }
+
+    async function grantInternAccess() {
+      if (!sessionUser?.isStaff) return;
+      const targetId = document.getElementById('grant-user-id').value.trim();
+      const targetName = document.getElementById('grant-user-name').value.trim() || targetId;
+      if (!targetId) return alert('Podaj Discord User ID praktykanta.');
+
+      const payload = {
+        discord_id: targetId,
+        discord_name: targetName,
+        used: true,
+        allowed_again: true,
+        granted_by: `${sessionUser.displayName} (${sessionUser.roleName})`,
+        granted_at: nowPL()
+      };
+
+      const check = await sbFetch(`${CONFIG.tables.access}?discord_id=eq.${encodeURIComponent(targetId)}`);
+      const existing = check.ok ? await check.json() : [];
+
+      if (existing.length) {
+        await sbFetch(`${CONFIG.tables.access}?discord_id=eq.${encodeURIComponent(targetId)}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify(payload)
+        });
+      } else {
+        await sbFetch(CONFIG.tables.access, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify(payload)
+        });
+      }
+
+      await writeLog(`Nadał ponowne zezwolenie praktykantowi: ${targetName} (${targetId})`);
+      alert(`Nadano zezwolenie na ponowne wejście dla: ${targetName} (${targetId})`);
+      await loadStaffPanel();
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function normalize(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/ł/g, 'l')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function levenshtein(a, b) {
+      const m = a.length;
+      const n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function evaluateAnswer(userInput, acceptedList) {
+      const u = normalize(userInput);
+      if (!u) return { ok: false, errorPct: 100 };
+      let bestError = 100;
+      for (const acc of acceptedList) {
+        const target = normalize(acc);
+        if (!target) continue;
+        const dist = levenshtein(u, target);
+        const maxLen = Math.max(u.length, target.length);
+        const errPct = (dist / maxLen) * 100;
+        if (errPct < bestError) bestError = errPct;
+      }
+      return { ok: bestError <= CONFIG.maxErrorPct, errorPct: Math.round(bestError) };
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    verifyDiscordSession();
+  </script>
+</body>
+</html>
