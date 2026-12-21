@@ -1105,7 +1105,7 @@
     function getLogCategory(actionText = '') {
       const txt = String(actionText).toLowerCase();
       if (txt.includes('zalogowa')) return 'LOGIN';
-      if (txt.includes('zezwolen') || txt.includes('id') || txt.includes('dostep')) return 'ACCESS';
+      if (txt.includes('zezwolen') || txt.includes('id') || txt.includes('dostep') || txt.includes('odebra')) return 'ACCESS';
       return 'EXAM';
     }
 
@@ -1226,7 +1226,7 @@
       const fullName = [item.imie, item.nazwisko].filter(v => v && v !== '-').join(' ') || item.discordName;
       const badgeLabel = item.odznaka && item.odznaka !== '-' ? `[${item.odznaka}]` : '-';
       const verdictBadge = item.passed ? '🟢 ZDANY TEST' : '🔴 NIEZDANY TEST';
-      const clipLine = klip ? `\n↳ **Link Klip :** ${klip}` : `\n↳ **Link Klip :** -`;
+      const clipLine = klip ? `↳ **Link Klip :** ${klip}` : `↳ **Link Klip :** -`;
 
       const description = [
         `> **Numer testu:** \`${testNum}\` • **Wynik:** \`${item.scoreText}\``,
@@ -1235,7 +1235,7 @@
         `⬆️ **KTO ·** <@${item.discordId}> *(${fullName})*`,
         `↳ **Odznaka:** \`${badgeLabel}\``,
         `↳ **Uwagi :** ${uwagi || '-'}`,
-        clipLine.trim(),
+        clipLine,
         `📋 **DODATKOWE INFORMACJE**`,
         `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
         `👑 · **Zatwierdził:** ${approverName || 'Kadra LSC'}`,
@@ -1774,7 +1774,10 @@
                 <div class="person-name">${escapeHtml(rec.discord_name || rec.discord_id)}</div>
                 <div class="person-sub">ID: ${escapeHtml(rec.discord_id)}${rec.granted_at ? ` • Nadano: ${escapeHtml(rec.granted_at)}` : ''}</div>
               </div>
-              <span class="pill ok">Aktywny (1x)</span>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                <span class="pill ok">Aktywny (1x)</span>
+                <button type="button" class="btn-blood" onclick="revokeInternAccess('${escapeHtml(rec.discord_id)}', '${escapeHtml(rec.discord_name || rec.discord_id)}')">🚫 Odbierz dostęp</button>
+              </div>
             </div>
           `).join('')
         : `<div class="person-row"><span class="person-sub">Brak osób na tej stronie.</span></div>`;
@@ -1869,6 +1872,26 @@
       renderLogsFeed();
       if (!document.getElementById('subtab-access').classList.contains('hidden')) renderAccessSubtab();
       if (!document.getElementById('subtab-verdicts').classList.contains('hidden')) renderVerdictsSubtab();
+    }
+
+    async function revokeInternAccess(userId, userName) {
+      if (!sessionUser?.isStaff) return;
+      const confirmed = confirm(`Czy na pewno chcesz odebrać dostęp do testu dla: ${userName} (${userId})?`);
+      if (!confirmed) return;
+
+      const res = await sbFetch(`${CONFIG.tables.access}?discord_id=eq.${encodeURIComponent(userId)}`, {
+        method: 'DELETE',
+        headers: { 'Prefer': 'return=minimal' }
+      });
+
+      if (!res.ok) {
+        alert(`Nie udało się odebrać dostępu (${res.status}).`);
+        return;
+      }
+
+      await writeLog(`Odebrał dostęp do testu dla: ${userName} (${userId})`);
+      alert(`Odebrano dostęp dla: ${userName} (${userId})`);
+      await loadLogsTab();
     }
 
     async function quickGrant(userId, userName) {
