@@ -238,17 +238,6 @@
       .grid { grid-template-columns: 1fr; }
     }
 
-    .meta-form-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 860px) {
-      .meta-form-grid { grid-template-columns: 1fr; }
-    }
-
     .field-label {
       display: block;
       font-family: 'JetBrains Mono', monospace;
@@ -865,30 +854,6 @@
       </section>
 
       <div id="exam-area" class="hidden">
-        <section class="card">
-          <h2>📝 Dane zaczytane z Discorda <span class="pill ok">Auto</span></h2>
-          <div class="meta-form-grid">
-            <div>
-              <label class="field-label" for="meta-imie">Imię</label>
-              <input type="text" id="meta-imie" placeholder="Zaczytane z Discorda" />
-            </div>
-            <div>
-              <label class="field-label" for="meta-nazwisko">Nazwisko</label>
-              <input type="text" id="meta-nazwisko" placeholder="Zaczytane z Discorda" />
-            </div>
-            <div>
-              <label class="field-label" for="meta-odznaka">Numer odznaki</label>
-              <input type="text" id="meta-odznaka" placeholder="Z nicku lub wpisz" />
-            </div>
-          </div>
-
-          <div>
-            <label class="field-label" for="meta-uwagi">Uwagi</label>
-            <input type="text" id="meta-uwagi" placeholder="Opcjonalne uwagi..." />
-          </div>
-          <div id="webhook-status" class="meta-pill" style="display:inline-block;margin-top:10px;">Uprawnienie nadał: sprawdzanie...</div>
-        </section>
-
         <div class="grid">
           <section class="card">
             <h2>📜 Regulamin <span class="pill">6 pytań</span></h2>
@@ -1023,11 +988,22 @@
 
     function parseIdentityFromDiscord(displayName, username) {
       const raw = String(displayName || username || '').trim();
-      const badgeMatch = raw.match(/[\[\(|#]\s*(\d{1,5})\s*[\]\)]?$/);
-      const odznaka = badgeMatch ? badgeMatch[1] : '-';
-      const cleanName = raw.replace(/[\[\(|#]\s*\d{1,5}\s*[\]\)]?$/, '').trim();
-      const parts = cleanName.split(/\s+/).filter(Boolean);
+      let odznaka = '-';
+      let text = raw;
 
+      const startBadge = text.match(/^[\[\(]?\s*#?(\d{1,5})\s*[\]\)]?\s*[-:|]?\s*/);
+      if (startBadge) {
+        odznaka = startBadge[1];
+        text = text.slice(startBadge[0].length).trim();
+      } else {
+        const endBadge = text.match(/\s*[-:|]?\s*[\[\(#]\s*(\d{1,5})\s*[\]\)]?$/);
+        if (endBadge) {
+          odznaka = endBadge[1];
+          text = text.slice(0, endBadge.index).trim();
+        }
+      }
+
+      const parts = text.split(/\s+/).filter(Boolean);
       if (parts.length >= 2) {
         return {
           imie: parts[0],
@@ -1036,21 +1012,10 @@
         };
       }
       return {
-        imie: cleanName || username || '-',
+        imie: text || username || '-',
         nazwisko: '-',
         odznaka
       };
-    }
-
-    function autofillUserFields() {
-      if (!sessionUser) return;
-      const parsed = parseIdentityFromDiscord(sessionUser.displayName, sessionUser.username);
-      const imieEl = document.getElementById('meta-imie');
-      const nazwiskoEl = document.getElementById('meta-nazwisko');
-      const odznakaEl = document.getElementById('meta-odznaka');
-      if (imieEl && !imieEl.value.trim()) imieEl.value = parsed.imie;
-      if (nazwiskoEl && !nazwiskoEl.value.trim()) nazwiskoEl.value = parsed.nazwisko;
-      if (odznakaEl && !odznakaEl.value.trim() && parsed.odznaka !== '-') odznakaEl.value = parsed.odznaka;
     }
 
     function nowPL() {
@@ -1097,7 +1062,6 @@
     function beginTimedTest() {
       if (!currentReg.length || !currentGen.length || !currentInv) return;
 
-      autofillUserFields();
       testSubmitted = false;
       remainingSeconds = CONFIG.testDurationSeconds;
       updateTimerBadge();
@@ -1264,12 +1228,13 @@
         description: `**${statusBadge}** • **${item.scoreText}**`,
         color: item.passed ? 0x22c55e : 0xef4444,
         fields: [
-          { name: 'Zdający', value: `${fullName} (<@${item.discordId}>)`, inline: true },
+          { name: 'Imię i nazwisko', value: fullName, inline: true },
           { name: 'Odznaka', value: item.odznaka || '-', inline: true },
+          { name: 'Zdający', value: `<@${item.discordId}>`, inline: true },
           { name: 'Data', value: item.dateStr || '-', inline: true },
-          { name: 'Uwagi', value: uwagi || '-', inline: false },
           { name: 'Zatwierdził', value: approverName || 'Kadra LSC', inline: true },
-          { name: 'Nadał dostęp', value: item.granter || '-', inline: true }
+          { name: 'Nadał dostęp', value: item.granter || '-', inline: true },
+          { name: 'Uwagi', value: uwagi || '-', inline: false }
         ],
         timestamp: new Date().toISOString()
       };
@@ -1300,43 +1265,46 @@
         return;
       }
 
-      box.innerHTML = pendingApprovals.map(item => `
-        <div class="pending-card" id="pending-${escapeHtml(item.id)}">
-          <div class="pending-top">
-            <div>
-              <div class="person-name">
-                ${escapeHtml(item.imie)} ${escapeHtml(item.nazwisko)}
-                <span class="person-sub">• Odznaka: ${escapeHtml(item.odznaka)} • ${escapeHtml(item.discordName)}</span>
+      box.innerHTML = pendingApprovals.map(item => {
+        const fullName = [item.imie, item.nazwisko].filter(v => v && v !== '-').join(' ') || item.discordName;
+        return `
+          <div class="pending-card" id="pending-${escapeHtml(item.id)}">
+            <div class="pending-top">
+              <div>
+                <div class="person-name">
+                  ${escapeHtml(fullName)}
+                  <span class="person-sub">• Odznaka: ${escapeHtml(item.odznaka)} • ${escapeHtml(item.discordName)}</span>
+                </div>
+                <div class="person-sub" style="margin-top:4px;color:#dbe4f3;">
+                  <strong>${escapeHtml(item.verdictLabel)}</strong> (${escapeHtml(item.scoreText)}) • ${escapeHtml(item.dateStr)} • Nadał: ${escapeHtml(item.granter)}
+                </div>
               </div>
-              <div class="person-sub" style="margin-top:4px;color:#dbe4f3;">
-                <strong>${escapeHtml(item.verdictLabel)}</strong> (${escapeHtml(item.scoreText)}) • ${escapeHtml(item.dateStr)} • Nadał: ${escapeHtml(item.granter)}
-              </div>
+              <span class="pill ${item.passed ? 'ok' : 'blood'}">${escapeHtml(item.verdictLabel)}</span>
             </div>
-            <span class="pill ${item.passed ? 'ok' : 'blood'}">${escapeHtml(item.verdictLabel)}</span>
-          </div>
 
-          <div class="pending-controls">
-            <div>
-              <label class="field-label" for="p-test-${escapeHtml(item.id)}">Numer testu</label>
-              <select id="p-test-${escapeHtml(item.id)}">
-                <option value="1/3" ${item.testNum === '1/3' ? 'selected' : ''}>1/3</option>
-                <option value="2/3" ${item.testNum === '2/3' ? 'selected' : ''}>2/3</option>
-                <option value="3/3" ${item.testNum === '3/3' ? 'selected' : ''}>3/3</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-label" for="p-uwagi-${escapeHtml(item.id)}">Uwagi</label>
-              <input type="text" id="p-uwagi-${escapeHtml(item.id)}" value="${escapeHtml(item.uwagi)}" />
-            </div>
-            <div style="align-self:end;">
-              <button type="button" class="btn-check" onclick="approveAndSend('${escapeHtml(item.id)}')">✅ Zatwierdź i wyślij</button>
-            </div>
-            <div style="align-self:end;">
-              <button type="button" class="btn-blood" onclick="rejectPending('${escapeHtml(item.id)}')">❌ Odrzuć</button>
+            <div class="pending-controls">
+              <div>
+                <label class="field-label" for="p-test-${escapeHtml(item.id)}">Numer testu</label>
+                <select id="p-test-${escapeHtml(item.id)}">
+                  <option value="1/3" ${item.testNum === '1/3' ? 'selected' : ''}>1/3</option>
+                  <option value="2/3" ${item.testNum === '2/3' ? 'selected' : ''}>2/3</option>
+                  <option value="3/3" ${item.testNum === '3/3' ? 'selected' : ''}>3/3</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="p-uwagi-${escapeHtml(item.id)}">Uwagi</label>
+                <input type="text" id="p-uwagi-${escapeHtml(item.id)}" value="${escapeHtml(item.uwagi)}" />
+              </div>
+              <div style="align-self:end;">
+                <button type="button" class="btn-check" onclick="approveAndSend('${escapeHtml(item.id)}')">✅ Zatwierdź i wyślij</button>
+              </div>
+              <div style="align-self:end;">
+                <button type="button" class="btn-blood" onclick="rejectPending('${escapeHtml(item.id)}')">❌ Odrzuć</button>
+              </div>
             </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     async function approveAndSend(id) {
@@ -1416,8 +1384,6 @@
           isStaff: roleInfo.isStaff
         };
 
-        autofillUserFields();
-
         const accRes = await sbFetch(`${CONFIG.tables.access}?discord_id=eq.${encodeURIComponent(sessionUser.id)}`);
         const accRows = accRes.ok ? await accRes.json() : [];
         const rec = accRows[0];
@@ -1429,7 +1395,6 @@
         } else {
           grantedByInfo = 'Brak przypisanego nadającego';
         }
-        document.getElementById('webhook-status').textContent = `Uprawnienie nadał: ${grantedByInfo}`;
 
         await writeLog('Zalogował się na stronę egzaminu');
 
@@ -1465,7 +1430,6 @@
 
     async function startExam() {
       if (!sessionUser) return;
-      autofillUserFields();
 
       if (!sessionUser.isStaff) {
         const res = await sbFetch(`${CONFIG.tables.access}?discord_id=eq.${encodeURIComponent(sessionUser.id)}`);
@@ -1486,7 +1450,6 @@
 
         if (rec.granted_by) {
           grantedByInfo = `${rec.granted_by}${rec.granted_at ? ` (${rec.granted_at})` : ''}`;
-          document.getElementById('webhook-status').textContent = `Uprawnienie nadał: ${grantedByInfo}`;
         }
 
         await sbFetch(`${CONFIG.tables.access}?discord_id=eq.${encodeURIComponent(sessionUser.id)}`, {
@@ -1585,8 +1548,6 @@
       setExamInputsDisabled(true);
       document.getElementById('btn-submit').disabled = true;
 
-      autofillUserFields();
-
       const regOk = gradeSection(currentReg, 'reg');
       const genOk = gradeSection(currentGen, 'gen');
 
@@ -1614,22 +1575,17 @@
       const scoreText = `${totalPts} / ${totalQuestions + 1} pkt`;
       const timeNote = byTimeout ? ' [KONIEC CZASU 5 MIN]' : ` [pozostało ${formatClock(remainingSeconds)}]`;
 
-      const parsed = parseIdentityFromDiscord(sessionUser.displayName, sessionUser.username);
-      const imie = document.getElementById('meta-imie').value.trim() || parsed.imie;
-      const nazwisko = document.getElementById('meta-nazwisko').value.trim() || parsed.nazwisko;
-      const odznaka = document.getElementById('meta-odznaka').value.trim() || parsed.odznaka;
-      const customUwagi = document.getElementById('meta-uwagi').value.trim();
-      const autoSummary = `${questionErrors}/${CONFIG.maxErrors} błędy • Faktura: ${invOk ? 'OK' : 'BŁĄD'}${byTimeout ? ' • Czas minął' : ''}`;
-      const uwagi = customUwagi ? `${customUwagi} • ${autoSummary}` : autoSummary;
+      const identity = parseIdentityFromDiscord(sessionUser.displayName, sessionUser.username);
+      const uwagi = `${questionErrors}/${CONFIG.maxErrors} błędy • Faktura: ${invOk ? 'OK' : 'BŁĄD'}${byTimeout ? ' • Czas minął' : ''}`;
       const dateStr = todayDatePL();
 
       const pendingItem = {
         id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
         discordId: sessionUser.id,
         discordName: sessionUser.displayName,
-        imie,
-        nazwisko,
-        odznaka,
+        imie: identity.imie,
+        nazwisko: identity.nazwisko,
+        odznaka: identity.odznaka,
         verdictLabel,
         passed,
         scoreText,
