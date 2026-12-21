@@ -1221,19 +1221,16 @@
 
     async function sendResultWebhook(item, testNum, uwagi, approverName) {
       const fullName = [item.imie, item.nazwisko].filter(v => v && v !== '-').join(' ') || item.discordName;
-      const statusBadge = item.passed ? '✅ ZDANY' : '❌ NIEZDANY';
+      const badgeText = item.odznaka && item.odznaka !== '-' ? ` [${item.odznaka}]` : '';
+      const statusText = item.passed ? '✅ ZDANY' : '❌ NIEZDANY';
 
       const embed = {
-        title: `LSC • Wynik testu ${testNum}`,
-        description: `**${statusBadge}** • **${item.scoreText}**`,
+        title: `Numer testu ${testNum}`,
+        description: `${statusText} • **${item.scoreText}**`,
         color: item.passed ? 0x22c55e : 0xef4444,
         fields: [
-          { name: 'Imię i nazwisko', value: fullName, inline: true },
-          { name: 'Odznaka', value: item.odznaka || '-', inline: true },
-          { name: 'Zdający', value: `<@${item.discordId}>`, inline: true },
-          { name: 'Data', value: item.dateStr || '-', inline: true },
-          { name: 'Zatwierdził', value: approverName || 'Kadra LSC', inline: true },
-          { name: 'Nadał dostęp', value: item.granter || '-', inline: true },
+          { name: 'Zdający', value: `${fullName}${badgeText} (<@${item.discordId}>)`, inline: true },
+          { name: 'Wypisujący', value: approverName || 'Kadra LSC', inline: true },
           { name: 'Uwagi', value: uwagi || '-', inline: false }
         ],
         timestamp: new Date().toISOString()
