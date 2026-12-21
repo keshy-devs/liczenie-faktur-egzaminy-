@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Egzamin LSC — Wersja dla Zdającego | OsloRP</title>
+  <title>Egzamin LSC — OsloRP</title>
   <style>
     :root {
       --bg: #0b0714;
@@ -212,7 +212,7 @@
       margin-bottom: 8px;
     }
 
-    input[type="text"], textarea {
+    input[type="text"] {
       width: 100%;
       background: rgba(9, 6, 18, 0.8);
       border: 1px solid rgba(168, 85, 247, 0.35);
@@ -224,7 +224,7 @@
       transition: border-color 0.2s;
     }
 
-    input[type="text"]:focus, textarea:focus {
+    input[type="text"]:focus {
       border-color: var(--pink);
     }
 
@@ -333,7 +333,7 @@
     <header>
       <div class="brand">
         <h1>🔧 Los Santos Customs — Test na Młodszego Mechanika</h1>
-        <p>Wpisz odpowiedzi poniżej i kliknij „Sprawdź egzamin”</p>
+        <p>6 pytań z regulaminu + 6 z wiedzy ogólnej • Max 3 błędy • Tolerancja 37% / Faktura 0%</p>
       </div>
       <div class="controls">
         <button class="btn-primary" onclick="generateExam()">🎲 Nowy zestaw</button>
@@ -343,12 +343,12 @@
 
     <div class="rules-bar">
       <div class="stat">
-        <span>Tolerancja pytań tekstowych</span>
-        <strong>Do 37% błędu (≥ 63% trafności)</strong>
+        <span>Limit błędów w pytaniach</span>
+        <strong>Max 3 błędy (z 12 pytań)</strong>
       </div>
       <div class="stat">
-        <span>Tolerancja faktury</span>
-        <strong style="color: #fb7185;">0% błędu (dokładna kwota)</strong>
+        <span>Tolerancja odpowiedzi / faktury</span>
+        <strong>Do 37% błędu • <span style="color:#fb7185;">Faktura: 0%</span></strong>
       </div>
       <div class="stat">
         <span>Twój wynik</span>
@@ -358,12 +358,12 @@
 
     <div class="grid">
       <section class="panel">
-        <h2>📜 Regulamin <span class="badge">5 pytań</span></h2>
+        <h2>📜 Regulamin <span class="badge">6 pytań</span></h2>
         <div id="regContainer"></div>
       </section>
 
       <section class="panel">
-        <h2>🛠️ Wiedza ogólna mechanika <span class="badge">5 pytań</span></h2>
+        <h2>🛠️ Wiedza ogólna mechanika <span class="badge">6 pytań</span></h2>
         <div id="genContainer"></div>
       </section>
     </div>
@@ -389,11 +389,25 @@
     </div>
 
     <p class="footer-note">
-      System sprawdza odpowiedzi bez uwzględniania wielkości liter i polskich znaków (dopuszczalne do 37% błędu). Kwota faktury musi być podana dokładnie co do 1$.
+      Wersja standalone w jednym pliku index.html — bez tokenów i sekretów.
     </p>
   </div>
 
   <script>
+    // --- ZMIENNE KONFIGURACYJNE (bez tokenów i sekretów) ---
+    const CONFIG = {
+      guildId: "",
+      roles: {
+        praktykant: "",
+        majster: "",
+        inzynier: "",
+        zarzad: ""
+      },
+      questionCount: 6,
+      maxErrors: 3,
+      maxErrorPct: 37
+    };
+
     const regulaminPool = [
       {
         q: "Od jakiej rangi można posiadać broń palną na służbie?",
@@ -445,9 +459,14 @@
         display: "Tak — od rangi Praktykant / każdy, kto posiada licencję na broń."
       },
       {
-        q: "Ile można maksymalnie sprzedać zestawów naprawczych?",
-        accepted: ["150", "150 sztuk", "150 szt", "150 naprawczych"],
-        display: "150 sztuk."
+        q: "Ile można maksymalnie sprzedać zestawów naprawczych a ile zestawów reperacyjnych?",
+        accepted: [
+          "150 naprawczych i 250 reperacyjnych",
+          "150 zestawow naprawczych 250 reperacyjnych",
+          "150 i 250",
+          "150"
+        ],
+        display: "Zestawów naprawczych: 150, zestawów reperacyjnych: 250."
       },
       {
         q: "Na jaką rangę można awansować za 6 plusów?",
@@ -455,7 +474,7 @@
         display: "Starszy Mechanik."
       },
       {
-        q: "Czy można udostępniać swoją zniżkę znajomym?",
+        q: "Czy można udostępniać swoją zniżkę pracowniczą znajomym/klientom?",
         accepted: ["nie"],
         display: "Nie."
       },
@@ -647,7 +666,7 @@
       }
 
       return {
-        ok: bestError <= 37,
+        ok: bestError <= CONFIG.maxErrorPct,
         errorPct: Math.round(bestError)
       };
     }
@@ -669,8 +688,8 @@
     }
 
     function generateExam() {
-      currentReg = shuffle(regulaminPool).slice(0, 5);
-      currentGen = shuffle(wiedzaPool).slice(0, 5);
+      currentReg = shuffle(regulaminPool).slice(0, CONFIG.questionCount);
+      currentGen = shuffle(wiedzaPool).slice(0, CONFIG.questionCount);
       currentInv = invoicePool[Math.floor(Math.random() * invoicePool.length)];
 
       renderQuestions(currentReg, "regContainer", "reg");
@@ -695,7 +714,7 @@
     }
 
     function gradeSection(list, prefix) {
-      let score = 0;
+      let okCount = 0;
       list.forEach((item, idx) => {
         const val = document.getElementById(`${prefix}-input-${idx}`).value;
         const result = evaluateAnswer(val, item.accepted);
@@ -707,22 +726,25 @@
         fb.classList.add("show");
 
         if (result.ok) {
-          score++;
+          okCount++;
           card.classList.add("passed");
           fb.classList.add("ok");
-          fb.textContent = `✅ Zaliczono (błąd: ${result.errorPct}% / maks. 37%). Wzorcowa: ${item.display}`;
+          fb.textContent = `✅ Zaliczono (błąd: ${result.errorPct}% / maks. ${CONFIG.maxErrorPct}%). Wzorcowa: ${item.display}`;
         } else {
           card.classList.add("failed");
           fb.classList.add("bad");
-          fb.textContent = `❌ Niezaliczono (błąd: ${result.errorPct}% / maks. 37%). Poprawna: ${item.display}`;
+          fb.textContent = `❌ Niezaliczono (błąd: ${result.errorPct}% / maks. ${CONFIG.maxErrorPct}%). Poprawna: ${item.display}`;
         }
       });
-      return score;
+      return okCount;
     }
 
     function gradeExam() {
-      const regScore = gradeSection(currentReg, "reg");
-      const genScore = gradeSection(currentGen, "gen");
+      const regOk = gradeSection(currentReg, "reg");
+      const genOk = gradeSection(currentGen, "gen");
+
+      const totalQuestions = CONFIG.questionCount * 2;
+      const questionErrors = totalQuestions - (regOk + genOk);
 
       const rawInv = document.getElementById("invInput").value;
       const digitsOnly = rawInv.replace(/[^0-9]/g, "");
@@ -745,22 +767,24 @@
         invFb.textContent = `❌ Błąd! Dla faktury wymagane jest 0% błędu. Poprawna kwota: ${currentInv.display}`;
       }
 
-      const total = regScore + genScore + (invOk ? 1 : 0);
-      document.getElementById("scoreDisplay").textContent = `${total} / 11 pkt`;
+      const totalPts = regOk + genOk + (invOk ? 1 : 0);
+      document.getElementById("scoreDisplay").textContent = `${totalPts} / ${totalQuestions + 1} pkt (błędy: ${questionErrors}/${CONFIG.maxErrors})`;
 
       const banner = document.getElementById("summaryBanner");
       const title = document.getElementById("summaryTitle");
       const text = document.getElementById("summaryText");
       banner.classList.add("show");
 
-      if (invOk && total >= 9) {
-        title.textContent = `🎉 Egzamin ZDANY (${total} / 11)!`;
+      const passed = questionErrors <= CONFIG.maxErrors && invOk;
+
+      if (passed) {
+        title.textContent = `🎉 Egzamin ZDANY (${totalPts} / ${totalQuestions + 1} pkt)!`;
         title.style.color = "#34d399";
-        text.textContent = `Regulamin: ${regScore}/5 • Wiedza ogólna: ${genScore}/5 • Faktura: ZALICZONA (0% błędu).`;
+        text.textContent = `Regulamin: ${regOk}/${CONFIG.questionCount} • Wiedza ogólna: ${genOk}/${CONFIG.questionCount} • Błędy w pytaniach: ${questionErrors} (max ${CONFIG.maxErrors}) • Faktura: ZALICZONA (0% błędu).`;
       } else {
-        title.textContent = `⚠️ Do poprawy (${total} / 11)`;
+        title.textContent = `⚠️ Egzamin NIEZDANY (${totalPts} / ${totalQuestions + 1} pkt)`;
         title.style.color = "#fb7185";
-        text.textContent = `Regulamin: ${regScore}/5 • Wiedza ogólna: ${genScore}/5 • Faktura: ${invOk ? "ZALICZONA" : "BŁĘDNA"}.`;
+        text.textContent = `Regulamin: ${regOk}/${CONFIG.questionCount} • Wiedza ogólna: ${genOk}/${CONFIG.questionCount} • Błędy w pytaniach: ${questionErrors} (max ${CONFIG.maxErrors}) • Faktura: ${invOk ? "ZALICZONA" : "BŁĘDNA"}.`;
       }
     }
 
