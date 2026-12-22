@@ -268,7 +268,8 @@
     }
 
     input[type="text"],
-    select {
+    select,
+    textarea {
       width: 100%;
       background: #060910;
       border: 1px solid var(--line);
@@ -280,11 +281,18 @@
       outline: none;
     }
 
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
     input[type="text"]:focus,
-    select:focus { border-color: var(--sky); }
+    select:focus,
+    textarea:focus { border-color: var(--sky); }
 
     input[type="text"]:disabled,
-    select:disabled { opacity: 0.6; cursor: not-allowed; }
+    select:disabled,
+    textarea:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .feedback {
       margin-top: 8px;
@@ -664,6 +672,81 @@
       .pending-controls { grid-template-columns: 1fr; }
     }
 
+    .custom-hook-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 920px) {
+      .custom-hook-grid { grid-template-columns: 1fr; }
+    }
+
+    .custom-form-box {
+      background: #060911;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .embed-preview-card {
+      background: #060911;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .embed-preview-author {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--sky);
+    }
+
+    .embed-preview-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .embed-preview-desc {
+      font-size: 0.88rem;
+      color: #dbe4f3;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .embed-preview-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--panel-2);
+      border: 1px solid var(--sky);
+      color: #bfdbfe;
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      width: fit-content;
+      text-decoration: none;
+    }
+
+    .embed-preview-footer {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line-soft);
+      padding-top: 8px;
+    }
+
     .pager {
       display: flex;
       flex-wrap: wrap;
@@ -745,6 +828,7 @@
           </button>
           <button type="button" class="subtab-btn" id="tab-btn-access" onclick="switchLogsSubtab('access')">🔓 Dostęp (obecny / wcześniejszy)</button>
           <button type="button" class="subtab-btn" id="tab-btn-verdicts" onclick="switchLogsSubtab('verdicts')">📊 Zdane / Niezdane</button>
+          <button type="button" class="subtab-btn" id="tab-btn-customhook" onclick="switchLogsSubtab('customhook')">🔗 Wyślij ogłoszenie / link</button>
         </div>
 
         <div id="subtab-pending">
@@ -863,6 +947,67 @@
             <div style="display:flex;gap:8px;">
               <button type="button" id="verdicts-prev" onclick="changeVerdictsPage(-1)">← Poprzednia</button>
               <button type="button" id="verdicts-next" onclick="changeVerdictsPage(1)">Następna →</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="subtab-customhook" class="hidden">
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">
+            Wklej <strong style="color:#fff;">Webhook URL</strong> wybranego kanału, wpisz treść oraz link i wyślij gotowy embed z przyciskiem przejścia do strony.
+          </p>
+
+          <div class="custom-hook-grid">
+            <div class="custom-form-box">
+              <div>
+                <label class="field-label" for="hook-url">Webhook URL docelowego kanału</label>
+                <input type="text" id="hook-url" placeholder="https://discord.com/api/webhooks/..." oninput="updateCustomHookPreview()" />
+              </div>
+
+              <div>
+                <label class="field-label" for="hook-title">Tytuł embeda</label>
+                <input type="text" id="hook-title" value="OGŁOSZENIE • LOS SANTOS CUSTOMS" oninput="updateCustomHookPreview()" />
+              </div>
+
+              <div>
+                <label class="field-label" for="hook-desc">Treść ogłoszenia / opis</label>
+                <textarea id="hook-desc" placeholder="Wpisz treść wiadomości dla kanału..." oninput="updateCustomHookPreview()">Zapraszamy na stronę frakcyjną LSC. Kliknij przycisk poniżej, aby przejść do panelu.</textarea>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div>
+                  <label class="field-label" for="hook-btn-label">Nazwa przycisku</label>
+                  <input type="text" id="hook-btn-label" value="Przejdź do strony" oninput="updateCustomHookPreview()" />
+                </div>
+                <div>
+                  <label class="field-label" for="hook-color">Kolor paska embeda</label>
+                  <select id="hook-color" onchange="updateCustomHookPreview()">
+                    <option value="3899062" selected>Niebieski LSC</option>
+                    <option value="15670826">Czerwony Zarząd</option>
+                    <option value="2278750">Zielony</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label" for="hook-btn-url">Link przycisku (URL)</label>
+                <input type="text" id="hook-btn-url" placeholder="https://..." oninput="updateCustomHookPreview()" />
+              </div>
+
+              <button type="button" class="btn-discord" style="width:100%;padding:11px;" onclick="sendCustomWebhookEmbed()">
+                🚀 Wyślij embed na webhook
+              </button>
+              <div id="hook-send-status" style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--sky);"></div>
+            </div>
+
+            <div>
+              <div class="field-label">Podgląd embeda i przycisku</div>
+              <div class="embed-preview-card" id="hook-preview-card">
+                <div class="embed-preview-author">LSC 🔧 | OsloRP × OGŁOSZENIA</div>
+                <div class="embed-preview-title" id="prev-hook-title">OGŁOSZENIE • LOS SANTOS CUSTOMS</div>
+                <div class="embed-preview-desc" id="prev-hook-desc">Zapraszamy na stronę frakcyjną LSC. Kliknij przycisk poniżej, aby przejść do panelu.</div>
+                <a class="embed-preview-btn" id="prev-hook-btn" href="#customhook" target="_blank" rel="noopener noreferrer">🔗 Przejdź do strony</a>
+                <div class="embed-preview-footer">© 2026 🔧 LSC 🔧 | OsloRP</div>
+              </div>
             </div>
           </div>
         </div>
@@ -1307,6 +1452,88 @@
       }
     }
 
+    function updateCustomHookPreview() {
+      const title = document.getElementById('hook-title')?.value.trim() || 'OGŁOSZENIE • LOS SANTOS CUSTOMS';
+      const desc = document.getElementById('hook-desc')?.value.trim() || '-';
+      const btnLabel = document.getElementById('hook-btn-label')?.value.trim() || 'Przejdź do strony';
+      const btnUrl = document.getElementById('hook-btn-url')?.value.trim() || '';
+      const colorInt = parseInt(document.getElementById('hook-color')?.value || '3899062', 10);
+
+      const hexColor = '#' + colorInt.toString(16).padStart(6, '0');
+      const card = document.getElementById('hook-preview-card');
+      if (card) card.style.borderLeftColor = hexColor;
+
+      const tEl = document.getElementById('prev-hook-title');
+      const dEl = document.getElementById('prev-hook-desc');
+      const bEl = document.getElementById('prev-hook-btn');
+
+      if (tEl) tEl.textContent = title;
+      if (dEl) dEl.textContent = desc;
+      if (bEl) {
+        bEl.textContent = `🔗 ${btnLabel}`;
+        bEl.href = /^https?:\/\//i.test(btnUrl) ? btnUrl : '#customhook';
+      }
+    }
+
+    async function sendCustomWebhookEmbed() {
+      if (!sessionUser?.isStaff) return;
+      const hookUrl = document.getElementById('hook-url')?.value.trim() || '';
+      const title = document.getElementById('hook-title')?.value.trim() || 'OGŁOSZENIE • LOS SANTOS CUSTOMS';
+      const desc = document.getElementById('hook-desc')?.value.trim() || '-';
+      const btnLabel = document.getElementById('hook-btn-label')?.value.trim() || 'Przejdź do strony';
+      const btnUrl = document.getElementById('hook-btn-url')?.value.trim() || '';
+      const color = parseInt(document.getElementById('hook-color')?.value || '3899062', 10);
+      const statusEl = document.getElementById('hook-send-status');
+
+      if (!/^https:\/\/(discord\.com|discordapp\.com)\/api\/webhooks\/\d+\/[\w-]+/i.test(hookUrl)) {
+        alert('Wklej poprawny Webhook URL Discord.');
+        return;
+      }
+
+      if (!/^https?:\/\//i.test(btnUrl)) {
+        alert('Podaj poprawny link URL zaczynający się od http:// lub https://');
+        return;
+      }
+
+      const payload = {
+        embeds: [{
+          author: { name: 'LSC 🔧 | OsloRP × OGŁOSZENIA' },
+          title,
+          description: desc,
+          color: Number.isNaN(color) ? 3899062 : color,
+          footer: { text: '© 2026 🔧 LSC 🔧 | OsloRP' },
+          timestamp: new Date().toISOString()
+        }],
+        components: [{
+          type: 1,
+          components: [{
+            type: 2,
+            style: 5,
+            label: btnLabel.slice(0, 80),
+            url: btnUrl
+          }]
+        }]
+      };
+
+      try {
+        if (statusEl) statusEl.textContent = 'Wysyłanie na webhook...';
+        const res = await fetch(hookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          throw new Error(`Discord zwrócił błąd (${res.status})`);
+        }
+        if (statusEl) statusEl.textContent = '✅ Wysłano embed z przyciskiem na wybrany kanał!';
+        await writeLog(`Wysłał ogłoszenie z przyciskiem (${btnLabel}) na wybrany webhook: ${title}`);
+        await loadLogsTab();
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `❌ ${err.message}`;
+        alert(`Nie udało się wysłać: ${err.message}`);
+      }
+    }
+
     function updatePendingBadge() {
       const el = document.getElementById('cnt-pending-badge');
       if (el) el.textContent = String(pendingApprovals.length);
@@ -1472,6 +1699,7 @@
 
         if (sessionUser.isStaff) {
           document.getElementById('btn-logs').classList.remove('hidden');
+          updateCustomHookPreview();
           await loadLogsTab();
         } else if (!rec) {
           document.getElementById('exam-notice').textContent = 'Twój Discord ID nie został jeszcze dodany do listy uprawnionych praktykantów.';
@@ -1689,6 +1917,7 @@
     function toggleLogsTab() {
       document.getElementById('logs-tab').classList.toggle('hidden');
       renderPendingApprovals();
+      updateCustomHookPreview();
     }
 
     function switchLogsSubtab(name) {
@@ -1697,17 +1926,20 @@
       document.getElementById('subtab-approvals').classList.toggle('hidden', name !== 'approvals');
       document.getElementById('subtab-access').classList.toggle('hidden', name !== 'access');
       document.getElementById('subtab-verdicts').classList.toggle('hidden', name !== 'verdicts');
+      document.getElementById('subtab-customhook').classList.toggle('hidden', name !== 'customhook');
 
       document.getElementById('tab-btn-pending').classList.toggle('active', name === 'pending');
       document.getElementById('tab-btn-feed').classList.toggle('active', name === 'feed');
       document.getElementById('tab-btn-approvals').classList.toggle('active', name === 'approvals');
       document.getElementById('tab-btn-access').classList.toggle('active', name === 'access');
       document.getElementById('tab-btn-verdicts').classList.toggle('active', name === 'verdicts');
+      document.getElementById('tab-btn-customhook').classList.toggle('active', name === 'customhook');
 
       if (name === 'pending') renderPendingApprovals();
       if (name === 'approvals') renderApprovalsSubtab();
       if (name === 'access') renderAccessSubtab();
       if (name === 'verdicts') renderVerdictsSubtab();
+      if (name === 'customhook') updateCustomHookPreview();
     }
 
     function selectLogCategory(cat) {
