@@ -1480,7 +1480,7 @@
       const hookUrl = document.getElementById('hook-url')?.value.trim() || '';
       const title = document.getElementById('hook-title')?.value.trim() || 'OGŁOSZENIE • LOS SANTOS CUSTOMS';
       const desc = document.getElementById('hook-desc')?.value.trim() || '-';
-      const btnLabel = document.getElementById('hook-btn-label')?.value.trim() || 'Przejdź do strony';
+      const btnLabel = (document.getElementById('hook-btn-label')?.value.trim() || '').slice(0, 80);
       const btnUrl = document.getElementById('hook-btn-url')?.value.trim() || '';
       const color = parseInt(document.getElementById('hook-color')?.value || '3899062', 10);
       const statusEl = document.getElementById('hook-send-status');
@@ -1490,26 +1490,33 @@
         return;
       }
 
-      if (!/^https?:\/\//i.test(btnUrl)) {
-        alert('Podaj poprawny link URL zaczynający się od http:// lub https://');
+      if (!btnLabel) {
+        alert('Wpisz nazwę przycisku.');
         return;
       }
 
-      const payload = {
-        embeds: [{
-          author: { name: 'LSC 🔧 | OsloRP × OGŁOSZENIA' },
-          title,
-          description: desc,
-          color: Number.isNaN(color) ? 3899062 : color,
-          footer: { text: '© 2026 🔧 LSC 🔧 | OsloRP' },
-          timestamp: new Date().toISOString()
-        }],
+      if (!/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(btnUrl)) {
+        alert('Podaj poprawny link URL zaczynający się od http:// lub https:// (np. https://twoja-strona.pl).');
+        return;
+      }
+
+      const embedObj = {
+        author: { name: 'LSC 🔧 | OsloRP × OGŁOSZENIA' },
+        title,
+        description: desc,
+        color: Number.isNaN(color) ? 3899062 : color,
+        footer: { text: '© 2026 🔧 LSC 🔧 | OsloRP' },
+        timestamp: new Date().toISOString()
+      };
+
+      const payloadWithButton = {
+        embeds: [embedObj],
         components: [{
           type: 1,
           components: [{
             type: 2,
             style: 5,
-            label: btnLabel.slice(0, 80),
+            label: btnLabel,
             url: btnUrl
           }]
         }]
@@ -1520,11 +1527,40 @@
         const res = await fetch(hookUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payloadWithButton)
         });
+
         if (!res.ok) {
-          throw new Error(`Discord zwrócił błąd (${res.status})`);
+          let errDetail = '';
+          try {
+            const errJson = await res.json();
+            errDetail = errJson?.message ? ` — ${errJson.message}` : '';
+          } catch {}
+
+          // Fallback: jeśli webhook odrzucił components, wyślij sam embed z linkiem w opisie
+          const fallbackRes = await fetch(hookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              embeds: [{
+                ...embedObj,
+                description: `${desc}\n\n🔗 [${btnLabel}](${btnUrl})`
+              }]
+            })
+          });
+
+          if (fallbackRes.ok) {
+            if (statusEl) {
+              statusEl.textContent = `⚠️ Discord odrzucił przycisk (${res.status}${errDetail}), ale wysłano embed z linkiem w treści. Sprawdź czy URL jest publiczny (https://).`;
+            }
+            await writeLog(`Wysłał ogłoszenie (fallback z linkiem w treści) na wybrany webhook: ${title}`);
+            await loadLogsTab();
+            return;
+          }
+
+          throw new Error(`Discord zwrócił błąd (${res.status}${errDetail})`);
         }
+
         if (statusEl) statusEl.textContent = '✅ Wysłano embed z przyciskiem na wybrany kanał!';
         await writeLog(`Wysłał ogłoszenie z przyciskiem (${btnLabel}) na wybrany webhook: ${title}`);
         await loadLogsTab();
