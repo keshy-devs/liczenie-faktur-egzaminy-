@@ -294,6 +294,15 @@
     select:disabled,
     textarea:disabled { opacity: 0.6; cursor: not-allowed; }
 
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+
     .feedback {
       margin-top: 8px;
       font-size: 0.83rem;
@@ -723,20 +732,36 @@
       white-space: pre-line;
     }
 
-    .embed-preview-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--panel-2);
-      border: 1px solid var(--sky);
-      color: #bfdbfe;
-      padding: 7px 13px;
-      border-radius: 7px;
+    .embed-preview-field {
+      background: var(--panel-3);
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+
+    .embed-preview-field-name {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
+      font-size: 0.74rem;
+      color: var(--sky);
       font-weight: 700;
-      width: fit-content;
-      text-decoration: none;
+      margin-bottom: 3px;
+    }
+
+    .embed-preview-field-val {
+      font-size: 0.85rem;
+      color: #93c5fd;
+      word-break: break-all;
+    }
+
+    .embed-preview-content-note {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px dashed rgba(96, 165, 250, 0.45);
+      border-radius: 8px;
+      padding: 8px 10px;
+      word-break: break-all;
     }
 
     .embed-preview-footer {
@@ -953,7 +978,7 @@
 
         <div id="subtab-customhook" class="hidden">
           <p style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">
-            Wklej <strong style="color:#fff;">Webhook URL</strong> wybranego kanału, wpisz treść oraz link i wyślij gotowy embed z przyciskiem przejścia do strony.
+            Ponieważ Discord nie wyświetla przycisku z webhooka, wiadomość wysyła <strong style="color:#fff;">pole z linkiem w embedzie</strong> oraz opcjonalnie <strong style="color:#fff;">klikalny link pod embedem</strong>, aby odnośnik zawsze był widoczny na kanale.
           </p>
 
           <div class="custom-hook-grid">
@@ -965,17 +990,17 @@
 
               <div>
                 <label class="field-label" for="hook-title">Tytuł embeda</label>
-                <input type="text" id="hook-title" value="OGŁOSZENIE • LOS SANTOS CUSTOMS" oninput="updateCustomHookPreview()" />
+                <input type="text" id="hook-title" value="Test Na Młodszego Mechanika" oninput="updateCustomHookPreview()" />
               </div>
 
               <div>
                 <label class="field-label" for="hook-desc">Treść ogłoszenia / opis</label>
-                <textarea id="hook-desc" placeholder="Wpisz treść wiadomości dla kanału..." oninput="updateCustomHookPreview()">Zapraszamy na stronę frakcyjną LSC. Kliknij przycisk poniżej, aby przejść do panelu.</textarea>
+                <textarea id="hook-desc" placeholder="Wpisz treść wiadomości dla kanału..." oninput="updateCustomHookPreview()">Strona na której wykonacie test na Młodszego Mechanika - aby rozpocząć test zgłoście sie do rangi Majster +</textarea>
               </div>
 
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                 <div>
-                  <label class="field-label" for="hook-btn-label">Nazwa przycisku</label>
+                  <label class="field-label" for="hook-btn-label">Etykieta linku (np. Przejdź do strony)</label>
                   <input type="text" id="hook-btn-label" value="Przejdź do strony" oninput="updateCustomHookPreview()" />
                 </div>
                 <div>
@@ -989,24 +1014,35 @@
               </div>
 
               <div>
-                <label class="field-label" for="hook-btn-url">Link przycisku (URL)</label>
+                <label class="field-label" for="hook-btn-url">Link do strony (URL)</label>
                 <input type="text" id="hook-btn-url" placeholder="https://..." oninput="updateCustomHookPreview()" />
               </div>
 
+              <label class="checkbox-row">
+                <input type="checkbox" id="hook-include-below" checked onchange="updateCustomHookPreview()" />
+                <span>Dodaj też klikalny link z podglądem pod embedem</span>
+              </label>
+
               <button type="button" class="btn-discord" style="width:100%;padding:11px;" onclick="sendCustomWebhookEmbed()">
-                🚀 Wyślij embed na webhook
+                🚀 Wyślij ogłoszenie z linkiem na webhook
               </button>
               <div id="hook-send-status" style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--sky);"></div>
             </div>
 
             <div>
-              <div class="field-label">Podgląd embeda i przycisku</div>
+              <div class="field-label">Podgląd wiadomości na Discordzie</div>
               <div class="embed-preview-card" id="hook-preview-card">
                 <div class="embed-preview-author">LSC 🔧 | OsloRP × OGŁOSZENIA</div>
-                <div class="embed-preview-title" id="prev-hook-title">OGŁOSZENIE • LOS SANTOS CUSTOMS</div>
-                <div class="embed-preview-desc" id="prev-hook-desc">Zapraszamy na stronę frakcyjną LSC. Kliknij przycisk poniżej, aby przejść do panelu.</div>
-                <a class="embed-preview-btn" id="prev-hook-btn" href="#customhook" target="_blank" rel="noopener noreferrer">🔗 Przejdź do strony</a>
+                <div class="embed-preview-title" id="prev-hook-title">Test Na Młodszego Mechanika</div>
+                <div class="embed-preview-desc" id="prev-hook-desc">Strona na której wykonacie test na Młodszego Mechanika - aby rozpocząć test zgłoście sie do rangi Majster +</div>
+                <div class="embed-preview-field">
+                  <div class="embed-preview-field-name" id="prev-hook-field-name">🔗 Przejdź do strony</div>
+                  <div class="embed-preview-field-val" id="prev-hook-field-val">Wklej link do strony (https://...)</div>
+                </div>
                 <div class="embed-preview-footer">© 2026 🔧 LSC 🔧 | OsloRP</div>
+              </div>
+              <div class="embed-preview-content-note" id="prev-hook-below" style="margin-top:8px;">
+                Link pod embedem: wklej adres URL, aby wyświetlić podgląd.
               </div>
             </div>
           </div>
@@ -1455,8 +1491,9 @@
     function updateCustomHookPreview() {
       const title = document.getElementById('hook-title')?.value.trim() || 'OGŁOSZENIE • LOS SANTOS CUSTOMS';
       const desc = document.getElementById('hook-desc')?.value.trim() || '-';
-      const btnLabel = document.getElementById('hook-btn-label')?.value.trim() || 'Przejdź do strony';
-      const btnUrl = document.getElementById('hook-btn-url')?.value.trim() || '';
+      const linkLabel = document.getElementById('hook-btn-label')?.value.trim() || 'Przejdź do strony';
+      const linkUrl = document.getElementById('hook-btn-url')?.value.trim() || '';
+      const includeBelow = Boolean(document.getElementById('hook-include-below')?.checked);
       const colorInt = parseInt(document.getElementById('hook-color')?.value || '3899062', 10);
 
       const hexColor = '#' + colorInt.toString(16).padStart(6, '0');
@@ -1465,13 +1502,23 @@
 
       const tEl = document.getElementById('prev-hook-title');
       const dEl = document.getElementById('prev-hook-desc');
-      const bEl = document.getElementById('prev-hook-btn');
+      const fnEl = document.getElementById('prev-hook-field-name');
+      const fvEl = document.getElementById('prev-hook-field-val');
+      const belowEl = document.getElementById('prev-hook-below');
 
       if (tEl) tEl.textContent = title;
       if (dEl) dEl.textContent = desc;
-      if (bEl) {
-        bEl.textContent = `🔗 ${btnLabel}`;
-        bEl.href = /^https?:\/\//i.test(btnUrl) ? btnUrl : '#customhook';
+      if (fnEl) fnEl.textContent = `🔗 ${linkLabel}`;
+      if (fvEl) fvEl.textContent = linkUrl || 'Wklej link do strony (https://...)';
+
+      if (belowEl) {
+        if (!includeBelow) {
+          belowEl.textContent = 'Link pod embedem wyłączony — link pojawi się wyłącznie w polu embeda.';
+        } else if (linkUrl) {
+          belowEl.textContent = `${linkLabel}: ${linkUrl}`;
+        } else {
+          belowEl.textContent = 'Link pod embedem: wklej adres URL, aby wyświetlić podgląd.';
+        }
       }
     }
 
@@ -1480,8 +1527,9 @@
       const hookUrl = document.getElementById('hook-url')?.value.trim() || '';
       const title = document.getElementById('hook-title')?.value.trim() || 'OGŁOSZENIE • LOS SANTOS CUSTOMS';
       const desc = document.getElementById('hook-desc')?.value.trim() || '-';
-      const btnLabel = (document.getElementById('hook-btn-label')?.value.trim() || '').slice(0, 80);
-      const btnUrl = document.getElementById('hook-btn-url')?.value.trim() || '';
+      const linkLabel = (document.getElementById('hook-btn-label')?.value.trim() || 'Przejdź do strony').slice(0, 80);
+      const linkUrl = document.getElementById('hook-btn-url')?.value.trim() || '';
+      const includeBelow = Boolean(document.getElementById('hook-include-below')?.checked);
       const color = parseInt(document.getElementById('hook-color')?.value || '3899062', 10);
       const statusEl = document.getElementById('hook-send-status');
 
@@ -1490,35 +1538,25 @@
         return;
       }
 
-      if (!btnLabel) {
-        alert('Wpisz nazwę przycisku.');
-        return;
-      }
-
-      if (!/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(btnUrl)) {
+      if (!/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(linkUrl)) {
         alert('Podaj poprawny link URL zaczynający się od http:// lub https:// (np. https://twoja-strona.pl).');
         return;
       }
 
-      const embedObj = {
-        author: { name: 'LSC 🔧 | OsloRP × OGŁOSZENIA' },
-        title,
-        description: desc,
-        color: Number.isNaN(color) ? 3899062 : color,
-        footer: { text: '© 2026 🔧 LSC 🔧 | OsloRP' },
-        timestamp: new Date().toISOString()
-      };
-
-      const payloadWithButton = {
-        embeds: [embedObj],
-        components: [{
-          type: 1,
-          components: [{
-            type: 2,
-            style: 5,
-            label: btnLabel,
-            url: btnUrl
-          }]
+      const payload = {
+        content: includeBelow ? `🔗 **${linkLabel}:** ${linkUrl}` : undefined,
+        embeds: [{
+          author: { name: 'LSC 🔧 | OsloRP × OGŁOSZENIA' },
+          title,
+          description: desc,
+          color: Number.isNaN(color) ? 3899062 : color,
+          fields: [{
+            name: `🔗 ${linkLabel}`,
+            value: linkUrl,
+            inline: false
+          }],
+          footer: { text: '© 2026 🔧 LSC 🔧 | OsloRP' },
+          timestamp: new Date().toISOString()
         }]
       };
 
@@ -1527,42 +1565,15 @@
         const res = await fetch(hookUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payloadWithButton)
+          body: JSON.stringify(payload)
         });
 
         if (!res.ok) {
-          let errDetail = '';
-          try {
-            const errJson = await res.json();
-            errDetail = errJson?.message ? ` — ${errJson.message}` : '';
-          } catch {}
-
-          // Fallback: jeśli webhook odrzucił components, wyślij sam embed z linkiem w opisie
-          const fallbackRes = await fetch(hookUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              embeds: [{
-                ...embedObj,
-                description: `${desc}\n\n🔗 [${btnLabel}](${btnUrl})`
-              }]
-            })
-          });
-
-          if (fallbackRes.ok) {
-            if (statusEl) {
-              statusEl.textContent = `⚠️ Discord odrzucił przycisk (${res.status}${errDetail}), ale wysłano embed z linkiem w treści. Sprawdź czy URL jest publiczny (https://).`;
-            }
-            await writeLog(`Wysłał ogłoszenie (fallback z linkiem w treści) na wybrany webhook: ${title}`);
-            await loadLogsTab();
-            return;
-          }
-
-          throw new Error(`Discord zwrócił błąd (${res.status}${errDetail})`);
+          throw new Error(`Discord zwrócił błąd (${res.status})`);
         }
 
-        if (statusEl) statusEl.textContent = '✅ Wysłano embed z przyciskiem na wybrany kanał!';
-        await writeLog(`Wysłał ogłoszenie z przyciskiem (${btnLabel}) na wybrany webhook: ${title}`);
+        if (statusEl) statusEl.textContent = '✅ Wysłano embed z linkiem na wybrany kanał!';
+        await writeLog(`Wysłał ogłoszenie z linkiem (${linkLabel}) na wybrany webhook: ${title}`);
         await loadLogsTab();
       } catch (err) {
         if (statusEl) statusEl.textContent = `❌ ${err.message}`;
