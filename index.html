@@ -494,6 +494,7 @@
     .log-entry.cat-LOGIN { border-left-color: var(--sky); }
     .log-entry.cat-EXAM { border-left-color: #a855f7; }
     .log-entry.cat-ACCESS { border-left-color: var(--blood-bright); }
+    .log-entry.cat-APPROVAL { border-left-color: var(--ok); }
 
     .log-head {
       display: flex;
@@ -526,6 +527,12 @@
       background: rgba(59, 130, 246, 0.15);
       color: var(--sky);
       border-color: rgba(59, 130, 246, 0.36);
+    }
+
+    .log-ch-tag.ok {
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.42);
     }
 
     .log-author { font-weight: 700; font-size: 0.92rem; color: #f8fafc; }
@@ -733,6 +740,9 @@
             📨 Do zatwierdzenia <span class="pill blood" id="cnt-pending-badge">0</span>
           </button>
           <button type="button" class="subtab-btn" id="tab-btn-feed" onclick="switchLogsSubtab('feed')">📜 Logi</button>
+          <button type="button" class="subtab-btn" id="tab-btn-approvals" onclick="switchLogsSubtab('approvals')">
+            ✅ Logi zatwierdzeń <span class="pill ok" id="cnt-approvals-badge">0</span>
+          </button>
           <button type="button" class="subtab-btn" id="tab-btn-access" onclick="switchLogsSubtab('access')">🔓 Dostęp (obecny / wcześniejszy)</button>
           <button type="button" class="subtab-btn" id="tab-btn-verdicts" onclick="switchLogsSubtab('verdicts')">📊 Zdane / Niezdane</button>
         </div>
@@ -759,6 +769,10 @@
               <button type="button" class="ch-btn" data-cat="EXAM" onclick="selectLogCategory('EXAM')">
                 <span><span class="ch-hash">#</span>egzaminy</span>
                 <span id="cnt-EXAM">0</span>
+              </button>
+              <button type="button" class="ch-btn" data-cat="APPROVAL" onclick="selectLogCategory('APPROVAL')">
+                <span><span class="ch-hash">#</span>zatwierdzenia</span>
+                <span id="cnt-APPROVAL">0</span>
               </button>
               <button type="button" class="ch-btn" data-cat="ACCESS" onclick="selectLogCategory('ACCESS')">
                 <span><span class="ch-hash">#</span>zezwolenia</span>
@@ -790,6 +804,20 @@
                 <button type="button" class="btn-blood" style="width:100%;" onclick="grantInternAccess()">🔓 Nadaj zezwolenie</button>
               </div>
             </aside>
+          </div>
+        </div>
+
+        <div id="subtab-approvals" class="hidden">
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">
+            Historia zatwierdzeń wysyłanych na kanał Discord przez kadrę (<strong style="color:#fff;">Majster</strong>, <strong style="color:#fff;">Inżynier</strong>, <strong style="color:#fff;">Zarząd</strong>).
+          </p>
+          <div id="approvals-history-list"></div>
+          <div class="pager">
+            <span id="approvals-page-info">Strona 1 / 1</span>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="approvals-prev" onclick="changeApprovalsPage(-1)">← Poprzednia</button>
+              <button type="button" id="approvals-next" onclick="changeApprovalsPage(1)">Następna →</button>
+            </div>
           </div>
         </div>
 
@@ -915,7 +943,8 @@
       testDurationSeconds: 600,
       logsPerPage: 12,
       accessPerPage: 8,
-      verdictsPerPage: 10
+      verdictsPerPage: 10,
+      approvalsPerPage: 10
     };
 
     const regulaminPool = [
@@ -984,6 +1013,7 @@
     let logsPage = 1;
     let accessPage = 1;
     let verdictsPage = 1;
+    let approvalsPage = 1;
     let verdictFilter = 'ALL';
 
     function parseIdentityFromDiscord(displayName, username) {
@@ -1102,8 +1132,19 @@
       return null;
     }
 
-    function getLogCategory(actionText = '') {
-      const txt = String(actionText).toLowerCase();
+    function isApprovalLogRow(row) {
+      const act = String(row?.action || '');
+      const role = String(row?.role_name || '');
+      const isApproverRole = ['Majster', 'Inżynier', 'Zarząd'].includes(role);
+      return isApproverRole && act.startsWith('Zatwierdził i wysłał na kanał wynik');
+    }
+
+    function getLogCategory(rowOrAction) {
+      if (typeof rowOrAction === 'object' && rowOrAction !== null && isApprovalLogRow(rowOrAction)) {
+        return 'APPROVAL';
+      }
+      const txt = String(typeof rowOrAction === 'object' ? (rowOrAction?.action || '') : rowOrAction).toLowerCase();
+      if (txt.includes('zatwierdził i wysłał na kanał')) return 'APPROVAL';
       if (txt.includes('zalogowa')) return 'LOGIN';
       if (txt.includes('zezwolen') || txt.includes('id') || txt.includes('dostep') || txt.includes('odebra')) return 'ACCESS';
       return 'EXAM';
@@ -1112,6 +1153,7 @@
     function getChannelName(cat) {
       if (cat === 'LOGIN') return '#logowania';
       if (cat === 'ACCESS') return '#zezwolenia';
+      if (cat === 'APPROVAL') return '#zatwierdzenia';
       return '#egzaminy';
     }
 
@@ -1652,15 +1694,18 @@
     function switchLogsSubtab(name) {
       document.getElementById('subtab-pending').classList.toggle('hidden', name !== 'pending');
       document.getElementById('subtab-feed').classList.toggle('hidden', name !== 'feed');
+      document.getElementById('subtab-approvals').classList.toggle('hidden', name !== 'approvals');
       document.getElementById('subtab-access').classList.toggle('hidden', name !== 'access');
       document.getElementById('subtab-verdicts').classList.toggle('hidden', name !== 'verdicts');
 
       document.getElementById('tab-btn-pending').classList.toggle('active', name === 'pending');
       document.getElementById('tab-btn-feed').classList.toggle('active', name === 'feed');
+      document.getElementById('tab-btn-approvals').classList.toggle('active', name === 'approvals');
       document.getElementById('tab-btn-access').classList.toggle('active', name === 'access');
       document.getElementById('tab-btn-verdicts').classList.toggle('active', name === 'verdicts');
 
       if (name === 'pending') renderPendingApprovals();
+      if (name === 'approvals') renderApprovalsSubtab();
       if (name === 'access') renderAccessSubtab();
       if (name === 'verdicts') renderVerdictsSubtab();
     }
@@ -1685,15 +1730,63 @@
     }
 
     function updateCategoryCounters() {
-      const counts = { ALL: cachedLogs.length, LOGIN: 0, EXAM: 0, ACCESS: 0 };
+      const counts = { ALL: cachedLogs.length, LOGIN: 0, EXAM: 0, APPROVAL: 0, ACCESS: 0 };
       cachedLogs.forEach(row => {
-        const c = getLogCategory(row.action);
+        const c = getLogCategory(row);
         counts[c] = (counts[c] || 0) + 1;
       });
       document.getElementById('cnt-ALL').textContent = counts.ALL;
       document.getElementById('cnt-LOGIN').textContent = counts.LOGIN;
       document.getElementById('cnt-EXAM').textContent = counts.EXAM;
+      document.getElementById('cnt-APPROVAL').textContent = counts.APPROVAL;
       document.getElementById('cnt-ACCESS').textContent = counts.ACCESS;
+      const appBadge = document.getElementById('cnt-approvals-badge');
+      if (appBadge) appBadge.textContent = counts.APPROVAL;
+    }
+
+    function changeApprovalsPage(delta) {
+      approvalsPage = Math.max(1, approvalsPage + delta);
+      renderApprovalsSubtab();
+    }
+
+    function renderApprovalsSubtab() {
+      const list = cachedLogs.filter(isApprovalLogRow);
+      const badge = document.getElementById('cnt-approvals-badge');
+      if (badge) badge.textContent = list.length;
+
+      const totalPages = Math.max(1, Math.ceil(list.length / CONFIG.approvalsPerPage));
+      approvalsPage = Math.min(approvalsPage, totalPages);
+      const slice = list.slice((approvalsPage - 1) * CONFIG.approvalsPerPage, approvalsPage * CONFIG.approvalsPerPage);
+
+      const box = document.getElementById('approvals-history-list');
+      if (!box) return;
+
+      if (!slice.length) {
+        box.innerHTML = `<div class="verdict-card"><span class="person-sub">Brak zatwierdzonych testów na Discordzie.</span></div>`;
+      } else {
+        box.innerHTML = slice.map(row => {
+          const dt = row.created_at ? new Date(row.created_at).toLocaleString('pl-PL') : '-';
+          const passed = !String(row.action || '').includes('NIEZDANY') && String(row.action || '').includes('ZDANY');
+          return `
+            <div class="verdict-card ${passed ? 'passed' : 'failed'}">
+              <div>
+                <div class="person-name">
+                  ${escapeHtml(row.discord_name || 'Nieznany')}
+                  <span class="pill ${passed ? 'ok' : 'blood'}">${escapeHtml(row.role_name || 'Kadra')}</span>
+                  <span class="person-sub">(${escapeHtml(row.discord_id)})</span>
+                </div>
+                <div class="person-sub" style="margin-top:4px;color:#dbe4f3;">${escapeHtml(row.action)}</div>
+                <div class="person-sub">${escapeHtml(dt)}</div>
+              </div>
+              <span class="pill ok">WYSŁANO NA DC</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('approvals-page-info').textContent = `Strona ${approvalsPage} / ${totalPages}`;
+      document.getElementById('approvals-prev').disabled = approvalsPage <= 1;
+      document.getElementById('approvals-next').disabled = approvalsPage >= totalPages;
     }
 
     function renderLogsFeed() {
@@ -1701,7 +1794,7 @@
 
       const query = (document.getElementById('log-search')?.value || '').trim().toLowerCase();
       const filtered = cachedLogs.filter(row => {
-        const cat = getLogCategory(row.action);
+        const cat = getLogCategory(row);
         if (activeLogCategory !== 'ALL' && cat !== activeLogCategory) return false;
         if (!query) return true;
         return `${row.discord_name || ''} ${row.discord_id || ''} ${row.role_name || ''} ${row.action || ''}`.toLowerCase().includes(query);
@@ -1719,8 +1812,8 @@
       } else {
         feed.innerHTML = slice.map(row => {
           const dt = row.created_at ? new Date(row.created_at).toLocaleString('pl-PL') : '-';
-          const cat = getLogCategory(row.action);
-          const tagClass = cat === 'ACCESS' ? 'log-ch-tag' : 'log-ch-tag blue';
+          const cat = getLogCategory(row);
+          const tagClass = cat === 'ACCESS' ? 'log-ch-tag' : (cat === 'APPROVAL' ? 'log-ch-tag ok' : 'log-ch-tag blue');
           return `
             <div class="log-entry cat-${cat}">
               <div class="log-head">
@@ -1870,6 +1963,7 @@
 
       renderPendingApprovals();
       renderLogsFeed();
+      if (!document.getElementById('subtab-approvals').classList.contains('hidden')) renderApprovalsSubtab();
       if (!document.getElementById('subtab-access').classList.contains('hidden')) renderAccessSubtab();
       if (!document.getElementById('subtab-verdicts').classList.contains('hidden')) renderVerdictsSubtab();
     }
